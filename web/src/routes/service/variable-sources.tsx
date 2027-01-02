@@ -102,8 +102,8 @@ export function SecretToggle({
   if (state?.values)
     return (
       <Button
-        variant="muted"
-        size="icon-xs"
+        variant="ghost"
+        icon
         aria-label={t("vars.hide", name)}
         title={t("vars.hide", name)}
         onClick={onHide}
@@ -120,8 +120,8 @@ export function SecretToggle({
   return (
     <GateTip gate={gate}>
       <Button
-        variant="muted"
-        size="icon-xs"
+        variant="ghost"
+        icon
         aria-label={t("vars.reveal", name)}
         title={t("vars.reveal", name)}
         disabled={state?.pending}

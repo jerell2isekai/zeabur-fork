@@ -121,14 +121,7 @@ export function NameField({
 }) {
   return (
     <FormField label={label} hint={hint} errors={error ? [error] : []}>
-      <TrimmedInput
-        size="sm"
-        mono
-        value={value}
-        autoComplete="off"
-        spellCheck={false}
-        onValue={onChange}
-      />
+      <TrimmedInput mono value={value} autoComplete="off" spellCheck={false} onValue={onChange} />
     </FormField>
   )
 }

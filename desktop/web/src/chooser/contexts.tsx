@@ -21,7 +21,7 @@ function ContextName({ context }: { context: Context }) {
         >
           {context.name}
         </span>
-        {context.current ? <Badge variant="secondary">{t("desktop.current")}</Badge> : null}
+        {context.current ? <Badge variant="neutral">{t("desktop.current")}</Badge> : null}
       </div>
       <div className="min-w-0 truncate type-meta text-tertiary" title={context.file} translate="no">
         {fileLabel(context.file)}
@@ -75,13 +75,12 @@ interface RowProps {
 function ContextRow({ context, shell, actions }: RowProps) {
   const { t } = useI18n()
   return (
-    <li className="grid grid-cols-desktop-row items-center gap-x-3 gap-y-1 border-b border-v2-separator px-4 py-2.5 last:border-b-0 @max-2xl:grid-cols-desktop-row-narrow">
+    <li className="grid grid-cols-desktop-row items-center gap-x-3 gap-y-1 border-b border-rule px-4 py-2.5 last:border-b-0 @max-2xl:grid-cols-desktop-row-narrow">
       <ContextName context={context} />
       <ContextServer context={context} />
       <ContextStatus context={context} shell={shell} />
       <Button
         variant="secondary"
-        size="xs"
         className="@max-2xl:col-start-3 @max-2xl:row-span-2 @max-2xl:row-start-1"
         disabled={blocked(context.auth)}
         onClick={() => actions.open(context)}
@@ -100,7 +99,7 @@ interface ListProps {
 
 function ContextList({ contexts, shell, actions }: ListProps) {
   return (
-    <ul className="@container rounded-lg border border-v2-border bg-surface">
+    <ul className="@container rounded-lg border border-border bg-card">
       {contexts.map((c) => (
         <ContextRow
           key={JSON.stringify([c.file, c.name])}
@@ -138,7 +137,7 @@ export function ContextPane({ visible, query, setQuery, ...list }: PaneProps) {
   const { t } = useI18n()
   return (
     <main className="flex min-w-0 flex-1 flex-col">
-      <header className="flex flex-col gap-3 border-b border-v2-border px-5 pt-4 pb-3">
+      <header className="flex flex-col gap-3 border-b border-border px-5 pt-4 pb-3">
         <div className="flex items-center gap-3">
           <h1 className="type-title">{t("desktop.title")}</h1>
           <span className="type-meta text-tertiary">{t("desktop.count", visible.length)}</span>

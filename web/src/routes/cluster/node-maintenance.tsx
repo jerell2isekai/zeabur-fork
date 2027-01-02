@@ -65,9 +65,7 @@ export function NodeMenu({
   return (
     <Menu>
       <MenuTrigger
-        render={
-          <Button variant="ghost" size="icon-sm" aria-label={t("maint.actions", node.name)} />
-        }
+        render={<Button variant="ghost" icon aria-label={t("maint.actions", node.name)} />}
       >
         <DotsThreeIcon aria-hidden="true" />
       </MenuTrigger>
@@ -103,11 +101,9 @@ export function MaintainButton({
   const t = useT()
   if (!useClusterGate("changeNodes").open) return null
   return node.cordoned ? (
-    <Button size="sm" onClick={() => onOpen("end")}>
-      {t("maint.end")}
-    </Button>
+    <Button onClick={() => onOpen("end")}>{t("maint.end")}</Button>
   ) : (
-    <Button variant="outline" size="sm" onClick={() => onOpen("maintain")}>
+    <Button variant="secondary" onClick={() => onOpen("maintain")}>
       {t("maint.maintain")}
     </Button>
   )

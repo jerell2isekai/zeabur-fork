@@ -61,7 +61,7 @@ function SettledRow(props: RowProps) {
       className={cn("min-w-0", host && entrance(createdKey.domain(host)))}
       data-host={host}
     >
-      <div className="relative flex min-h-14 min-w-0 items-center gap-3 px-4 py-2.5 transition-colors hover:bg-v2-surface-hover">
+      <div className="relative flex min-h-14 min-w-0 items-center gap-3 px-4 py-2.5 transition-colors hover:bg-hover">
         <StatusDot health={props.uptime === "down" ? "fail" : state.health} />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <DomainLink {...props} />
@@ -114,7 +114,6 @@ function DnsToggle({
   return (
     <Button
       variant="ghost"
-      size="sm"
       className="relative"
       aria-expanded={open}
       aria-controls={open ? controls : undefined}
@@ -276,7 +275,7 @@ function PendingRow({ change, children }: { change: Schemas.Change; children: Re
 export function UndoButton({ onUndo, of }: { onUndo: () => void; of?: string }) {
   const t = useT()
   return (
-    <Button variant="ghost" size="sm" onClick={onUndo}>
+    <Button variant="ghost" onClick={onUndo}>
       <ArrowCounterClockwiseIcon aria-hidden="true" data-icon="inline-start" />
       {t("vars.undo")}
       {of ? <span className="sr-only"> {of}</span> : null}

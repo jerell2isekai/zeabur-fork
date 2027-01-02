@@ -11,8 +11,6 @@ import { setQueryData } from "@/api/query-client"
 import { signInSettingQuery } from "@/api/queries/settings"
 import * as zeabur from "@/api/zeabur"
 import { FormField } from "@/components/form-field"
-import { GroupRow } from "@/components/group"
-import { SettingsGroup } from "@/components/setting-rows"
 import { StatusDot } from "@/components/status"
 import { useT } from "@/i18n"
 import { signInChange } from "@/model/sign-in"
@@ -21,6 +19,8 @@ import { buttonVariants } from "@zeabur-oss/design-system/components/button"
 import { Card, CardRow } from "@zeabur-oss/design-system/components/card"
 import { Select } from "@zeabur-oss/design-system/components/select"
 import { Switch } from "@zeabur-oss/design-system/components/switch"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Section } from "@/components/section"
 
 type Setting = Schemas.SignInSetting
 
@@ -45,7 +45,7 @@ export function SignIn() {
     }
   }
   return (
-    <SettingsGroup title={t("clusterSettings.signIn")}>
+    <Section title={t("clusterSettings.signIn")}>
       <SettingLine
         id="settings-sign-in"
         title={t("clusterSettings.admins")}
@@ -56,7 +56,7 @@ export function SignIn() {
             : undefined
         }
       />
-    </SettingsGroup>
+    </Section>
   )
 }
 
@@ -88,7 +88,7 @@ function SignInDrawer({ setting, onClose }: { setting: Setting; onClose: () => v
         fixed={keys}
         onChange={(teams) => setChose({ ...chose, teams })}
       />
-      <Card variant="list">
+      <Card>
         <CardRow
           label={t("clusterSettings.keysOnly")}
           description={t("clusterSettings.keysOnly.hint")}
@@ -153,26 +153,28 @@ function KeptNote({ setting }: { setting: Setting }) {
 function NoKeyYet() {
   const t = useT()
   const url = useQuery(accountQuery).data?.manageSignInUrl
-  const look = buttonVariants({ size: "sm", variant: "outline" })
+  const look = buttonVariants({ variant: "secondary" })
   return (
-    <Card variant="list">
-      <GroupRow
+    <Card>
+      <ListRow
+        as="div"
         title={t("clusterSettings.noKey")}
-        sub={t("clusterSettings.noKey.why")}
-        lead={<StatusDot health="warn" />}
-      >
-        {url ? (
-          <a href={url} target="_blank" rel="noreferrer" className={look}>
-            {t("clusterSettings.noKey.add")}
-            <ArrowSquareOutIcon aria-hidden="true" data-icon="inline-end" />
-            <span className="sr-only">{t("common.newTab")}</span>
-          </a>
-        ) : (
-          <Link to="/settings" className={look}>
-            {t("clusterSettings.noKey.add")}
-          </Link>
-        )}
-      </GroupRow>
+        description={t("clusterSettings.noKey.why")}
+        leading={<StatusDot health="warn" />}
+        actions={
+          url ? (
+            <a href={url} target="_blank" rel="noreferrer" className={look}>
+              {t("clusterSettings.noKey.add")}
+              <ArrowSquareOutIcon aria-hidden="true" data-icon="inline-end" />
+              <span className="sr-only">{t("common.newTab")}</span>
+            </a>
+          ) : (
+            <Link to="/settings" className={look}>
+              {t("clusterSettings.noKey.add")}
+            </Link>
+          )
+        }
+      />
     </Card>
   )
 }

@@ -106,7 +106,7 @@ export function ReplicaCount({
   return (
     <Popover>
       <PopoverTrigger>
-        <span className="-mx-1.5 flex min-w-0 items-center gap-2 rounded-md px-1.5 py-1 text-left text-sm text-main transition-colors hover:bg-v2-surface-hover">
+        <span className="-mx-1.5 flex min-w-0 items-center gap-2 rounded-md px-1.5 py-1 text-left text-sm text-main transition-colors hover:bg-hover">
           <StatusDot health={health} />
           {t("overview.replicasReady", ready, desired)}
           <CaretDownIcon aria-hidden="true" className="size-3.5 shrink-0 text-secondary" />
@@ -115,7 +115,7 @@ export function ReplicaCount({
       <PopoverContent>
         <PodList project={project} pods={pods} primary={primary} onLogs={onLogs} />
         {children ? (
-          <div className="mt-1 border-t border-v2-border px-2 pt-2 pb-1">{children}</div>
+          <div className="mt-1 border-t border-border px-2 pt-2 pb-1">{children}</div>
         ) : null}
       </PopoverContent>
     </Popover>

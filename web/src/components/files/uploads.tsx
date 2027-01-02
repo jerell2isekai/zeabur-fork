@@ -34,19 +34,19 @@ export function UploadProgress({
   const size = useSize()
   const finished = uploads.every((u) => u.state === "done" || u.state === "failed")
   return (
-    <Card variant="list" aria-live="polite">
+    <Card aria-live="polite">
       <div className="flex min-h-11 items-center gap-2 px-4">
         <UploadSimpleIcon aria-hidden="true" className="size-4 text-muted-foreground" />
         <h2 className="min-w-0 flex-1 truncate text-sm font-medium">
           {finished ? t("files.uploadsOver") : t("files.uploading", uploads.length)}
         </h2>
         {finished ? (
-          <Button variant="ghost" size="xs" onClick={onDismiss}>
+          <Button variant="ghost" onClick={onDismiss}>
             {t("common.close")}
           </Button>
         ) : null}
       </div>
-      <ul className="flex flex-col divide-y">
+      <ul className="flex flex-col divide-y divide-rule">
         {uploads.map((upload) => {
           const share =
             upload.size === 0 ? Number(upload.state === "done") : upload.done / upload.size

@@ -4,7 +4,6 @@ import { Fragment, useRef, useState, type ReactNode, type RefObject } from "reac
 import { createPortal } from "react-dom"
 import ArrowsClockwiseIcon from "~icons/ph/arrows-clockwise"
 import CaretLeftIcon from "~icons/ph/caret-left"
-import CaretRightIcon from "~icons/ph/caret-right"
 
 import { toProblem, type Problem as ProblemBody, type Schemas } from "@/api/client"
 import { namespaceQuery, projectQuery } from "@/api/queries/projects"
@@ -143,7 +142,7 @@ function RefusedPlan({
       {children}
       {where ? (
         <div>
-          <Button variant="outline" size="xs" onClick={onShow}>
+          <Button variant="secondary" onClick={onShow}>
             {t("create.showInYaml")}
           </Button>
         </div>
@@ -304,7 +303,6 @@ function ConfirmButton({
   const ready = decision && (!decision.typeName || typed.trim() === decision.typeName)
   return (
     <Button
-      size="sm"
       variant={decision && cutsOff(decision) ? "destructive" : "default"}
       disabled={!ready}
       onClick={onConfirm}
@@ -355,7 +353,7 @@ function YamlOrBack({
   const t = useT()
   if (!yaml) return offered ? <YamlButton onClick={onYaml} /> : null
   return (
-    <Button variant="ghost" size="sm" className="mr-auto" onClick={onBack}>
+    <Button variant="ghost" className="mr-auto" onClick={onBack}>
       <CaretLeftIcon aria-hidden="true" data-icon="inline-start" />
       {t("plan.back")}
     </Button>
@@ -480,17 +478,17 @@ export function PlanDialog(props: PlanProps) {
   return (
     <Dialog open onOpenChange={(open) => (open ? undefined : cancel())}>
       <DialogContent
-        variant={wide ? "wide" : "compact"}
+        className={wide ? "max-w-3xl" : "max-w-lg"}
         initialFocus={() => name.current ?? close.current}
       >
         <DialogHeader closeLabel={t("common.close")}>
-          <DialogTitle className="break-words">{title}</DialogTitle>
+          <DialogTitle>{title}</DialogTitle>
           {sentence ? <DialogDescription>{sentence}</DialogDescription> : null}
         </DialogHeader>
         <DialogBody>{content}</DialogBody>
         <DialogFooter>
           {left}
-          <Button ref={close} variant="ghost" size="sm" onClick={cancel}>
+          <Button ref={close} variant="ghost" onClick={cancel}>
             {t("plan.cancel")}
           </Button>
           {action}
@@ -514,7 +512,7 @@ export function PlanStep({ footer, ...props }: PlanProps & { footer: HTMLElement
             <div className="flex w-full flex-wrap items-center justify-end gap-2">
               {left}
               {toForm ? (
-                <Button variant="ghost" size="sm" onClick={cancel}>
+                <Button variant="ghost" onClick={cancel}>
                   {t("plan.back")}
                 </Button>
               ) : null}
@@ -566,7 +564,6 @@ function Line({ said, className }: { said: Said; className?: string }) {
       <Collapsible>
         <p>{said.text}</p>
         <CollapsibleTrigger variant="disclosure" className="mt-1">
-          <CaretRightIcon aria-hidden="true" />
           {t("plan.showAll", said.names.length)}
         </CollapsibleTrigger>
         <CollapsibleContent>
@@ -617,8 +614,7 @@ function Readers({
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2">
       <Button
-        variant="outline"
-        size="sm"
+        variant="secondary"
         onClick={() => reopen({ ...ask, changes: [...ask.changes, ...restarts] })}
       >
         {t("plan.alsoRestart", waiting.length)}
@@ -626,7 +622,6 @@ function Readers({
       {waiting.length === 1 ? (
         <Button
           variant="ghost"
-          size="sm"
           onClick={() =>
             go(
               `/projects/${encodeURIComponent(project)}/services/${one.kind}/${encodeURIComponent(one.name)}?tab=settings#compute`,

@@ -2,7 +2,7 @@ import { ServerState } from "@/components/server-state"
 import type { ReactNode } from "react"
 
 import type { Schemas } from "@/api/client"
-import { ColumnNames, Sheet } from "@/components/section"
+import { ColumnNames } from "@/components/section"
 import { useT } from "@/i18n"
 import { podsOf } from "@/lib/amount"
 import { cn } from "@/lib/utils"
@@ -14,6 +14,7 @@ import {
   ServerMeters,
 } from "@/routes/cluster/server-parts"
 import { NotMeasured, ROOMS, ServerLink, useFillText } from "@/components/server-parts"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 type NodeView = Schemas.NodeView
 
@@ -43,9 +44,9 @@ function ServerCard({ node, skew }: { node: NodeView; skew?: Schemas.NodeSkew })
   return (
     <li
       id={`node-${node.name}`}
-      className="relative flex min-w-0 scroll-mt-20 flex-col rounded-xl border border-v2-border bg-card transition-colors hover:bg-table-row-hover"
+      className="relative flex min-w-0 scroll-mt-20 flex-col rounded-lg border border-border bg-card transition-colors hover:bg-hover"
     >
-      <div className="flex flex-1 flex-col gap-4 px-5 py-4">
+      <div className="flex flex-1 flex-col gap-4 px-4 py-4">
         <div>
           <div className="flex min-h-7 items-center justify-between gap-2">
             <ServerLink name={node.name} className="type-heading" />
@@ -71,7 +72,7 @@ function ServerCard({ node, skew }: { node: NodeView; skew?: Schemas.NodeSkew })
         </dl>
         <ServerMeters node={node} />
       </div>
-      <div className="flex justify-between gap-3 border-t border-v2-border px-5 py-3 type-meta text-secondary">
+      <div className="flex justify-between gap-3 border-t border-border px-4 py-3 type-meta text-secondary">
         <Replicas node={node} />
         <ServerNotes node={node} skew={skew} className="text-right" />
       </div>
@@ -134,7 +135,7 @@ export function ServerList({ nodes, skew }: Shown) {
   const t = useT()
   return (
     <div className="@container">
-      <Sheet>
+      <Card>
         <ColumnNames className={cn("hidden @3xl:grid", COLUMNS)}>
           <span>{t("cluster.sortName")}</span>
           <span>{t("node.state")}</span>
@@ -143,12 +144,12 @@ export function ServerList({ nodes, skew }: Shown) {
           ))}
           <span />
         </ColumnNames>
-        <ul aria-label={t("cluster.nodes")} className="divide-y divide-v2-border">
+        <ul aria-label={t("cluster.nodes")} className="divide-y divide-rule">
           {nodes.map((node) => (
             <ServerRow key={node.id} node={node} skew={skew.find((s) => s.node === node.name)} />
           ))}
         </ul>
-      </Sheet>
+      </Card>
     </div>
   )
 }
@@ -157,7 +158,7 @@ function ServerRow({ node, skew }: { node: NodeView; skew?: Schemas.NodeSkew }) 
   return (
     <li
       id={`node-${node.name}`}
-      className="relative scroll-mt-20 px-5 py-3.5 transition-colors hover:bg-table-row-hover"
+      className="relative scroll-mt-20 px-4 py-3.5 transition-colors hover:bg-hover"
     >
       <div className={cn("grid grid-cols-3 items-center gap-x-6 gap-y-3", COLUMNS)}>
         <div className="flex min-w-0 flex-col gap-0.5 pr-20 @max-3xl:col-span-3 @3xl:pr-0">

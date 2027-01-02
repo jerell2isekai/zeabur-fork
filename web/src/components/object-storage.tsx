@@ -4,6 +4,7 @@ import PlusIcon from "~icons/ph/plus"
 
 import type { Schemas } from "@/api/client"
 import { objectStorageQuery } from "@/api/queries/databases"
+import { TitleAction } from "@/components/title-action"
 import { useOpenAdd } from "@/components/add/open-add"
 import { GateTip, useGate } from "@/components/gate"
 import { StatusPill } from "@/components/status"
@@ -11,7 +12,6 @@ import { useT } from "@/i18n"
 import { objectStorageLink } from "@/lib/place"
 import { dbWord } from "@/model/databases"
 import { type ObjectStorage } from "@/model/object-storage"
-import { Button } from "@zeabur-oss/design-system/components/button"
 import { isNotInstalled, isRefused } from "@/lib/status"
 import { storeTitle } from "@/model/rename"
 
@@ -22,7 +22,7 @@ export const useObjectStorage = (project: string) => useQuery(objectStorageQuery
 function ObjectStorageState({ store }: { store: ObjectStorage }) {
   const t = useT()
   return (
-    <StatusPill health={store.status.health} size="sm">
+    <StatusPill health={store.status.health}>
       {store.status.word === "ready"
         ? t(dbWord(store.status))
         : `${t(dbWord(store.status))}${t("common.sep")}${t("db.membersReady", store.ready, store.members)}`}
@@ -75,25 +75,17 @@ export function ObjectStorageNotes({ data }: { data: Data }) {
 }
 
 /** Opens the form of new object storage, when the operator is installed. */
-export function NewObjectStorageButton({
-  project,
-  data,
-  size = "xs",
-}: {
-  project: string
-  data: Data
-  size?: "xs" | "sm"
-}) {
+export function NewObjectStorageButton({ project, data }: { project: string; data: Data }) {
   const t = useT()
   const open = useOpenAdd()
   const gate = useGate(project, "changeObjectStorage")
   if (data.error) return null
   return (
     <GateTip gate={gate}>
-      <Button variant="outline" size={size} onClick={() => open(project, "objectStorage")}>
-        <PlusIcon aria-hidden="true" data-icon="inline-start" />
+      <TitleAction onClick={() => open(project, "objectStorage")}>
+        <PlusIcon aria-hidden="true" className="size-3.5" />
         {t("s3.new")}
-      </Button>
+      </TitleAction>
     </GateTip>
   )
 }

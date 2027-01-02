@@ -37,13 +37,7 @@ export function Tool({
 }) {
   return (
     <Tooltip content={label}>
-      <Button
-        variant="muted"
-        size="icon-sm"
-        aria-label={label}
-        disabled={disabled}
-        onClick={onClick}
-      >
+      <Button variant="ghost" icon aria-label={label} disabled={disabled} onClick={onClick}>
         <Shape aria-hidden="true" />
       </Button>
     </Tooltip>
@@ -124,7 +118,7 @@ export function PathField({
                     {...(last ? undefined : dropping.onto(step.path))}
                     onClick={() => (last ? undefined : onGo({ folder: step.path }))}
                     className={cn(
-                      "flex h-6 min-w-0 items-center rounded px-1.5 type-mono transition-colors hover:bg-v2-surface-hover hover:text-main",
+                      "flex h-6 min-w-0 items-center rounded px-1.5 type-mono transition-colors hover:bg-hover hover:text-main",
                       index === 0 && "shrink-0",
                       last ? "text-main" : "text-secondary",
                       !last && dropping.over === step.path && "bg-(--brand-soft)",
@@ -198,8 +192,8 @@ export function SearchField({
         className="min-w-0 flex-1 bg-transparent text-sm text-main outline-none"
       />
       <Button
-        variant="muted"
-        size="icon-xs"
+        variant="ghost"
+        icon
         aria-label={t("files.closeSearch")}
         onClick={() => onText(undefined)}
       >
@@ -221,7 +215,6 @@ export function ViewSwitch({
   const t = useT()
   return (
     <ToggleGroup
-      size="sm"
       className={className}
       aria-label={t("files.view")}
       value={[view]}
@@ -229,10 +222,10 @@ export function ViewSwitch({
         if (next === "list" || next === "icons") onView(next)
       }}
     >
-      <ToggleGroupItem value="list" aria-label={t("files.view.list")}>
+      <ToggleGroupItem icon value="list" aria-label={t("files.view.list")}>
         <ListIcon aria-hidden="true" className="size-4" />
       </ToggleGroupItem>
-      <ToggleGroupItem value="icons" aria-label={t("files.view.icons")}>
+      <ToggleGroupItem icon value="icons" aria-label={t("files.view.icons")}>
         <GridIcon aria-hidden="true" className="size-4" />
       </ToggleGroupItem>
     </ToggleGroup>
@@ -261,7 +254,7 @@ export function AddMenu({
     return (
       <Tooltip content={why}>
         <span className={cn("inline-flex", className)} tabIndex={0}>
-          <Button variant="secondary" size="sm" aria-label={t("files.add")} disabled>
+          <Button variant="secondary" aria-label={t("files.add")} disabled>
             {words}
           </Button>
           <span className="sr-only">{why}</span>
@@ -272,9 +265,7 @@ export function AddMenu({
   return (
     <Menu>
       <MenuTrigger
-        render={
-          <Button variant="secondary" size="sm" aria-label={t("files.add")} className={className} />
-        }
+        render={<Button variant="secondary" aria-label={t("files.add")} className={className} />}
       >
         {words}
       </MenuTrigger>

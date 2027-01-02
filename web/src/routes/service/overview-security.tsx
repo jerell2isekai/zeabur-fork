@@ -1,18 +1,16 @@
 // Security on Overview: one row for each kind of finding, and nothing when there is none.
 import { useQuery } from "@tanstack/react-query"
-import { Link } from "@tanstack/react-router"
 import type { ReactNode } from "react"
 import BugIcon from "~icons/ph/bug-beetle"
-import CaretRightIcon from "~icons/ph/caret-right"
 import KeyIcon from "~icons/ph/key"
 import ShieldCheckIcon from "~icons/ph/shield-check"
 import TerminalWindowIcon from "~icons/ph/terminal-window"
 
 import type { Schemas } from "@/api/client"
 import { projectAttacksQuery } from "@/api/queries/security"
+import { TitleLink } from "@/components/title-action"
 import { More } from "@/components/bits"
 import { Behavior } from "@/components/findings"
-import { OverviewPart } from "@/components/overview-card"
 import { useI18n, useT } from "@/i18n"
 import { formatAgo, formatDayTime } from "@/lib/format"
 import type { Icon } from "@/lib/icon"
@@ -25,6 +23,7 @@ import { sitesOf, type Health, type Network, type Service } from "@/model/servic
 import { countsOf, severityHealth, severityIn, worstOf } from "@/model/vulnerabilities"
 import type { ServicePlace } from "@/lib/page-places"
 import { useFindings } from "@/routes/service/findings"
+import { Section } from "@/components/section"
 
 export function ServiceSecurity({
   project,
@@ -57,8 +56,8 @@ export function ServiceSecurity({
   if (!loaded) return null
   if (!worst && !attacked && secrets.length + serious.length === 0 && !unread) return null
   return (
-    <OverviewPart id="security" title={t("findings.title")}>
-      <ul className="divide-y divide-main">
+    <Section id="security" title={t("findings.title")}>
+      <ul className="divide-y divide-rule">
         {worst ? (
           <Did alert={worst} others={alerts.filter((a) => a.recent).length - 1} action={view} />
         ) : null}
@@ -76,7 +75,7 @@ export function ServiceSecurity({
         {unread ? <Row icon={ShieldCheckIcon} title={t("findings.unread")} action={view} /> : null}
         {attacked ? <Attacked {...attacked} /> : null}
       </ul>
-    </OverviewPart>
+    </Section>
   )
 }
 
@@ -99,7 +98,7 @@ function Row({
   children?: ReactNode
 }) {
   return (
-    <li className="flex min-w-0 items-center gap-3 px-5 py-3">
+    <li className="flex min-w-0 items-center gap-3 px-4 py-3">
       <RowIcon
         aria-hidden="true"
         className={cn("size-4 shrink-0", tones[health] ?? "text-secondary")}
@@ -199,15 +198,7 @@ function Attacked({
           ? t("crowdsec.hostBlocked", blocked, host)
           : t("crowdsec.hostRecorded", recorded, host)
       }
-      action={
-        <Link
-          to="/cluster/security"
-          className="flex shrink-0 items-center gap-0.5 rounded text-xs font-medium text-secondary hover:text-main"
-        >
-          {t("common.view")}
-          <CaretRightIcon className="size-3.5" aria-hidden="true" />
-        </Link>
-      }
+      action={<TitleLink to="/cluster/security">{t("common.view")}</TitleLink>}
     >
       {t("common.sentences", [
         t("crowdsec.latestOf", formatAgo(latest.at, locale), why),

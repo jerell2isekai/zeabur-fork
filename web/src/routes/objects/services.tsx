@@ -32,6 +32,7 @@ import { rootUnread, type Roots } from "@/routes/objects/roots"
 import { unplacedWords } from "@/routes/objects/words"
 import { buttonVariants } from "@zeabur-oss/design-system/components/button"
 import { PageColumn } from "@zeabur-oss/design-system/components/page-column"
+import { Section } from "@/components/section"
 
 const route = getRouteApi("/projects/$project/objects")
 
@@ -44,11 +45,7 @@ export function CreateObject({ project }: { project: string }) {
   )
     return null
   return (
-    <Link
-      to="/projects/$project/create/yaml"
-      params={{ project }}
-      className={buttonVariants({ size: "sm" })}
-    >
+    <Link to="/projects/$project/create/yaml" params={{ project }} className={buttonVariants({})}>
       <PlusIcon aria-hidden="true" data-icon="inline-start" />
       {t("create.button")}
     </Link>
@@ -84,7 +81,7 @@ export function ServicesPage({
         description={t("objects.pick")}
         actions={<CreateObject project={project} />}
       />
-      <PageColumn gap="md" className="mb-16">
+      <PageColumn className="mb-16">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <FilterField
             wide
@@ -174,7 +171,7 @@ function Services({
     <>
       <Unusable errors={unread} />
       {services.length === 0 && unread.length > 0 ? null : (
-        <Rows id="objects-services" title={t("objects.services")}>
+        <Section id="objects-services" title={t("objects.services")}>
           {services.length === 0 ? <EmptyLine>{t("objects.noObjects")}</EmptyLine> : null}
           {services.map(({ object, key, title, icon, kinds, count }) => (
             <Row
@@ -188,10 +185,10 @@ function Services({
               end={t("objects.count", count)}
             />
           ))}
-        </Rows>
+        </Section>
       )}
       {unplaced.length === 0 ? null : (
-        <Rows id="objects-unplaced" title={t("objects.unplaced")}>
+        <Section id="objects-unplaced" title={t("objects.unplaced")}>
           {unplaced.map((placed) => (
             <ObjectRow
               key={refId(placed.object)}
@@ -200,7 +197,7 @@ function Services({
               sub={t("objects.unplacedRow", placed.object.kind, unplacedWords(t, placed.unplaced))}
             />
           ))}
-        </Rows>
+        </Section>
       )}
     </>
   )
@@ -225,7 +222,7 @@ function Found({
   if (found.length === 0)
     return <NothingFound title={t("objects.noMatch", query)} onClear={onClear} />
   return (
-    <Rows id="objects-found" title={t("objects.found")}>
+    <Section id="objects-found" title={t("objects.found")}>
       {found.map((placed) => {
         const root = placed.roots.find(({ kind }) => kind !== "volume")?.object
         const title = root && (roots.get(refId(root))?.title ?? root.name)
@@ -239,7 +236,7 @@ function Found({
           />
         )
       })}
-    </Rows>
+    </Section>
   )
 }
 
@@ -262,19 +259,6 @@ function ObjectRow({
       sub={sub}
       end={placed.createdAt ? <Ago iso={placed.createdAt} /> : null}
     />
-  )
-}
-
-function Rows({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <section aria-labelledby={id} className="flex flex-col gap-2">
-      <h2 id={id} className="text-sm font-medium text-main">
-        {title}
-      </h2>
-      <div className="flex flex-col divide-y divide-v2-border overflow-hidden rounded-lg border border-v2-border bg-card">
-        {children}
-      </div>
-    </section>
   )
 }
 
@@ -303,7 +287,7 @@ function Row({
   )
   const row = "flex min-h-14 items-center gap-3 px-4 py-2.5"
   return link ? (
-    <Link {...link} className={`${row} focus-inset hover:bg-v2-surface-hover`}>
+    <Link {...link} className={`${row} focus-inset hover:bg-hover`}>
       {inside}
     </Link>
   ) : (

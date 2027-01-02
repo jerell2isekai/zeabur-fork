@@ -8,6 +8,7 @@ import { StatusDot } from "@/components/status"
 import { useT } from "@/i18n"
 import { kindName } from "@/i18n/kind-name"
 import { objectKey } from "@/lib/objects"
+import { Section } from "@zeabur-oss/design-system/components/section"
 
 type Kind = Pick<Schemas.ObjectKind, "group" | "version" | "resource" | "kind">
 
@@ -28,12 +29,7 @@ export function OtherResources({
   const query = useQuery(placementQuery(project))
   const placement = query.data
   const retry = (
-    <Button
-      size="sm"
-      variant="outline"
-      disabled={query.isFetching}
-      onClick={() => void query.refetch()}
-    >
+    <Button variant="secondary" disabled={query.isFetching} onClick={() => void query.refetch()}>
       {t("common.retry")}
     </Button>
   )
@@ -65,13 +61,11 @@ export function OtherResources({
       })
   }
   return (
-    <section aria-labelledby="other-resources" className="flex flex-col gap-2">
-      <div>
-        <h2 id="other-resources" className="text-sm font-medium">
-          {t("objects.other.title")}
-        </h2>
-        <p className="type-meta text-muted-foreground">{t("objects.other.description")}</p>
-      </div>
+    <Section
+      id="other-resources"
+      title={t("objects.other.title")}
+      note={t("objects.other.description")}
+    >
       {warning}
       <div className="flex flex-col gap-3">
         {[...groups.values()].map((g) => (
@@ -87,7 +81,7 @@ export function OtherResources({
           />
         ))}
       </div>
-    </section>
+    </Section>
   )
 }
 
@@ -127,7 +121,7 @@ function KindTable({
   const version = group.apiVersion.split("/").at(-1) ?? group.apiVersion
   const headings = columns?.map((c) => c.name) ?? ["Name"]
   return (
-    <div className="overflow-x-auto rounded-xl border border-v2-border bg-card">
+    <div className="overflow-x-auto rounded-lg border border-border bg-card">
       <table className="w-full text-sm">
         <caption className="border-b bg-muted/30 px-4 py-2 text-left font-medium">
           <span translate={plain === group.kind ? "no" : undefined}>{plain}</span>

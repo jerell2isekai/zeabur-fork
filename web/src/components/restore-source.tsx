@@ -1,5 +1,6 @@
-import { Fact, Facts, Sheet } from "@/components/section"
 import { useT } from "@/i18n"
+import { Card } from "@zeabur-oss/design-system/components/card"
+import { Facts, Fact } from "@zeabur-oss/design-system/components/facts"
 
 interface RestoreSourceProps {
   place?: string
@@ -13,7 +14,7 @@ export function RestoreSource({ place, secret, note }: RestoreSourceProps) {
   const t = useT()
   return (
     <div className="flex flex-col gap-2">
-      <Sheet>
+      <Card>
         <Facts>
           {place ? (
             <Fact label={t("restore.place")}>
@@ -30,7 +31,7 @@ export function RestoreSource({ place, secret, note }: RestoreSourceProps) {
             </Fact>
           ) : null}
         </Facts>
-      </Sheet>
+      </Card>
       <p className="type-meta text-secondary">{note}</p>
     </div>
   )

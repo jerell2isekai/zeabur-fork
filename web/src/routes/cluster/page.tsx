@@ -9,7 +9,7 @@ import { AlertList, RecentNote } from "@/components/alerts"
 import { UnreadKinds, Unusable } from "@/components/refused"
 import { hasNews } from "@/model/alerts"
 import { ClusterGaps } from "@/components/gaps"
-import { FoldedRows, PageState, Sheet } from "@/components/section"
+import { FoldedRows, PageState } from "@/components/section"
 import { useT } from "@/i18n"
 import { ClusterProblem } from "@/components/cluster-problem"
 import { ClusterFrame } from "@/routes/cluster/frame"
@@ -20,6 +20,7 @@ import { UsageSection } from "@/routes/cluster/usage"
 import { Section } from "@/routes/cluster/section"
 import { RemovedServer } from "@/routes/cluster/server-remove"
 import { ServersSection } from "@/routes/cluster/servers"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 export function ClusterPage() {
   return (
@@ -63,9 +64,9 @@ function Suggestions() {
     <Section id="cluster-gaps" title={t("suggestions.title")}>
       <UnreadKinds errors={errors} />
       {items.length > 0 ? (
-        <Sheet>
+        <Card>
           <ClusterGaps gaps={items} />
-        </Sheet>
+        </Card>
       ) : null}
     </Section>
   )
@@ -118,7 +119,7 @@ function Attention() {
     )
   return (
     <Section id="cluster-attention" title={t("attention.title")} count={rows.length}>
-      <Sheet>
+      <Card>
         <FoldedRows items={rows} limit={ATTENTION_SHOWN} keyOf={(row) => row.key}>
           {(row) =>
             "item" in row ? (
@@ -128,8 +129,8 @@ function Attention() {
             )
           }
         </FoldedRows>
-        {!notice ? null : <p className="px-5 py-3 type-meta text-secondary">{notice}</p>}
-      </Sheet>
+        {!notice ? null : <p className="px-4 py-3 type-meta text-secondary">{notice}</p>}
+      </Card>
     </Section>
   )
 }

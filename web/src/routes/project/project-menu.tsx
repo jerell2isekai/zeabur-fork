@@ -67,9 +67,7 @@ export function ProjectMenu({
   return (
     <>
       <Menu>
-        <MenuTrigger
-          render={<Button variant="outline" size="icon-sm" aria-label={t("project.menu")} />}
-        >
+        <MenuTrigger render={<Button variant="secondary" icon aria-label={t("project.menu")} />}>
           <DotsThreeIcon aria-hidden="true" />
         </MenuTrigger>
         <MenuContent align="end">
@@ -98,7 +96,7 @@ export function ProjectMenu({
         }}
         title={shown?.title}
         closeLabel={t("common.close")}
-        size="xl"
+        className="sm:max-w-xl"
       >
         {shown?.body()}
       </Drawer>

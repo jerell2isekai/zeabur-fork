@@ -6,7 +6,7 @@ import { isUnread, isStatus, type Schemas } from "@/api/client"
 import { serviceServersQuery, type PlacedResource } from "@/api/service-servers"
 import { PlannedYaml } from "@/components/plan/planned-objects"
 import { FormField } from "@/components/form-field"
-import { Entry, FoldedRows, Sheet } from "@/components/section"
+import { Entry, FoldedRows } from "@/components/section"
 import { SettingButton, SettingDrawer, SettingRow, useReadOnly } from "@/components/setting-rows"
 import { useT, type Translate } from "@/i18n"
 import { useQuantityFormat } from "@/lib/quantity"
@@ -35,6 +35,7 @@ import {
 import { Button } from "@zeabur-oss/design-system/components/button"
 import { Checkbox } from "@zeabur-oss/design-system/components/checkbox"
 import { Select } from "@zeabur-oss/design-system/components/select"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 type Servers = Schemas.ServiceServers
 type Server = Schemas.ServiceServer
@@ -162,7 +163,6 @@ function Otherwise({ form, onChange }: Omit<FieldsProps, "now">) {
   return (
     <FormField label={t("runsOn.otherwise")}>
       <Select
-        size="sm"
         className="w-fit"
         value={form.otherwise}
         onValueChange={(value) =>
@@ -190,20 +190,13 @@ function More({ placed, now, form, onChange }: FieldsProps & { placed: Placed })
           <Button
             type="button"
             variant="ghost"
-            size="sm"
             onClick={() => onChange({ ...form, by: byLabel ? "servers" : "labels" })}
           >
             {t(byLabel ? "runsOn.byServer" : "runsOn.byLabel")}
           </Button>
         ) : null}
         {next ? (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            aria-expanded={yaml}
-            onClick={() => setYaml(!yaml)}
-          >
+          <Button type="button" variant="ghost" aria-expanded={yaml} onClick={() => setYaml(!yaml)}>
             {t(yaml ? "runsOn.yaml.hide" : "runsOn.yaml")}
           </Button>
         ) : null}
@@ -260,12 +253,12 @@ function Concluded({ now, form }: Omit<FieldsProps, "onChange">) {
     unknown || type === "unmatched" || type === "data" || (type === "only" && names.length === 1)
   return (
     <div aria-live="polite">
-      <Sheet>
+      <Card>
         <Entry health={risky ? "warn" : "ok"} title={title}>
           <p className="text-pretty text-secondary">{why}</p>
           {unknown ? <p className="text-secondary">{t("runsOn.data.unknown")}</p> : null}
         </Entry>
-      </Sheet>
+      </Card>
     </div>
   )
 }
@@ -288,8 +281,7 @@ function Labels({
           <Button
             key={text}
             type="button"
-            size="xs"
-            variant={on ? "default" : "outline"}
+            variant={on ? "default" : "secondary"}
             aria-pressed={on}
             onClick={() => onChange(toggleLabel(form, key, value))}
           >
@@ -317,7 +309,7 @@ function ServerRows({ now, form, onChange }: FieldsProps) {
     return everywhere && form.all && server.reserved
   }
   return (
-    <Sheet>
+    <Card>
       {byLabel || dataOn ? null : (
         <ServerRow
           name={t("runsOn.all")}
@@ -346,7 +338,7 @@ function ServerRows({ now, form, onChange }: FieldsProps) {
           onTick={() => onChange(tickServer(form, servers, name, false))}
         />
       ))}
-    </Sheet>
+    </Card>
   )
 }
 
@@ -395,7 +387,7 @@ function ServerRow({
   onTick: (on: boolean) => void
 }) {
   return (
-    <label className="flex items-start gap-3 px-5 py-3 type-body">
+    <label className="flex items-start gap-3 px-4 py-3 type-body">
       <span className="flex h-5 items-center">
         <Checkbox
           checked={checked}

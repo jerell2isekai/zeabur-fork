@@ -227,7 +227,6 @@ function OpenDatabase({ project, copy }: CopyProps) {
   return (
     <Button
       variant={copy.restored?.stage === "unknown" ? "default" : "secondary"}
-      size="sm"
       nativeButton={false}
       render={<Link {...databaseLink(project, copy)} />}
     >
@@ -264,7 +263,7 @@ function TryAgain({
     <>
       {copy.engine === "mongodb" && copy.restored?.failure ? (
         <GateTip gate={gate}>
-          <Button variant={primary ? "default" : "secondary"} size="sm" onClick={plan}>
+          <Button variant={primary ? "default" : "secondary"} onClick={plan}>
             {t("common.retry")}
           </Button>
         </GateTip>
@@ -404,7 +403,6 @@ function MoveServices({
       <GateTip gate={gate}>
         <Button
           variant={primary ? "default" : "secondary"}
-          size="sm"
           onClick={() =>
             planner.plan({
               title: t("db.restored.pointTitle", to.name),
@@ -559,7 +557,7 @@ function PointStep({
       {ready && changes.length > 0 ? (
         <div className="mt-1.5">
           <GateTip gate={gate}>
-            <Button variant="secondary" size="sm" onClick={plan}>
+            <Button variant="secondary" onClick={plan}>
               {t("db.restored.point")}
             </Button>
           </GateTip>

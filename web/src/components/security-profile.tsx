@@ -30,7 +30,6 @@ export function SecurityProfileField({
     <div className="flex flex-col gap-2">
       <FormField label={t("part.security")} hint={picked ? `${picked} ${about}` : about}>
         <Select
-          size="sm"
           value={value}
           onValueChange={(profile) => onChange(profile as Profile)}
           items={profiles.map((p) => ({ value: p, label: t(`security.profile.${p}`) }))}

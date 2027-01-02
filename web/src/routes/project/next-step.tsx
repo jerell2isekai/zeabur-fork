@@ -16,7 +16,7 @@ export function NextStep({ project }: { project: string }) {
   const viewer = useAddChoices(project)?.none === true
   const stores = reading(useQuery(objectStorageQuery(project)))
   return (
-    <PageColumn gap="md" className="mb-12">
+    <PageColumn className="mb-12">
       <EmptyPage
         icon={StackIcon}
         title={t("project.noServices")}

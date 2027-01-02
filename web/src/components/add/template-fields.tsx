@@ -204,7 +204,6 @@ function DisplayNameField({ inputs: { template, name, setName } }: { inputs: Tem
   return (
     <FormField label={t("deploy.name")}>
       <Input
-        size="sm"
         defaultValue={name}
         placeholder={template.main?.name}
         maxLength={rules["TemplateChange.displayName"].maxLength}
@@ -233,7 +232,6 @@ function DomainField({
       errors={problem ? [t(`add.problem.host.${problem}`)] : []}
     >
       <TrimmedInput
-        size="sm"
         mono
         inputMode="url"
         value={host}

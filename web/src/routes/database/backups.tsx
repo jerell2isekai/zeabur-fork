@@ -12,7 +12,6 @@ import { More } from "@/components/bits"
 import { EmptyLine, EmptyPage } from "@/components/empty-page"
 import { GateTip, useGate } from "@/components/gate"
 import { InstallAlert } from "@/components/install-alert"
-import { ListRow } from "@/components/list-row"
 import { useDraftPlanner } from "@/components/plan/planner"
 import { UnreadKinds } from "@/components/refused"
 import { Schedule } from "@/components/schedule"
@@ -42,12 +41,14 @@ import {
 import { RestoreRows } from "@/components/restore-rows"
 import { DatabaseRestore, DatabaseRestores } from "@/components/database-backup/restore"
 import { Button } from "@zeabur-oss/design-system/components/button"
-import { Container } from "@zeabur-oss/design-system/components/container"
 import {
   SummaryCardSince,
   SummaryCardStatus,
   SummaryCardWord,
 } from "@zeabur-oss/design-system/components/summary-card"
+import { StatusDot } from "@/components/status"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Section } from "@/components/section"
 
 /** The backups the list opens with. */
 const SHOWN = 7
@@ -87,7 +88,7 @@ export function DatabaseBackups({
     )
   const props = { project, database, onOpen: setOpen }
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <RestoreRows>
         <DatabaseRestores all={all} project={project} database={database} />
       </RestoreRows>
@@ -128,9 +129,9 @@ function Standing(props: TabProps) {
   return (
     <section
       aria-label={t("db.tab.backups")}
-      className="overflow-hidden rounded-lg border border-main bg-card"
+      className="overflow-hidden rounded-lg border border-border bg-card"
     >
-      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4 px-5 py-5">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4 px-4 py-5">
         <div className="min-w-0 flex-1 basis-60">
           <SummaryCardStatus tone={tone}>
             <SummaryCardWord>{headline}</SummaryCardWord>
@@ -140,7 +141,7 @@ function Standing(props: TabProps) {
         <Actions {...props} start={start} />
       </div>
       {backupFieldsUnknown(database) ? null : (
-        <dl className="divide-y divide-main border-t border-main empty:hidden">
+        <dl className="divide-y divide-rule border-t border-border empty:hidden">
           {on ? (
             <CurrentFacts project={project} database={database} />
           ) : startable(database) ? (
@@ -249,7 +250,7 @@ function StartButtons({
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex gap-4 px-5 py-3">
+    <div className="flex gap-4 px-4 py-3">
       <dt className="w-16 shrink-0 type-body text-secondary">{label}</dt>
       <dd className="flex min-w-0 flex-1 flex-col gap-0.5 type-body text-main">{children}</dd>
     </div>
@@ -368,18 +369,16 @@ function Runs(props: TabProps) {
   const settings = backupsOn(database) && changeable(database)
   if (database.backups.runs.length === 0 && !settings) return null
   return (
-    <Container
+    <Section
       title={t("dbBackups.records")}
-      aria-label={t("dbBackups.records")}
-      variant="list"
-      titleAction={
+      action={
         settings ? (
           <More onClick={() => onOpen({ drawer: "settings" })}>{t("backups.settings")}</More>
         ) : undefined
       }
     >
       <RunList {...props} />
-    </Container>
+    </Section>
   )
 }
 
@@ -389,7 +388,7 @@ function RunList(props: TabProps) {
   const { runs, archiveFailure } = props.database.backups
   return (
     <>
-      <ul className="flex flex-col divide-y divide-main">
+      <ul className="flex flex-col divide-y divide-rule">
         {archiveFailure ? <ArchiveFailure failure={archiveFailure} /> : null}
         {runs.length === 0 ? (
           <li>
@@ -403,7 +402,7 @@ function RunList(props: TabProps) {
       {all || runs.length <= SHOWN ? null : (
         <button
           type="button"
-          className="flex w-full items-center justify-center gap-1 border-t border-main px-4 py-2.5 type-meta font-medium text-secondary transition-colors hover:bg-v2-surface-hover hover:text-main"
+          className="flex w-full items-center justify-center gap-1 border-t border-border px-4 py-2.5 type-meta font-medium text-secondary transition-colors hover:bg-hover hover:text-main"
           onClick={() => setAll(true)}
         >
           {t("dbBackups.showAll", runs.length)}
@@ -432,13 +431,13 @@ function ArchiveFailure({
   const { t, locale } = useI18n()
   return (
     <ListRow
-      tone="fail"
+      leading={<StatusDot health="fail" />}
       title={
         failure.since
           ? t("dbBackups.logFailedSince", formatDayTime(failure.since, locale))
           : t("dbBackups.logFailed")
       }
-      sub={
+      description={
         <>
           {t("db.backup.archiveHint")}
           <Said message={failure.message} />
@@ -465,24 +464,26 @@ function RunRow({ project, database, onOpen, run }: TabProps & { run: Schemas.Ba
   const title = at ? capitalized(formatDayTime(at, locale)) : run.name
   return (
     <ListRow
-      tone={stalled ? "warn" : TONE[run.outcome]}
+      leading={<StatusDot health={stalled ? "warn" : TONE[run.outcome]} />}
       title={title}
-      sub={<RunNote database={database} run={run} stalled={stalled} />}
-    >
-      {stalled ? <RemoveBackup project={project} database={database} run={run} /> : null}
-      {restorable ? (
-        <GateTip gate={gate}>
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-label={t("dbBackups.restoreFrom", title)}
-            onClick={() => onOpen({ drawer: "restore", backup: run.name })}
-          >
-            {t("restore.action")}
-          </Button>
-        </GateTip>
-      ) : null}
-    </ListRow>
+      description={<RunNote database={database} run={run} stalled={stalled} />}
+      actions={
+        <>
+          {stalled ? <RemoveBackup project={project} database={database} run={run} /> : null}
+          {restorable ? (
+            <GateTip gate={gate}>
+              <Button
+                variant="ghost"
+                aria-label={t("dbBackups.restoreFrom", title)}
+                onClick={() => onOpen({ drawer: "restore", backup: run.name })}
+              >
+                {t("restore.action")}
+              </Button>
+            </GateTip>
+          ) : null}
+        </>
+      }
+    />
   )
 }
 
@@ -542,7 +543,6 @@ function RemoveBackup({
       <GateTip gate={gate}>
         <Button
           variant="secondary"
-          size="sm"
           onClick={() =>
             planner.ask(
               zeabur.planRemoveDatabaseBackup(project, database.engine, database.name, run.name),

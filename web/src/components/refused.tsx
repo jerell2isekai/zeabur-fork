@@ -1,5 +1,4 @@
 import type { ReactNode } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
 import LockSimpleIcon from "~icons/ph/lock-simple"
 import WarningCircleIcon from "~icons/ph/warning-circle"
 
@@ -150,10 +149,7 @@ function detailsOf(
 function DetailsTrigger({ children }: { children?: ReactNode }) {
   const t = useT()
   return (
-    <CollapsibleTrigger variant="disclosure">
-      <CaretRightIcon aria-hidden="true" />
-      {children ?? t("refused.details")}
-    </CollapsibleTrigger>
+    <CollapsibleTrigger variant="disclosure">{children ?? t("refused.details")}</CollapsibleTrigger>
   )
 }
 

@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react"
 
 /** The rows of one Settings section: no box around them, a hairline above and between. */
 export function SettingRows(props: ComponentProps<"div">) {
-  return <div className="divide-y divide-v2-border border-t border-v2-border" {...props} />
+  return <div className="divide-y divide-rule border-t border-border" {...props} />
 }
 
 /** One Settings row: label and hint on the left, the control on the right. */

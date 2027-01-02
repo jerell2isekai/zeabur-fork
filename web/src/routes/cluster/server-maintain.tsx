@@ -17,7 +17,7 @@ import { LoadingRows } from "@/components/page"
 import { FormDrawer } from "@/components/plan/plan-drawer"
 import { Problem } from "@/components/problem"
 import { UnreadKinds } from "@/components/refused"
-import { Entry, FoldedNames, FoldedRows, Sheet } from "@/components/section"
+import { Entry, FoldedNames, FoldedRows } from "@/components/section"
 import { useT } from "@/i18n"
 import { openClusterKubectl } from "@/lib/dock"
 import { store } from "@/lib/stores"
@@ -35,6 +35,7 @@ import { Checkbox } from "@zeabur-oss/design-system/components/checkbox"
 import { Input } from "@zeabur-oss/design-system/components/input"
 import { Label } from "@zeabur-oss/design-system/components/label"
 import { RadioGroup, RadioOption } from "@zeabur-oss/design-system/components/radio"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 type Choice = "keep" | "move"
 
@@ -113,7 +114,7 @@ export function MaintainDrawer({
       onClose={onClose}
       footer={
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <Button variant="ghost" size="sm" onClick={onClose}>
+          <Button variant="ghost" onClick={onClose}>
             {t("plan.cancel")}
           </Button>
           {moving ? (
@@ -126,7 +127,6 @@ export function MaintainDrawer({
             />
           ) : (
             <Button
-              size="sm"
               disabled={!plan.data || plan.isFetching}
               loading={keep.isPending}
               onClick={() => plan.data && keep.mutate(plan.data)}
@@ -224,11 +224,10 @@ function MoveButtons({
           {t("maint.move.allowFirst")}
         </p>
       ) : null}
-      <Button variant="outline" size="sm" disabled={blocked} onClick={onDryRun}>
+      <Button variant="secondary" disabled={blocked} onClick={onDryRun}>
         {t("maint.dryRun")}
       </Button>
       <Button
-        size="sm"
         disabled={blocked || !drain.data || refused || !validTimeout(options.timeout)}
         aria-describedby={refused ? "move-refused" : undefined}
         onClick={onMove}
@@ -253,11 +252,11 @@ function WhileOff({ node, warnings }: { node: string; warnings: Schemas.Maintena
   )
   if (!text) return null
   return (
-    <Sheet>
+    <Card>
       <Entry health="warn" title={t(unread ? "maint.warn.serversNotChecked" : "maint.off")}>
         <p className="text-pretty text-secondary">{text}</p>
       </Entry>
-    </Sheet>
+    </Card>
   )
 }
 
@@ -313,7 +312,7 @@ function OnServer({
         <Problem error={drain.error} />
       ) : (
         <>
-          <Sheet>
+          <Card>
             <FoldedRows
               items={told}
               limit={SERVICES_SHOWN}
@@ -347,9 +346,9 @@ function OnServer({
               </Entry>
             ) : null}
             {services.length === 0 && drain.data.errors.length === 0 ? (
-              <p className="px-5 py-4 type-body text-secondary">{t("maint.affects.none")}</p>
+              <p className="px-4 py-4 type-body text-secondary">{t("maint.affects.none")}</p>
             ) : null}
-          </Sheet>
+          </Card>
           <UnreadKinds errors={drain.data.errors} />
         </>
       )}
@@ -427,7 +426,7 @@ function DrainCommand({
     <DrawerSection
       title={t("maint.command")}
       action={
-        <Button variant="ghost" size="sm" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <Button variant="ghost" aria-expanded={open} onClick={() => setOpen(!open)}>
           {t("maint.options")}
         </Button>
       }
@@ -462,13 +461,7 @@ function DrainCommand({
               onChange={(event) => onChange({ ...options, timeout: event.target.value.trim() })}
             />
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            className="self-start"
-            disabled={!timeoutOk}
-            onClick={onFill}
-          >
+          <Button variant="secondary" className="self-start" disabled={!timeoutOk} onClick={onFill}>
             {t("maint.drain.open")}
           </Button>
         </div>

@@ -52,9 +52,7 @@ export function LetAiWrite({ project, build }: { project: string; build: string 
   return (
     <Failed why={t("aiBuilder.planFailed.on")}>
       <GateTip gate={gate}>
-        <Button size="sm" onClick={ask}>
-          {t("add.method.agent")}
-        </Button>
+        <Button onClick={ask}>{t("add.method.agent")}</Button>
       </GateTip>
       {dialog}
     </Failed>

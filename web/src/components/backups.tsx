@@ -62,7 +62,7 @@ export function CoverageState({ coverage }: { coverage: Coverage }) {
   const at = coverage.standing?.failingSince ?? finished?.finishedAt ?? finished?.startedAt
   return (
     <span className="flex shrink-0 items-center gap-2">
-      <StatusPill health={badge.health} size="sm" dot={badge.dot}>
+      <StatusPill health={badge.health} dot={badge.dot}>
         {badge.label}
       </StatusPill>
       {at ? <Ago iso={at} className="type-meta text-muted-foreground" /> : null}
@@ -177,7 +177,7 @@ function PointNote({ run, stalled }: { run: Schemas.BackupRun; stalled: boolean 
 function PointOutcome({ run, stalled }: { run: Schemas.BackupRun; stalled: boolean }) {
   const t = useT()
   return (
-    <StatusPill health={stalled ? "warn" : outcomeHealth[run.outcome]} size="sm">
+    <StatusPill health={stalled ? "warn" : outcomeHealth[run.outcome]}>
       {stalled ? t("db.backup.stalled") : t(`backups.${run.outcome}`)}
     </StatusPill>
   )

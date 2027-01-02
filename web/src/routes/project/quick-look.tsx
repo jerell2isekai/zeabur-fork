@@ -114,14 +114,14 @@ export function QuickLook({
               {serviceTitle(service)}
             </h2>
             <span className="flex flex-wrap items-center gap-2">
-              <ServiceStatus status={statusOf(service)} size="sm" counts swap />
+              <ServiceStatus status={statusOf(service)} counts swap />
             </span>
           </div>
-          <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={t("common.close")}>
+          <Button variant="ghost" icon onClick={onClose} aria-label={t("common.close")}>
             <XIcon aria-hidden="true" />
           </Button>
         </div>
-        <Link {...serviceLink(project, service)} className={cn(buttonVariants({ size: "sm" }))}>
+        <Link {...serviceLink(project, service)} className={cn(buttonVariants({}))}>
           <ArrowSquareOutIcon aria-hidden="true" data-icon="inline-start" />
           {t("quickLook.open")}
         </Link>

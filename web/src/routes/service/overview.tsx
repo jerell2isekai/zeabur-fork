@@ -42,12 +42,12 @@ export function OverviewTab({
   const className = failed ? "@3xl:col-span-2" : undefined
   return (
     <div className="@container">
-      <div className="flex flex-col gap-4 @3xl:gap-5">
+      <div className="flex flex-col gap-6">
         <ServiceNumbers project={project} service={service} facts={facts}>
           {notices}
         </ServiceNumbers>
         <ServiceSecurity {...shown} network={network} loaded={isSettled(facts)} />
-        <div className="grid gap-4 @3xl:grid-cols-2 @3xl:gap-5">
+        <div className="grid gap-6 @3xl:grid-cols-2">
           <ServiceDetails
             {...shown}
             services={services}

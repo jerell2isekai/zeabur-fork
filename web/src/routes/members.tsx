@@ -17,7 +17,7 @@ import { MembersFrame, NotInstalled, RowFrame } from "@/components/members/page"
 import { PersonDrawer } from "@/components/members/person"
 import { Problem } from "@/components/problem"
 import { RefusedSome, UnreadList, Unusable } from "@/components/refused"
-import { ColumnNames, Entry, FoldedRows, Section, Sheet } from "@/components/section"
+import { ColumnNames, Entry, FoldedRows, Section } from "@/components/section"
 import { useT } from "@/i18n"
 import { listItems, unreadError } from "@/lib/status"
 import {
@@ -35,6 +35,7 @@ import {
 } from "@/model/members"
 import { Avatar } from "@zeabur-oss/design-system/components/avatar"
 import { Button } from "@zeabur-oss/design-system/components/button"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 type Open =
   | { kind: "invite" }
@@ -52,7 +53,6 @@ export function MembersPage() {
         data.installed && !unreadError(data.items) ? (
           <GateTip gate={manageGate(data)}>
             <Button
-              size="sm"
               disabled={linkState(data.setupLinks) !== "ready"}
               onClick={() => setOpen({ kind: "invite" })}
             >
@@ -122,11 +122,11 @@ function MembersBody({
   if (unread)
     return (
       <section aria-label={t("members.everyone")}>
-        <Sheet>
-          <div className="px-5 py-3">
+        <Card>
+          <div className="px-4 py-3">
             <UnreadList error={unread} />
           </div>
-        </Sheet>
+        </Card>
       </section>
     )
   const items = listItems(data.items) ?? []
@@ -144,7 +144,7 @@ function MembersBody({
       <Unusable errors={data.errors} />
       {linksError ? (
         <Section id="members-pending" title={t("members.pending")}>
-          <div className="px-5 py-3">
+          <div className="px-4 py-3">
             <UnreadList error={linksError} />
           </div>
         </Section>
@@ -167,11 +167,11 @@ function NeedLink({
 }) {
   if (members.length === 0) return null
   return (
-    <Sheet>
+    <Card>
       <FoldedRows items={members} limit={NEED_LINK_SHOWN} keyOf={(m) => m.username}>
         {(member) => <NeedsLink member={member} manage={manage} onOpen={onOpen} />}
       </FoldedRows>
-    </Sheet>
+    </Card>
   )
 }
 
@@ -194,8 +194,7 @@ function NeedsLink({
       action={
         <GateTip gate={manage}>
           <Button
-            size="sm"
-            variant="outline"
+            variant="secondary"
             loading={create.isPending}
             onClick={() => create.mutate(member.username)}
           >
@@ -239,7 +238,7 @@ function MemberList({
       ) : null}
       <section aria-label={t("members.everyone")}>
         {shown.length > 0 ? (
-          <Sheet>
+          <Card>
             <ColumnNames className="hidden gap-x-4 md:grid md:grid-cols-person">
               <span>{t("members.column.name")}</span>
               <span>{t("members.column.rights")}</span>
@@ -263,7 +262,7 @@ function MemberList({
                 )
               }
             </FoldedRows>
-          </Sheet>
+          </Card>
         ) : query ? (
           <NothingFound title={t("members.noMatch", query.trim())} onClear={() => setQuery("")} />
         ) : (
@@ -281,7 +280,7 @@ function StrangerRow({ invitation }: { invitation: Invitation }) {
     <RowFrame
       who={
         <span className="flex min-w-0 items-center gap-3">
-          <Avatar size="sm" shape="circle" name={invitation.username} />
+          <Avatar shape="circle" name={invitation.username} />
           <span className="truncate text-sm font-medium text-main" translate="no">
             {invitation.username}
           </span>

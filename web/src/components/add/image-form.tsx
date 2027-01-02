@@ -291,7 +291,6 @@ function ImageField({ fields, problems, check }: FieldProps) {
           )}
         >
           <Input
-            size="sm"
             mono
             value={name}
             placeholder="ghcr.io/acme/web"
@@ -307,7 +306,6 @@ function ImageField({ fields, problems, check }: FieldProps) {
       </div>
       <FormField label={t("images.version")} hint={image && !hasTag(image) ? t("add.noTag") : null}>
         <TrimmedInput
-          size="sm"
           mono
           value={version}
           placeholder="latest"
@@ -355,7 +353,6 @@ function ImageMore(props: FieldProps) {
         {options.port && !portUnknown ? <ImagePort {...props} /> : null}
         <FormField label={t("add.replicas")} hint={volume ? t("add.replicasFixed") : undefined}>
           <Select
-            size="sm"
             className="w-full"
             value={String(service.replicas)}
             disabled={volume}
@@ -444,7 +441,6 @@ function VolumeFields({ fields, problems, check }: FieldProps) {
               errors={check.shown(problems.mountPath, () => t("add.problem.volumePath"))}
             >
               <Input
-                size="sm"
                 mono
                 value={extras.mountPath}
                 onChange={(event) => more({ mountPath: event.target.value })}

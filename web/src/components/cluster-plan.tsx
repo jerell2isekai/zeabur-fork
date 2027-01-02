@@ -109,19 +109,18 @@ function PlanFooter({
   const expired = left !== undefined && left <= 0
   return (
     <div className="flex w-full flex-wrap items-center gap-2">
-      <Button variant="ghost" size="sm" onClick={onCancel}>
+      <Button variant="ghost" onClick={onCancel}>
         {t("plan.cancel")}
       </Button>
       {ready ? <Expiry left={left} /> : null}
       <span className="ml-auto flex flex-wrap justify-end gap-2">
         {other}
         {expired ? (
-          <Button size="sm" variant="outline" onClick={onReplan}>
+          <Button variant="secondary" onClick={onReplan}>
             {t("plan.replan")}
           </Button>
         ) : (
           <Button
-            size="sm"
             variant={destructive ? "destructive" : "default"}
             disabled={!ready}
             loading={applying}

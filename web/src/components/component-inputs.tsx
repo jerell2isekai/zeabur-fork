@@ -32,8 +32,8 @@ import {
   type TemplateInput,
 } from "@/model/inputs"
 import { classNamed, offeredClasses, type ProjectStorage } from "@/model/storage"
-import { Button } from "@zeabur-oss/design-system/components/button"
 import { Skeleton } from "@zeabur-oss/design-system/components/skeleton"
+import { LinkButton } from "@/components/bits"
 
 const MapInput = lazy(() => import("@/components/map-input").then((m) => ({ default: m.MapInput })))
 
@@ -218,9 +218,7 @@ function ComponentField({ field, storage }: ComponentFieldProps) {
       )}
       {field.value && field.value !== field.fallback ? (
         <div>
-          <Button size="sm" variant="link" onClick={() => field.onChange("")}>
-            {t("components.useDefault")}
-          </Button>
+          <LinkButton onClick={() => field.onChange("")}>{t("components.useDefault")}</LinkButton>
         </div>
       ) : null}
     </div>
@@ -261,7 +259,7 @@ export function OtherInputs({ fields, values, checked, onChange }: InputsProps) 
         checked ? editorProblems(fields, release, values).map((problem) => wordsOf(t, problem)) : []
       }
     >
-      <Suspense fallback={<Skeleton variant="card" className="h-24 w-full" />}>
+      <Suspense fallback={<Skeleton className="h-24 w-full" />}>
         <MapInput
           label={release.release}
           value={givenLayer(values, release) ?? release.layer}

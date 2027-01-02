@@ -8,13 +8,12 @@ import type { Schemas } from "@/api/client"
 import { membersQuery } from "@/api/members"
 import { EmptyPage } from "@/components/empty-page"
 import { useClusterAdmin } from "@/components/gate"
-import { PageTabsList } from "@/components/page-tabs"
 import { Problem } from "@/components/problem"
 import { useT } from "@/i18n"
 import { PageColumn } from "@zeabur-oss/design-system/components/page-column"
 import { PageHeader } from "@zeabur-oss/design-system/components/page-header"
 import { Skeleton } from "@zeabur-oss/design-system/components/skeleton"
-import { Tabs, TabsTrigger } from "@zeabur-oss/design-system/components/tabs"
+import { Tabs, TabsTrigger, TabsList } from "@zeabur-oss/design-system/components/tabs"
 
 const paths = {
   members: "/members",
@@ -45,20 +44,20 @@ export function MembersTabs({
       className="flex flex-col"
     >
       <header className="pt-6 md:pt-8">
-        <PageColumn gap="sm">
-          <PageHeader title={t("members.title")} actions={action} />
-          <PageTabsList label={t("members.tabs")} ruled>
-            <TabsTrigger value="members">{t("members.title")}</TabsTrigger>
-            <TabsTrigger value="tokens">{t("apiTokens.title")}</TabsTrigger>
-            {admin || tab === "apps" ? (
-              <TabsTrigger value="apps">{t("apps.title")}</TabsTrigger>
-            ) : null}
-          </PageTabsList>
+        <PageColumn>
+          <div className="flex flex-col gap-3">
+            <PageHeader title={t("members.title")} actions={action} />
+            <TabsList aria-label={t("members.tabs")} ruled>
+              <TabsTrigger value="members">{t("members.title")}</TabsTrigger>
+              <TabsTrigger value="tokens">{t("apiTokens.title")}</TabsTrigger>
+              {admin || tab === "apps" ? (
+                <TabsTrigger value="apps">{t("apps.title")}</TabsTrigger>
+              ) : null}
+            </TabsList>
+          </div>
         </PageColumn>
       </header>
-      <PageColumn gap="lg" className="mt-6 mb-12">
-        {children}
-      </PageColumn>
+      <PageColumn className="mt-6 mb-12">{children}</PageColumn>
     </Tabs>
   )
 }
@@ -80,7 +79,7 @@ export function MembersFrame({
   return (
     <MembersTabs tab={tab} action={data ? action(data) : undefined}>
       {isPending ? (
-        <Skeleton variant="card" className="h-50" />
+        <Skeleton className="h-50" />
       ) : data ? (
         children(data)
       ) : (
@@ -103,7 +102,7 @@ export function RowFrame({
   action: ReactNode
 }) {
   return (
-    <div className="relative grid min-h-14 grid-cols-invitation-phone items-center gap-x-4 gap-y-0.5 px-5 py-2.5 type-body hover:bg-v2-surface-hover md:grid-cols-person">
+    <div className="relative grid min-h-14 grid-cols-invitation-phone items-center gap-x-4 gap-y-0.5 px-4 py-2.5 type-body hover:bg-hover md:grid-cols-person">
       {who}
       <span className="flex min-w-0 flex-col text-main max-md:order-last max-md:col-span-2 max-md:pl-10 max-md:type-meta max-md:text-secondary">
         {rights.map((line) => (

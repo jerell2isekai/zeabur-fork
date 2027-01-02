@@ -16,8 +16,8 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@zeabur-oss/design-sys
 
 const row =
   "flex h-8 w-full min-w-0 items-center gap-2 rounded-md text-left text-sm transition-colors"
-const chosen = "bg-v2-surface-hover font-medium text-main"
-const quiet = "text-secondary hover:bg-v2-surface-hover hover:text-main"
+const chosen = "bg-hover font-medium text-main"
+const quiet = "text-secondary hover:bg-hover hover:text-main"
 const heading = "px-2 pt-1 pb-1.5 text-xs font-medium text-tertiary"
 
 export function Sidebar({
@@ -38,7 +38,7 @@ export function Sidebar({
   return (
     <nav
       aria-label={title}
-      className="hidden w-56 shrink-0 flex-col gap-3 overflow-y-auto border-r border-main bg-muted/30 p-2 @2xl:flex"
+      className="hidden w-56 shrink-0 flex-col gap-3 overflow-y-auto border-r border-border bg-muted/30 p-2 @2xl:flex"
     >
       {picker}
       <div>
@@ -97,7 +97,7 @@ export function PlacesMenu({
         render={
           <Button
             variant="ghost"
-            size={named ? "sm" : "icon-sm"}
+            icon={!named}
             aria-label={named && current ? `${title} ${current.name}` : title}
           />
         }

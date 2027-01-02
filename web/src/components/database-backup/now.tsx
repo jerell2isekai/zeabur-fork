@@ -39,12 +39,10 @@ export function useBackUpNow(project: string, database: Database) {
 export function BackUpNow({
   project,
   database,
-  size,
   name,
 }: {
   project: string
   database: Database
-  size?: "sm"
   /** The database, where the button is one of a list. */
   name?: string
 }) {
@@ -52,7 +50,7 @@ export function BackUpNow({
   if (!act) return null
   return (
     <>
-      <ActButton act={act} variant="secondary" size={size} name={name} />
+      <ActButton act={act} variant="secondary" name={name} />
       {dialog}
     </>
   )

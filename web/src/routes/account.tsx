@@ -2,17 +2,14 @@ import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { useState } from "react"
 import ArrowSquareOutIcon from "~icons/ph/arrow-square-out"
-import CaretRightIcon from "~icons/ph/caret-right"
 
 import { isUnread, type Schemas } from "@/api/client"
 import { accountQuery, membersQuery } from "@/api/members"
 import { whoamiQuery } from "@/api/queries/session"
-import { Fact, Facts, FoldedRows } from "@/components/section"
+import { FoldedRows, Section } from "@/components/section"
 import { NothingFound } from "@/components/empty-page"
 import { FilterField } from "@/components/filter-field"
-import { GroupRow } from "@/components/group"
 import { Problem } from "@/components/problem"
-import { SettingsGroup } from "@/components/setting-rows"
 import { useT } from "@/i18n"
 import {
   accessRows,
@@ -30,6 +27,8 @@ import {
   CollapsibleTrigger,
 } from "@zeabur-oss/design-system/components/collapsible"
 import { Skeleton } from "@zeabur-oss/design-system/components/skeleton"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Facts, Fact } from "@zeabur-oss/design-system/components/facts"
 
 type Account = Schemas.AccountView
 
@@ -38,15 +37,15 @@ type Account = Schemas.AccountView
 export function AccountPanels() {
   const t = useT()
   const account = useQuery(accountQuery)
-  if (account.isPending) return <Skeleton variant="card" className="h-40" />
+  if (account.isPending) return <Skeleton className="h-40" />
   if (isUnread(account))
     return <Problem error={account.error} what={t("refused.see", t("account.yours"))} />
   return (
     <>
-      <SettingsGroup title={t("account.title")}>
+      <Section title={t("account.title")}>
         <You account={account.data} />
         <SignIn url={account.data.manageSignInUrl} />
-      </SettingsGroup>
+      </Section>
       <Access account={account.data} />
     </>
   )
@@ -57,13 +56,10 @@ function You({ account }: { account: Account }) {
   const name = useQuery(whoamiQuery).data?.displayName || account.username
   return (
     <div>
-      <GroupRow title={<span translate="no">{name}</span>} />
+      <ListRow as="div" title={<span translate="no">{name}</span>} />
       <div className="px-4 pb-3">
         <Collapsible>
-          <CollapsibleTrigger variant="disclosure">
-            <CaretRightIcon aria-hidden="true" />
-            {t("account.kubernetes")}
-          </CollapsibleTrigger>
+          <CollapsibleTrigger variant="disclosure">{t("account.kubernetes")}</CollapsibleTrigger>
           <CollapsibleContent>
             <div className="pt-3">
               <Facts>
@@ -100,23 +96,25 @@ function SignIn({ url }: { url?: string | null }) {
   if (!url && ways.length === 0) return null
   const onlyPasskey = ways.length === 1 && you?.passkeys.length === 1
   return (
-    <GroupRow
+    <ListRow
+      as="div"
       title={t("account.signIn")}
-      sub={ways.length === 0 && members.isPending ? undefined : <Ways ways={ways} />}
-    >
-      {url ? (
-        <a
-          href={url}
-          target="_blank"
-          rel="noreferrer"
-          className={buttonVariants({ size: "sm", variant: "outline" })}
-        >
-          {t(onlyPasskey ? "account.addWay" : "account.manageSignIn")}
-          <ArrowSquareOutIcon aria-hidden="true" data-icon="inline-end" />
-          <span className="sr-only">{t("common.newTab")}</span>
-        </a>
-      ) : null}
-    </GroupRow>
+      description={ways.length === 0 && members.isPending ? undefined : <Ways ways={ways} />}
+      actions={
+        url ? (
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonVariants({ variant: "secondary" })}
+          >
+            {t(onlyPasskey ? "account.addWay" : "account.manageSignIn")}
+            <ArrowSquareOutIcon aria-hidden="true" data-icon="inline-end" />
+            <span className="sr-only">{t("common.newTab")}</span>
+          </a>
+        ) : null
+      }
+    />
   )
 }
 
@@ -147,13 +145,17 @@ function Access({ account }: { account: Account }) {
   const shown = filterAccess(rows, query)
   if (account.clusterAdmin)
     return (
-      <SettingsGroup title={t("account.access")}>
-        <GroupRow title={t("account.allProjects")} sub={t("account.clusterAdmin")} />
-      </SettingsGroup>
+      <Section title={t("account.access")}>
+        <ListRow
+          as="div"
+          title={t("account.allProjects")}
+          description={t("account.clusterAdmin")}
+        />
+      </Section>
     )
   return (
     <div className="flex flex-col gap-3">
-      <SettingsGroup title={t("account.access")}>
+      <Section title={t("account.access")}>
         {accessHasFilter(rows.length) ? (
           <div className="px-4 py-3">
             <FilterField value={query} onChange={setQuery} label={t("account.filter")} wide />
@@ -174,7 +176,7 @@ function Access({ account }: { account: Account }) {
             {t(account.projects ? "account.noProjects" : "account.unlisted")}
           </p>
         )}
-      </SettingsGroup>
+      </Section>
       <p className="type-meta text-secondary">{t("account.askAdmin")}</p>
     </div>
   )
@@ -189,7 +191,8 @@ function AccessRow({ project }: { project: ProjectAccess }) {
   } as const
   const role = project.role === "none" ? undefined : project.role
   return (
-    <GroupRow
+    <ListRow
+      as="div"
       title={
         <Link
           to="/projects/$project"
@@ -200,11 +203,12 @@ function AccessRow({ project }: { project: ProjectAccess }) {
           {projectName(project)}
         </Link>
       }
-      sub={t(role ? means[role] : "account.unreadHint")}
-    >
-      <Badge variant={role ? "secondary" : "warn"}>
-        {t(role ? `account.role.${role}` : "account.unread")}
-      </Badge>
-    </GroupRow>
+      description={t(role ? means[role] : "account.unreadHint")}
+      actions={
+        <Badge variant={role ? "neutral" : "warn"}>
+          {t(role ? `account.role.${role}` : "account.unread")}
+        </Badge>
+      }
+    />
   )
 }

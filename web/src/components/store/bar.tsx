@@ -34,7 +34,7 @@ export function PageBar({
 }) {
   return (
     <div className="@container/bar flex items-center gap-3 pt-3.5 pb-1.5 md:pt-4 md:pb-2">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-main bg-card">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-card">
         {icon}
       </span>
       {edit.editing ? (
@@ -129,13 +129,7 @@ export function BarButton({ act }: { act: Act }) {
   return (
     <>
       <ActButton act={act} variant="secondary" className="hidden @3xl/bar:inline-flex" />
-      <ActButton
-        act={act}
-        variant="secondary"
-        size="icon"
-        iconOnly
-        className="max-sm:hidden @3xl/bar:hidden"
-      />
+      <ActButton act={act} variant="secondary" iconOnly className="max-sm:hidden @3xl/bar:hidden" />
     </>
   )
 }

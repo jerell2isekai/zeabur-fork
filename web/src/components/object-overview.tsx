@@ -2,7 +2,6 @@
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import type { ReactNode } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
 
 import { isUnread } from "@/api/client"
 import { objectEventsQuery } from "@/api/queries/events"
@@ -99,7 +98,6 @@ function StatusSection({ parts, name }: { parts: StatusParts; name: string }) {
         {parts.nested ? (
           <Collapsible>
             <CollapsibleTrigger variant="disclosure">
-              <CaretRightIcon aria-hidden="true" />
               {t("object.moreStatus", Object.keys(parts.nested).join(", "))}
             </CollapsibleTrigger>
             <CollapsibleContent>
@@ -138,7 +136,7 @@ function Controls({ project, controls }: { project: string; controls: Service[] 
             <span className="shrink-0 type-meta text-muted-foreground">
               {kindName(t, service.kind)}
             </span>
-            <ServiceStatus status={statusOf(service)} size="sm" className="ml-auto shrink-0" />
+            <ServiceStatus status={statusOf(service)} className="ml-auto shrink-0" />
           </li>
         ))}
       </ul>

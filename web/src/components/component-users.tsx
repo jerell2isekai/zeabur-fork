@@ -4,16 +4,17 @@ import { Link } from "@tanstack/react-router"
 
 import { isStatus, isUnread, type Schemas } from "@/api/client"
 import { componentUsersQuery } from "@/api/queries/components"
-import { Entry, FoldedRows, Sheet } from "@/components/section"
+import { Entry, FoldedRows } from "@/components/section"
 import { useT, type Translate } from "@/i18n"
 import { claimObjectLink, databaseLink, objectStorageLink, serviceLink } from "@/lib/place"
 import { buttonVariants } from "@zeabur-oss/design-system/components/button"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 type User = Schemas.ComponentUser
 
 const keyOf = ({ namespace, kind, name }: User) => `${namespace}/${kind}/${name}`
 
-const linkClass = buttonVariants({ variant: "ghost", size: "sm" })
+const linkClass = buttonVariants({ variant: "ghost" })
 
 /** Where the person sees it; none for an object that has no page of its own. */
 function UserLink({ user: { namespace, kind, name, database } }: { user: User }) {
@@ -72,10 +73,10 @@ export function ComponentUsers({ id }: { id: string }) {
       <h3 id="component-users" className="type-body font-medium text-main">
         {t("components.users")}
       </h3>
-      <Sheet>
+      <Card>
         <FoldedRows items={users} limit={5} keyOf={keyOf}>
           {(user) => (
-            <div className="flex min-h-14 items-center gap-3 px-5 py-2.5 type-body">
+            <div className="flex min-h-14 items-center gap-3 px-4 py-2.5 type-body">
               <div className="flex min-w-0 flex-1 flex-col gap-0.5" translate="no">
                 <span className="truncate text-main">{user.name}</span>
                 <span className="truncate type-meta text-secondary">{user.namespace}</span>
@@ -84,7 +85,7 @@ export function ComponentUsers({ id }: { id: string }) {
             </div>
           )}
         </FoldedRows>
-      </Sheet>
+      </Card>
     </section>
   )
 }
@@ -126,7 +127,7 @@ export function UsedBy({ id }: { id: string }) {
   const [first] = data.items
   if (!first) return null
   return (
-    <Sheet>
+    <Card>
       <Entry health="warn" title={t(wordOf(first), data.items.length)}>
         <FoldedRows items={data.items} limit={5} keyOf={keyOf}>
           {(user) => (
@@ -136,6 +137,6 @@ export function UsedBy({ id }: { id: string }) {
           )}
         </FoldedRows>
       </Entry>
-    </Sheet>
+    </Card>
   )
 }

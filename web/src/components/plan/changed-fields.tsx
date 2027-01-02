@@ -61,7 +61,7 @@ export function ChangedFields({
                   : t("plan.fieldKept", field.conflict.manager)}
               </p>
             </div>
-            <Button variant="outline" size="xs" onClick={() => toggle(field)}>
+            <Button variant="secondary" onClick={() => toggle(field)}>
               {field.taken ? t("plan.keepCurrent") : t("plan.useTemplate")}
             </Button>
           </li>
@@ -70,12 +70,12 @@ export function ChangedFields({
       {fields.length > 1 ? (
         <div className="flex flex-wrap gap-2">
           {taken.length < fields.length ? (
-            <Button variant="ghost" size="sm" onClick={() => take(fields)}>
+            <Button variant="ghost" onClick={() => take(fields)}>
               {t("plan.useTemplateAll")}
             </Button>
           ) : null}
           {taken.length > 0 ? (
-            <Button variant="ghost" size="sm" onClick={() => take([])}>
+            <Button variant="ghost" onClick={() => take([])}>
               {t("plan.keepCurrentAll")}
             </Button>
           ) : null}

@@ -93,7 +93,7 @@ function Everything(props: Props & { staged: Staged; suffixes?: string[] }) {
   )
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       {undecided && endpoints.length === 0 && !refused.any ? (
         <NoAddress service={service}>{addressForm(true)}</NoAddress>
       ) : (

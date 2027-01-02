@@ -1,13 +1,6 @@
 import { invoke } from "@tauri-apps/api/core"
 import { Button } from "@zeabur-oss/design-system/components/button"
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@zeabur-oss/design-system/components/empty"
+import { Empty } from "@zeabur-oss/design-system/components/empty"
 import { Illustration } from "@zeabur-oss/design-system/components/illustration"
 import { Spinner } from "@zeabur-oss/design-system/components/spinner"
 import { useQuery } from "@tanstack/react-query"
@@ -36,15 +29,12 @@ export function ClusterPage() {
     return (
       <>
         {title}
-        <Empty className="h-screen">
-          <EmptyHeader>
-            <EmptyMedia>
-              <Spinner />
-            </EmptyMedia>
-            <EmptyTitle>{t("desktop.clusterOpening", name)}</EmptyTitle>
-            <EmptyDescription>{t("desktop.clusterOpeningBody")}</EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <Empty
+          className="h-screen"
+          icon={<Spinner />}
+          title={t("desktop.clusterOpening", name)}
+          description={t("desktop.clusterOpeningBody")}
+        />
       </>
     )
   }
@@ -52,25 +42,24 @@ export function ClusterPage() {
   return (
     <>
       {title}
-      <Empty className="h-screen">
-        <EmptyHeader>
-          <EmptyMedia>
-            <Illustration kind="error" />
-          </EmptyMedia>
-          <EmptyTitle>{t("desktop.clusterFailed", name)}</EmptyTitle>
-          <EmptyDescription className="break-words select-text">
+      <Empty
+        className="h-screen"
+        icon={<Illustration kind="error" />}
+        title={t("desktop.clusterFailed", name)}
+        description={
+          <span className="select-text">
             {String(error) === "proxy-url" ? t("desktop.clusterProxy") : String(error)}
-          </EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
+          </span>
+        }
+        action={
           <div className="flex flex-wrap justify-center gap-2">
             <Button onClick={() => void refetch()}>{t("desktop.clusterRetry")}</Button>
             <Button variant="secondary" onClick={() => void invoke("back_to_chooser")}>
               {t("desktop.clusterBack")}
             </Button>
           </div>
-        </EmptyContent>
-      </Empty>
+        }
+      />
     </>
   )
 }

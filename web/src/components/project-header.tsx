@@ -16,7 +16,7 @@ export function ProjectHeader({
 }) {
   const t = useT()
   return (
-    <header className="shrink-0 pt-6 pb-4 md:pt-8">
+    <header className="shrink-0 pt-6 pb-6 md:pt-8">
       <PageColumn>
         <PageHeader
           title={t(`project.entry.${entry}`)}

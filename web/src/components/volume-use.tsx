@@ -51,7 +51,6 @@ export function VolumeUse({ fill, className }: { fill: VolumeFill; className?: s
         {fill.replicas > 1 ? t("volume.fullestOf", used, fill.replicas) : used}
       </span>
       <Meter
-        size="sm"
         value={fill.share}
         tone={tone[fill.health]}
         label={`${used}, ${percent(fill.share)}`}

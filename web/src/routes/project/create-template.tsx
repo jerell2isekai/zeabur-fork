@@ -28,7 +28,7 @@ export function TemplatePage() {
   const deleting = useDeletion(project)
   if (deleting) return <ProjectDeleting key={project} project={project} />
   return (
-    <PageColumn width="content" gap="lg" className="my-6 md:my-8">
+    <PageColumn className="my-6 md:my-8">
       <Template />
     </PageColumn>
   )
@@ -165,7 +165,6 @@ function CopyChoice({
       {value && copies.length > 1 ? (
         <FormField label={t("add.templateCopy")}>
           <Select
-            size="sm"
             value={value.instance}
             translate="no"
             onValueChange={onChange}

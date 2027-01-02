@@ -6,9 +6,9 @@ import CaretRightIcon from "~icons/ph/caret-right"
 import { unreadWhy, isUnread, type Schemas } from "@/api/client"
 import { notificationsQuery } from "@/api/queries/alerts"
 import { uptimeHistoryQuery, uptimeQuery } from "@/api/queries/networking"
+import { TitleAction } from "@/components/title-action"
 import { More, Segmented } from "@/components/bits"
 import { gateOf, GateTip, useClusterAdmin, useGate } from "@/components/gate"
-import { Group, GroupAction, GroupRow } from "@/components/group"
 import { InstallAlert } from "@/components/install-alert"
 import { usePlanner } from "@/components/plan/planner"
 import { Problem } from "@/components/problem"
@@ -21,6 +21,8 @@ import { Trend } from "@/components/numbers/trend"
 import { Alert, AlertDescription } from "@zeabur-oss/design-system/components/alert"
 import { Button } from "@zeabur-oss/design-system/components/button"
 import { Skeleton } from "@zeabur-oss/design-system/components/skeleton"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Section } from "@/components/section"
 
 interface Props {
   shown: boolean
@@ -47,7 +49,7 @@ export function DomainCheck(props: Props) {
   const read = uptime.data && domain ? { uptime: uptime.data, domain } : undefined
   const unread = read?.uptime.historyUnavailable
   return (
-    <Group
+    <Section
       id="domain-check"
       title={t("check.title")}
       action={read?.domain.check ? <StopCheck {...props} {...read} /> : undefined}
@@ -61,7 +63,7 @@ export function DomainCheck(props: Props) {
       {unread && unread !== "empty" ? <Unread reason={unread} /> : null}
       {read?.domain.check ? <Running {...props} {...read} /> : null}
       {read && !read.domain.check ? <Off {...props} {...read} /> : null}
-    </Group>
+    </Section>
   )
 }
 
@@ -71,7 +73,7 @@ const Padded = ({ children }: { children: ReactNode }) => (
 
 /** Words in place of a control. */
 const Note = ({ children }: { children: ReactNode }) => (
-  <GroupRow title={<span className="font-normal text-secondary">{children}</span>} />
+  <ListRow as="div" title={<span className="font-normal text-secondary">{children}</span>} />
 )
 
 /** The component that checks is not in the cluster. */
@@ -94,24 +96,28 @@ function Off({ asksPassword, project, host, uptime, domain }: Props & Read) {
     )
   return (
     <>
-      <GroupRow title={t("check.offer")} sub={t("check.offerBody")}>
-        {create ? (
-          <GateTip gate={gate}>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() =>
-                planner.plan({
-                  title: t("title.uptimeOn", host),
-                  changes: [{ op: "create", object: create }],
-                })
-              }
-            >
-              {t("uptime.turnOn")}
-            </Button>
-          </GateTip>
-        ) : null}
-      </GroupRow>
+      <ListRow
+        as="div"
+        title={t("check.offer")}
+        description={t("check.offerBody")}
+        actions={
+          create ? (
+            <GateTip gate={gate}>
+              <Button
+                variant="secondary"
+                onClick={() =>
+                  planner.plan({
+                    title: t("title.uptimeOn", host),
+                    changes: [{ op: "create", object: create }],
+                  })
+                }
+              >
+                {t("uptime.turnOn")}
+              </Button>
+            </GateTip>
+          ) : null
+        }
+      />
       {planner.dialog}
     </>
   )
@@ -139,7 +145,7 @@ function StopCheck({ project, host, domain }: Props & Read) {
   return (
     <>
       <GateTip gate={gate}>
-        <GroupAction
+        <TitleAction
           onClick={() =>
             planner.plan({
               title: t("title.uptimeOff", host),
@@ -158,7 +164,7 @@ function StopCheck({ project, host, domain }: Props & Read) {
           }
         >
           {t("uptime.turnOff")}
-        </GroupAction>
+        </TitleAction>
       </GateTip>
       {planner.dialog}
     </>
@@ -280,7 +286,7 @@ function Events({ history }: { history: Schemas.UptimeHistory }) {
   if (events.length === 0) return <Note>{t("check.noOutage")}</Note>
   return (
     <>
-      <ul className="divide-y divide-main" aria-label={t("check.outages")}>
+      <ul className="divide-y divide-rule" aria-label={t("check.outages")}>
         {shown.map((event) => (
           <EventRow key={`${event.kind}/${event.start ?? ""}`} event={event} />
         ))}
@@ -299,10 +305,11 @@ function EventRow({ event }: { event: CheckEvent }) {
   const { kind, end } = event
   return (
     <li>
-      <GroupRow
-        lead={<StatusDot health={kind === "down" && !end ? "fail" : "idle"} />}
+      <ListRow
+        as="div"
+        leading={<StatusDot health={kind === "down" && !end ? "fail" : "idle"} />}
         title={eventWords(t, locale, event)}
-        sub={kind === "down" ? reasonWords(t, event.reason) : undefined}
+        description={kind === "down" ? reasonWords(t, event.reason) : undefined}
       />
     </li>
   )

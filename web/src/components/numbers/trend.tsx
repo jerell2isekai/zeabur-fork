@@ -4,8 +4,9 @@ import { lazy, Suspense, useRef, useState, type ReactNode } from "react"
 
 import { useT } from "@/i18n"
 import { MarkShape, type TrendProps } from "@/components/numbers/trend-mark"
-import { Container } from "@zeabur-oss/design-system/components/container"
 import { Skeleton } from "@zeabur-oss/design-system/components/skeleton"
+import { Section } from "@/components/section"
+import { CardBody } from "@zeabur-oss/design-system/components/card"
 
 const TrendChart = lazy(() => import("@/components/numbers/trend-chart"))
 
@@ -21,20 +22,17 @@ export function TrendCard({
   children: ReactNode
 }) {
   return (
-    <Container
-      title={title}
-      aria-label={title}
-      className="flex min-w-0 flex-col"
-      contentClassName="flex-1"
-    >
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        {figure === undefined ? null : (
-          <span className="type-figure text-main tabular-nums">{figure}</span>
-        )}
-        <span className="type-meta text-secondary tabular-nums">{note}</span>
-      </div>
-      {children}
-    </Container>
+    <Section title={title}>
+      <CardBody>
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          {figure === undefined ? null : (
+            <span className="type-figure text-main tabular-nums">{figure}</span>
+          )}
+          <span className="type-meta text-secondary tabular-nums">{note}</span>
+        </div>
+        {children}
+      </CardBody>
+    </Section>
   )
 }
 

@@ -55,7 +55,7 @@ export function RestoreVolumeButton({
   return (
     <>
       <GateTip gate={gate}>
-        <Button variant="outline" size="xs" onClick={() => setOpen(true)}>
+        <Button variant="secondary" onClick={() => setOpen(true)}>
           {t("restore.action")}
         </Button>
       </GateTip>
@@ -462,7 +462,7 @@ function RestoreAgain({
   return (
     <>
       <GateTip gate={gate}>
-        <Button size="sm" variant="secondary" onClick={() => setOpen(true)}>
+        <Button variant="secondary" onClick={() => setOpen(true)}>
           {t(retry ? "restore.volume.retry" : "restore.volume.over")}
         </Button>
       </GateTip>
@@ -556,7 +556,6 @@ function Swap({
     <>
       <GateTip gate={gate}>
         <Button
-          size="sm"
           variant={primary ? "default" : "secondary"}
           onClick={() =>
             planner.plan({
@@ -595,9 +594,7 @@ function StartAgain({
   return (
     <>
       <GateTip gate={gate}>
-        <Button size="sm" onClick={start}>
-          {t("volumeRestore.startTitle", service.name)}
-        </Button>
+        <Button onClick={start}>{t("volumeRestore.startTitle", service.name)}</Button>
       </GateTip>
       {planner.dialog}
     </>

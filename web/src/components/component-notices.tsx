@@ -1,13 +1,12 @@
 // What a person must know or decide about a component's plan before it goes on.
 import { Link } from "@tanstack/react-router"
 import type { ReactNode } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
 
 import type { Schemas } from "@/api/client"
 import { DetailsDisclosure } from "@/components/refused"
 import { Problem } from "@/components/problem"
 import { DocsLink } from "@/components/docs-link"
-import { Entry, Sheet } from "@/components/section"
+import { Entry } from "@/components/section"
 import { YamlBlock } from "@/components/yaml"
 import { useI18n, useT, type Translate, useSentence } from "@/i18n"
 import { serviceLink } from "@/lib/place"
@@ -22,6 +21,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@zeabur-oss/design-system/components/collapsible"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 /** The logs of a component's workload, or of the Job that installs it. */
 export function LogsLink({ workload }: { workload: Schemas.ObjectReference }) {
@@ -29,7 +29,7 @@ export function LogsLink({ workload }: { workload: Schemas.ObjectReference }) {
   return (
     <Link
       {...serviceLink(workload.namespace ?? "default", workload, { tab: "logs" })}
-      className={buttonVariants({ variant: "outline", size: "sm" })}
+      className={buttonVariants({ variant: "secondary" })}
     >
       {t("components.logs")}
     </Link>
@@ -127,13 +127,13 @@ export function ProgressNotice({
     : cause && cause !== "unreadable" && t(`components.chart.failure.${cause}`)
   const next = advice(t, p, Boolean(chart?.deployedOutside))
   return (
-    <Sheet>
+    <Card>
       <Entry health={progressHealth[p.verdict]} title={title}>
         {why ? <p className="text-pretty">{why}</p> : null}
         {next ? <p className="text-pretty text-secondary">{next}</p> : null}
         {p.next === "changeSettings" ? (
           <div>
-            <Button variant="outline" size="sm" onClick={onSettings}>
+            <Button variant="secondary" onClick={onSettings}>
               {t("gap.openSettings")}
             </Button>
           </div>
@@ -150,7 +150,7 @@ export function ProgressNotice({
         ) : null}
         <ProgressDetails progress={p} />
       </Entry>
-    </Sheet>
+    </Card>
   )
 }
 
@@ -169,7 +169,7 @@ export function ChangedSettings({
 }) {
   const t = useT()
   return (
-    <Sheet>
+    <Card>
       <Entry health="warn" title={t("sentence.problem.summary.componentSettingsChanged")}>
         {saved ? null : <p className="text-pretty text-secondary">{t("components.notSaved")}</p>}
         {error ? <Problem error={error} /> : null}
@@ -190,7 +190,7 @@ export function ChangedSettings({
           />
         )
       })}
-    </Sheet>
+    </Card>
   )
 }
 
@@ -226,7 +226,7 @@ function SettingValues({
     const single = typeof now !== "object" && typeof own !== "object"
     const edited = differences(valueIn(before, path), valueIn(draft, path)).length > 0
     return (
-      <div key={key} className="flex flex-col gap-2 px-5 py-4 type-body">
+      <div key={key} className="flex flex-col gap-2 px-4 py-4 type-body">
         <p className="break-words text-main">
           {multiple ? `${release.release}${t("common.sep")}${label}` : label}
         </p>
@@ -283,11 +283,11 @@ export function Conflicts({
       <h3 id="component-conflicts" className="type-body font-medium text-main">
         {t("components.conflicts", conflicts.length)}
       </h3>
-      <Sheet>
+      <Card>
         {conflicts.map(({ write, conflict }) => (
           <div
             key={`${write.namespace ?? ""}/${write.kind}/${write.name}/${conflict.field}`}
-            className="flex flex-col gap-2 px-5 py-4 type-body"
+            className="flex flex-col gap-2 px-4 py-4 type-body"
           >
             <p className="type-mono break-all text-main" translate="no">
               {conflict.field}
@@ -313,7 +313,7 @@ export function Conflicts({
             <p className="text-pretty text-secondary">{t("components.conflictControllerNext")}</p>
           </Entry>
         ) : null}
-      </Sheet>
+      </Card>
       {optional ? (
         <p className="type-meta text-secondary">{t("components.conflictOptional")}</p>
       ) : null}
@@ -376,7 +376,6 @@ export function Permissions({ component }: { component: Schemas.Component }) {
   return (
     <Collapsible>
       <CollapsibleTrigger variant="disclosure">
-        <CaretRightIcon aria-hidden="true" />
         {t("components.permissionsDetail")}
       </CollapsibleTrigger>
       <CollapsibleContent>
@@ -392,7 +391,7 @@ export function UpgradeWarning({ summary }: { summary: Schemas.Message }) {
   const t = useT()
   const sentence = useSentence()
   return (
-    <Sheet>
+    <Card>
       <Entry health="warn" title={sentence(summary)}>
         {summary.key === "problem.summary.veleroLocation" ? (
           <DocsLink page="upgrade/catalog-v4" anchor="velero">
@@ -404,7 +403,7 @@ export function UpgradeWarning({ summary }: { summary: Schemas.Message }) {
           </DocsLink>
         )}
       </Entry>
-    </Sheet>
+    </Card>
   )
 }
 
@@ -421,7 +420,7 @@ export function Warnings({
   const t = useT()
   if (warnings.length === 0) return null
   return (
-    <Sheet>
+    <Card>
       {warnings.map((warning) => {
         const { title, body } = warningWords(t, warning, nameOf(warning.component))
         return (
@@ -433,6 +432,6 @@ export function Warnings({
           </Entry>
         )
       })}
-    </Sheet>
+    </Card>
   )
 }

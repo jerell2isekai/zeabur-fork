@@ -1,5 +1,4 @@
 import type { ReactNode } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
 import WarningCircleIcon from "~icons/ph/warning-circle"
 
 import { ApiError, toProblem, type Problem as ProblemBody, type Schemas } from "@/api/client"
@@ -82,7 +81,7 @@ function Failure({
   // The problem's type names a page that explains its rule (RFC 9457, section 3.1.1).
   const page = isKind(body.kind) && body.type.startsWith("/problems/") ? body.type : undefined
   return (
-    <Alert variant="problem" role="alert">
+    <Alert variant="destructive" role="alert">
       <WarningCircleIcon aria-hidden="true" />
       <AlertTitle>{text.headline}</AlertTitle>
       <AlertDescription>
@@ -197,7 +196,6 @@ function Fold({
   return (
     <Collapsible>
       <CollapsibleTrigger variant="disclosure">
-        <CaretRightIcon aria-hidden="true" />
         {label}
         {extra}
       </CollapsibleTrigger>

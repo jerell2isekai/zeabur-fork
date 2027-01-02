@@ -9,7 +9,7 @@ import { GateTip, useHereGate } from "@/components/gate"
 import { usePlanner } from "@/components/plan/planner"
 import { Problem } from "@/components/problem"
 import { RefusedSome, Unusable } from "@/components/refused"
-import { Explain, FoldedRows } from "@/components/section"
+import { Explain, FoldedRows, Section } from "@/components/section"
 import { releasesQuery, serviceTimelineQuery } from "@/api/queries/deployments"
 import { mergeErrors } from "@/lib/status"
 import { Button } from "@zeabur-oss/design-system/components/button"
@@ -25,7 +25,6 @@ import type { ServicePlace } from "@/lib/page-places"
 import { phaseWord, RunRecord, RunRevision, useRunFacts } from "@/routes/service/build-run"
 import { Row } from "@/components/deployment-row"
 import { useReleaseWords } from "@/routes/service/release-words"
-import { Group } from "@/components/group"
 import { Comparison } from "@/routes/service/release-comparison"
 import { SourceSection, useServiceBuilds } from "@/routes/service/builds"
 import { imageParts, isTask, type Health, type Service } from "@/model/service"
@@ -71,11 +70,11 @@ export function DeploymentsTab({
   const rows = [...now, ...earlier]
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       {buildChoices(service)
         .filter((c) => !c.build)
         .map((choice) => (
-          <Card key={choice.container} variant="list">
+          <Card key={choice.container}>
             <SourceRow project={project} service={service} choice={choice} />
           </Card>
         ))}
@@ -89,7 +88,7 @@ export function DeploymentsTab({
           onTab={onTab}
         />
       ))}
-      <Group id="deployments" title={t("deployments.title")}>
+      <Section id="deployments" title={t("deployments.title")}>
         {timeline.data?.truncated ? (
           <p className="px-4 py-3 text-xs text-secondary">{t("timeline.truncated")}</p>
         ) : null}
@@ -117,7 +116,7 @@ export function DeploymentsTab({
             )
           }
         </FoldedRows>
-      </Group>
+      </Section>
       <UnreadHistory
         error={builds.error ?? unreadWhy(timeline)}
         errors={mergeErrors(builds.errors, historyErrors(timeline.data?.errors))}
@@ -215,7 +214,6 @@ function ReleaseItem({
             {current ? (
               <Button
                 variant="ghost"
-                size="sm"
                 aria-expanded={compared}
                 onClick={() => setCompared(!compared)}
               >
@@ -308,7 +306,6 @@ function RollbackButton({ managed, onClick }: { managed?: string | null; onClick
   const button = (
     <Button
       variant="ghost"
-      size="sm"
       disabled={!!managed}
       aria-label={t("deployments.rollbackTo")}
       onClick={onClick}

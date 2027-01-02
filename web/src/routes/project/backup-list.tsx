@@ -5,7 +5,6 @@ import HardDriveIcon from "~icons/ph/hard-drive"
 
 import * as zeabur from "@/api/zeabur"
 import { GateTip, useGate } from "@/components/gate"
-import { GroupRow } from "@/components/group"
 import { useDraftPlanner, usePlanner } from "@/components/plan/planner"
 import { Problem } from "@/components/problem"
 import { Schedule } from "@/components/schedule"
@@ -29,12 +28,12 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableHeader,
   TableRow,
 } from "@zeabur-oss/design-system/components/table"
 import { useState } from "react"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
 
 type Row = DatabaseRow | DiskRow
 
@@ -52,8 +51,8 @@ export function BackupList({ rows, ...props }: ListProps) {
   const t = useT()
   return (
     <>
-      <TableContainer className="max-lg:hidden">
-        <Table variant="ruled">
+      <Card className="max-lg:hidden">
+        <Table>
           <TableHeader>
             <TableRow>
               <TableHead>{t("data.name")}</TableHead>
@@ -95,8 +94,8 @@ export function BackupList({ rows, ...props }: ListProps) {
             ))}
           </TableBody>
         </Table>
-      </TableContainer>
-      <Card variant="list" className="lg:hidden">
+      </Card>
+      <Card className="lg:hidden">
         {rows.map((row) => (
           <Item key={row.key} {...props} row={row} />
         ))}
@@ -109,10 +108,11 @@ function Item(props: OneProps) {
   const { t, locale } = useI18n()
   const { row } = props
   return (
-    <GroupRow
-      lead={<StatusDot health={healthOf(row)} className="shrink-0" />}
+    <ListRow
+      as="div"
+      leading={<StatusDot health={healthOf(row)} className="shrink-0" />}
       title={<Name {...props} />}
-      sub={
+      description={
         <span className="flex flex-col">
           <Kind row={row} />
           {row.restorableTo ? (
@@ -124,9 +124,8 @@ function Item(props: OneProps) {
           <Note {...props} />
         </span>
       }
-    >
-      <Action {...props} />
-    </GroupRow>
+      actions={<Action {...props} />}
+    />
   )
 }
 
@@ -250,7 +249,7 @@ function DatabaseAction(props: OneProps & { row: DatabaseRow }) {
     return <Restore project={project} row={row} onOpen={onOpen} action="changeDatabases" />
   if (offer === "setUp") return <StartDatabase {...props} />
   return offer === "now" ? (
-    <BackUpNow project={project} database={row.database} size="sm" name={row.name} />
+    <BackUpNow project={project} database={row.database} name={row.name} />
   ) : null
 }
 
@@ -281,7 +280,6 @@ function Restore({
     <GateTip gate={gate}>
       <Button
         variant="ghost"
-        size="sm"
         aria-label={`${t("restore.action")} ${row.name}`}
         onClick={() => onOpen(row, "restore")}
       >
@@ -309,7 +307,6 @@ function StartDatabase({ project, row, onOpen }: OneProps & { row: DatabaseRow }
       <GateTip gate={gate}>
         <Button
           variant="secondary"
-          size="sm"
           disabled={!known}
           aria-label={`${t("dbBackups.start")} ${row.name}`}
           onClick={press}
@@ -333,7 +330,6 @@ function SetUpDisk({
     <GateTip gate={gate}>
       <Button
         variant="secondary"
-        size="sm"
         aria-label={`${t("dbBackups.start")} ${row.name}`}
         onClick={() => onOpen(row, "settings")}
       >
@@ -362,7 +358,6 @@ function DiskNow({ project, row }: { project: string; row: DiskRow }) {
       <GateTip gate={gate}>
         <Button
           variant="secondary"
-          size="sm"
           aria-label={`${t("db.backup.now")} ${row.name}`}
           onClick={press}
         >

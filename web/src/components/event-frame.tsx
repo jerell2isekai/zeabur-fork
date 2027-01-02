@@ -41,17 +41,17 @@ export function EventFrame({
   return (
     <section
       aria-label={t("tab.events")}
-      className="@container flex min-h-0 flex-col overflow-hidden rounded-xl border border-v2-border bg-card max-lg:shrink-0"
+      className="@container flex min-h-0 flex-col overflow-hidden rounded-lg border border-border bg-card max-lg:shrink-0"
     >
       {toolbar ? (
-        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-main p-3">
+        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border p-3">
           {toolbar}
         </div>
       ) : null}
       <div className="flex min-h-0 flex-col overflow-y-auto">{children}</div>
-      <div className="flex min-h-9 shrink-0 flex-wrap items-center gap-x-3 border-t border-main px-3 py-1 text-xs text-secondary">
+      <div className="flex min-h-9 shrink-0 flex-wrap items-center gap-x-3 border-t border-border px-3 py-1 text-xs text-secondary">
         <span className="min-w-0 flex-1">{note}</span>
-        <Button variant="ghost" size="xs" onClick={onRefresh} disabled={busy} aria-busy={busy}>
+        <Button variant="ghost" onClick={onRefresh} disabled={busy} aria-busy={busy}>
           <ArrowClockwiseIcon aria-hidden="true" data-icon="inline-start" />
           {t("logs.refresh")}
         </Button>
@@ -115,7 +115,7 @@ export function EventFacts({
   )
 }
 
-export const eventRowClass = "flex w-full items-start gap-3 px-5 py-3 text-left type-body"
+export const eventRowClass = "flex w-full items-start gap-3 px-4 py-3 text-left type-body"
 
 /** The events of one service, database or object store, or of one of its replicas. */
 export function ServiceEvents({

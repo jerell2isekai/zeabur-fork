@@ -35,7 +35,7 @@ export function RunningServices({ node, stopped }: { node: Schemas.NodeView; sto
     <Section
       id="server-services"
       title={t(stopped ? "server.placed" : "server.services")}
-      description={!unknown && read.data ? scanNote(t, read.data.podScan) : undefined}
+      note={!unknown && read.data ? scanNote(t, read.data.podScan) : undefined}
     >
       {read.isPending ? (
         <LoadingRows label={t("common.loading")} rows={3} />
@@ -107,11 +107,11 @@ function Table({ rows, unknown }: { rows: ServerRow[]; unknown: boolean }) {
   )
   return (
     <div className="flex flex-col gap-3" onKeyDown={selection.keys}>
-      <div className="max-h-frame overflow-auto rounded-xl border bg-card">
+      <div className="max-h-frame overflow-auto rounded-lg border bg-card">
         <table aria-label={t("server.services")} className="w-full table-fixed text-sm">
           <thead className="sticky top-0 z-10 bg-card">
             <tr>
-              {head("name", t("projectChanges.service"), "pl-3 sm:pl-5")}
+              {head("name", t("projectChanges.service"), "pl-3 sm:pl-4")}
               <th className="w-1/5 px-3 text-left type-meta font-medium text-muted-foreground shadow-rule max-lg:hidden">
                 {t(unknown ? "clusterUsage.namespaces" : "projects.adopted")}
               </th>
@@ -121,7 +121,7 @@ function Table({ rows, unknown }: { rows: ServerRow[]; unknown: boolean }) {
               <th className="w-10 shadow-rule sm:w-12" aria-label={t("service.more")} />
             </tr>
           </thead>
-          <tbody className="divide-y">
+          <tbody className="divide-y divide-rule">
             {list.map((row) => (
               <Line key={row.key} row={row} selection={selection} />
             ))}
@@ -146,7 +146,7 @@ function Line({
   if (!service)
     return (
       <tr>
-        <td className="py-3 pr-1 pl-3 sm:pl-5">
+        <td className="py-3 pr-1 pl-3 sm:pl-4">
           <div className="flex items-center gap-2 font-medium">
             <OtherIcon row={row} />
             {row.key === "components" ? (
@@ -190,7 +190,7 @@ function ServiceLine({
         selected.checked ? "bg-(--brand-soft)" : "hover:bg-hover",
       )}
     >
-      <td className="py-3 pr-1 pl-3 sm:pl-5">
+      <td className="py-3 pr-1 pl-3 sm:pl-4">
         <div className="flex items-center gap-2">
           {selected.icon}
           <div className="min-w-0 font-medium">

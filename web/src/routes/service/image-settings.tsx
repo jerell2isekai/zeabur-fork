@@ -180,7 +180,6 @@ function ImageFields({
         value={<span className="type-mono">{name}</span>}
       >
         <TrimmedInput
-          size="sm"
           mono
           className="w-full sm:w-80"
           aria-label={named(t("add.field.image"))}
@@ -207,7 +206,6 @@ function ImageFields({
         value={<span className="type-mono">{version || "latest"}</span>}
       >
         <TrimmedInput
-          size="sm"
           mono
           className={digest ? "w-full sm:w-80" : "w-full sm:w-40"}
           aria-label={named(t("images.version"))}
@@ -249,7 +247,7 @@ function LoginRow({
     >
       <div className="flex gap-2">
         {none ? null : (
-          <Button variant="ghost" size="sm" onClick={() => onChange([])}>
+          <Button variant="ghost" onClick={() => onChange([])}>
             {t("images.removeLogin")}
           </Button>
         )}
@@ -327,7 +325,7 @@ function LoginDrawer({
                 {logins.length > 1 ? (
                   <Button
                     variant="ghost"
-                    size="icon-sm"
+                    icon
                     aria-label={t("registry.remove")}
                     onClick={() => set({ logins: logins.filter((_, i) => i !== index) })}
                   >
@@ -339,7 +337,6 @@ function LoginDrawer({
             {next ? (
               <Button
                 variant="ghost"
-                size="xs"
                 className="-ml-2 self-start"
                 onClick={() => set({ logins: [...logins, next] })}
               >

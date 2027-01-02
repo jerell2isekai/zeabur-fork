@@ -120,7 +120,7 @@ export function CreatePage() {
           <PageHeader title={t("create.title", project)} />
         </PageColumn>
       </header>
-      <PageColumn gap="sm" className="mb-20">
+      <PageColumn className="mb-20">
         <DocumentToolbar
           kinds={kinds}
           unread={isUnread(creatable)}
@@ -162,11 +162,11 @@ export function CreatePage() {
             <Link
               to="/projects/$project/objects"
               params={{ project }}
-              className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
+              className={cn(buttonVariants({ variant: "ghost" }))}
             >
               {t("plan.cancel")}
             </Link>
-            <Button size="sm" disabled={docs.length === 0} onClick={review}>
+            <Button disabled={docs.length === 0} onClick={review}>
               {t("action.create")}
             </Button>
           </span>
@@ -193,7 +193,7 @@ function Templates({
   ].filter((s) => s.kinds.length > 0)
   return (
     <Menu>
-      <MenuTrigger disabled={sections.length === 0} render={<Button variant="outline" size="sm" />}>
+      <MenuTrigger disabled={sections.length === 0} render={<Button variant="secondary" />}>
         <PlusIcon aria-hidden="true" data-icon="inline-start" />
         {t("create.templateAdd")}
         <CaretDownIcon aria-hidden="true" data-icon="inline-end" />
@@ -232,7 +232,7 @@ function FoundList({
   const t = useT()
   return (
     <ul
-      className="flex shrink-0 flex-col rounded-xl border bg-card"
+      className="flex shrink-0 flex-col rounded-lg border bg-card"
       aria-label={t("create.notes", found.length)}
     >
       {found.map((f) => (
@@ -242,7 +242,7 @@ function FoundList({
         >
           <StatusDot health="warn" className="mt-1.5" />
           <span className="min-w-0 flex-1">{t("create.found.rights", f.kind, project)}</span>
-          <Button variant="ghost" size="xs" onClick={() => jump(f.line)}>
+          <Button variant="ghost" onClick={() => jump(f.line)}>
             {t("create.docLine", f.document + 1, f.line)}
           </Button>
         </li>
@@ -264,7 +264,7 @@ function Order({
   const toneOf = (d: YamlDocument) =>
     found.some((f) => f.document === d.index) ? "warn" : undefined
   return (
-    <aside className="hidden w-64 shrink-0 flex-col self-start rounded-xl border bg-card lg:flex">
+    <aside className="hidden w-64 shrink-0 flex-col self-start rounded-lg border bg-card lg:flex">
       <header className="flex h-10 items-center gap-1.5 border-b px-4">
         <h2 className="text-sm font-medium">{t("create.inOrder")}</h2>
         <Hint label={t("create.inOrder")}>{t("create.inOrderHint")}</Hint>
@@ -277,7 +277,7 @@ function Order({
               <button
                 type="button"
                 onClick={() => jump(d.line)}
-                className="flex w-full items-center gap-2 px-4 py-1.5 text-left outline-none hover:bg-v2-surface-hover focus-visible:bg-v2-surface-hover"
+                className="flex w-full items-center gap-2 px-4 py-1.5 text-left outline-none hover:bg-hover focus-visible:bg-hover"
               >
                 <span className="w-4 shrink-0 type-meta text-muted-foreground tabular-nums">
                   {i + 1}

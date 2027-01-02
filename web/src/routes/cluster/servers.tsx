@@ -23,7 +23,6 @@ import { Section } from "@/routes/cluster/section"
 import { AddServer } from "@/routes/cluster/server-add"
 import { ServerCards, ServerList } from "@/routes/cluster/server-card"
 import { Button } from "@zeabur-oss/design-system/components/button"
-import { Tabs, TabsList, TabsTrigger } from "@zeabur-oss/design-system/components/tabs"
 
 type NodeView = Schemas.NodeView
 
@@ -44,9 +43,9 @@ export function ServersSection() {
       count={several && <Together data={several} />}
       action={
         nodes.data && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             {several ? <ViewSwitch /> : null}
-            <AddServer nodes={nodes.data.items} />
+            <AddServer nodes={nodes.data.items} inTitle />
           </div>
         )
       }
@@ -78,16 +77,31 @@ function ViewSwitch() {
   const t = useT()
   const list = asList.useValue()
   return (
-    <Tabs value={list ? "list" : "cards"} onValueChange={(v) => asList.set(v === "list")}>
-      <TabsList aria-label={t("cluster.serversView")}>
-        <TabsTrigger value="cards" aria-label={t("cluster.viewCards")}>
-          <SquaresFourIcon aria-hidden="true" />
-        </TabsTrigger>
-        <TabsTrigger value="list" aria-label={t("cluster.viewList")}>
-          <ListBulletsIcon aria-hidden="true" />
-        </TabsTrigger>
-      </TabsList>
-    </Tabs>
+    <Segmented
+      label={t("cluster.serversView")}
+      value={list ? "list" : "cards"}
+      onChange={(next) => asList.set(next === "list")}
+      options={[
+        {
+          value: "cards",
+          label: (
+            <>
+              <SquaresFourIcon aria-hidden="true" />
+              <span className="sr-only">{t("cluster.viewCards")}</span>
+            </>
+          ),
+        },
+        {
+          value: "list",
+          label: (
+            <>
+              <ListBulletsIcon aria-hidden="true" />
+              <span className="sr-only">{t("cluster.viewList")}</span>
+            </>
+          ),
+        },
+      ]}
+    />
   )
 }
 
@@ -144,7 +158,7 @@ function ManyServers({ data }: { data: Schemas.NodeList }) {
       )}
       {found.length > ROWS_SHOWN ? (
         <div>
-          <Button variant="ghost" size="sm" onClick={() => setAll(!all)} aria-expanded={all}>
+          <Button variant="ghost" onClick={() => setAll(!all)} aria-expanded={all}>
             <CaretDownIcon aria-hidden="true" data-icon="inline-start" />
             {all ? t("cluster.fewer") : t("cluster.more", found.length - ROWS_SHOWN)}
           </Button>

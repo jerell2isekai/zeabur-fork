@@ -6,7 +6,6 @@ import RocketLaunchIcon from "~icons/ph/rocket-launch"
 import WarningIcon from "~icons/ph/warning"
 
 import { useLogsReadable } from "@/api/logs-access"
-import { OverviewPart } from "@/components/overview-card"
 import { StatusDot } from "@/components/status"
 import { useI18n, useT } from "@/i18n"
 import { capitalized, formatMoment, formatTime } from "@/lib/format"
@@ -16,6 +15,7 @@ import { cn } from "@/lib/utils"
 import { lastStops, type Stop } from "@/model/recent"
 import type { Pod } from "@/model/service"
 import { Tooltip } from "@zeabur-oss/design-system/components/tooltip"
+import { Section } from "@/components/section"
 
 export interface Happened {
   id: string
@@ -58,22 +58,24 @@ export function Activity({
   if (items.length === 0 && !loading && !failed) return null
   const shown = items.toSorted((a, b) => (b.at ?? "").localeCompare(a.at ?? "")).slice(0, SHOWN)
   return (
-    <OverviewPart id="recent" title={t("recent.title")} aside={action} className={className}>
+    <Section id="recent" title={t("recent.title")} action={action} className={className}>
       {failed ? (
-        <p className="flex items-center gap-2 px-5 py-2.5 text-sm text-secondary">
+        <p className="flex items-center gap-2 px-4 py-2.5 text-sm text-secondary">
           <StatusDot health="warn" />
           {failed}
         </p>
       ) : null}
       {shown.length > 0 ? (
-        <ol className="flex flex-col px-5 pt-2 pb-4">
-          {shown.map((item) => (
-            <Row key={item.id} item={item} />
-          ))}
-        </ol>
+        <div>
+          <ol className="flex flex-col px-4 pt-2 pb-4">
+            {shown.map((item) => (
+              <Row key={item.id} item={item} />
+            ))}
+          </ol>
+        </div>
       ) : null}
-      {note ? <p className="px-5 pb-4 text-xs text-secondary">{note}</p> : null}
-    </OverviewPart>
+      {note ? <p className="px-4 pb-4 text-xs text-secondary">{note}</p> : null}
+    </Section>
   )
 }
 
@@ -91,11 +93,11 @@ function Row({ item: { at, title, meta, kind } }: { item: Happened }) {
       </span>
       <span
         aria-hidden="true"
-        className="relative flex w-6 shrink-0 justify-center before:absolute before:top-6 before:-bottom-4 before:border-l before:border-main group-last/row:before:hidden"
+        className="relative flex w-6 shrink-0 justify-center before:absolute before:top-6 before:-bottom-4 before:border-l before:border-border group-last/row:before:hidden"
       >
         <span
           className={cn(
-            "flex size-6 items-center justify-center rounded-full border border-main bg-card text-secondary",
+            "flex size-6 items-center justify-center rounded-full border border-border bg-card text-secondary",
             className,
           )}
         >

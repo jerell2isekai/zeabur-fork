@@ -51,7 +51,6 @@ export function AppFields({
         errors={tried && !validAppName(form.name) ? [t("apps.nameNeeded")] : []}
       >
         <TrimmedInput
-          size="sm"
           value={form.name}
           autoComplete="off"
           placeholder="Grafana"
@@ -137,8 +136,8 @@ function Addresses({ form, onForm, tried, refusal }: FieldsProps) {
             {addresses.length > 1 ? (
               <Button
                 type="button"
-                size="icon-xs"
-                variant="muted"
+                icon
+                variant="ghost"
                 aria-label={t("apps.removeAddress", value || t("apps.address", index + 1))}
                 title={t("apps.removeAddress", value || t("apps.address", index + 1))}
                 onClick={() => set(addresses.filter((row) => row.id !== id))}
@@ -151,12 +150,7 @@ function Addresses({ form, onForm, tried, refusal }: FieldsProps) {
       ))}
       {addresses.length < MAX_ADDRESSES ? (
         <div>
-          <Button
-            type="button"
-            size="sm"
-            variant="ghost"
-            onClick={() => set([...addresses, addressRow()])}
-          >
+          <Button type="button" variant="ghost" onClick={() => set([...addresses, addressRow()])}>
             <PlusIcon aria-hidden="true" data-icon="inline-start" />
             {t("apps.addAddress")}
           </Button>
@@ -183,7 +177,6 @@ function AddressInput({
   return (
     <TrimmedInput
       ref={refused ? focus : undefined}
-      size="sm"
       mono
       inputMode="url"
       value={value}

@@ -226,7 +226,6 @@ export function ServiceNameField({ built, problems, check }: FieldsProps) {
       errors={check.shown(problems.name, () => t(`add.problem.name.${problems.name ?? "empty"}`))}
     >
       <TrimmedInput
-        size="sm"
         mono
         value={built.name}
         autoComplete="off"
@@ -278,7 +277,6 @@ export function PortField({
     <FormField label={t("add.field.port")} hint={hint} errors={error}>
       <Input
         ref={field}
-        size="sm"
         mono
         inputMode="numeric"
         value={value}
@@ -305,7 +303,7 @@ export function Toggle({
   const id = useId()
   return (
     <div className="flex items-center gap-2">
-      <Switch id={id} size="sm" checked={checked} onCheckedChange={onChange} />
+      <Switch id={id} checked={checked} onCheckedChange={onChange} />
       <Label htmlFor={id}>{label}</Label>
     </div>
   )
@@ -527,7 +525,6 @@ export function OutputDirField({
   return (
     <FormField label={t("add.field.outputDir")} hint={t("add.outputDirHint")} errors={errors}>
       <Input
-        size="sm"
         mono
         value={value}
         placeholder="dist"
@@ -570,7 +567,6 @@ export function PathFields({
         )}
       >
         <Input
-          size="sm"
           mono
           value={form.directory}
           placeholder="apps/web"
@@ -588,7 +584,6 @@ export function PathFields({
           )}
         >
           <Input
-            size="sm"
             mono
             value={form.dockerfile}
             placeholder="Dockerfile"

@@ -20,7 +20,6 @@ import {
   SettingDrawer,
   SettingRow,
   SettingRows,
-  SettingsGroup,
   SettingSwitch,
   useReadOnly,
 } from "@/components/setting-rows"
@@ -63,6 +62,7 @@ import {
 } from "@/components/store/settings"
 import { buttonVariants } from "@zeabur-oss/design-system/components/button"
 import { Select } from "@zeabur-oss/design-system/components/select"
+import { Section } from "@/components/section"
 
 export const databaseRenaming = (database: Database): Renaming => ({
   name: database.name,
@@ -135,7 +135,7 @@ export function DatabaseSettings({
   const unread = unreadAsWhole(database.errors)
   return (
     <ReadOnlySettings value={fixed}>
-      <div className="flex min-w-0 flex-col gap-8">
+      <div className="flex min-w-0 flex-col gap-6">
         <WhyFixed tool={renaming.tool} gate={gate} />
         {inYaml && !fixed ? <ManagedByOperator project={project} database={database} /> : null}
         {unread ? null : (
@@ -151,10 +151,10 @@ export function DatabaseSettings({
             <Disk project={project} database={database} values={value} onChange={change} />
           </ReadOnlySettings>
         )}
-        <SettingsGroup title={t("settings.group.advanced")}>
+        <Section title={t("settings.group.advanced")}>
           <YamlRow project={project} root={databaseRef(database)} />
           {unread ? null : <Commands project={project} database={database} />}
-        </SettingsGroup>
+        </Section>
         <NameAndDeletion
           renaming={renaming}
           createdAt={database.createdAt}
@@ -264,16 +264,16 @@ function ManagedByOperator({ project, database }: { project: string; database: D
   const t = useT()
   const operator = operatorName({ module: database.provider, engine: database.engine })
   return (
-    <SettingsGroup title={t("db.managed")}>
+    <Section title={t("db.managed")}>
       <SettingRow label={t("db.managedBy", operator)} hint={t("db.managedHint")}>
         <Link
           {...objectLink(project, objectKey(databaseAddress(database)), databaseRef(database))}
-          className={buttonVariants({ variant: "outline", size: "sm" })}
+          className={buttonVariants({ variant: "secondary" })}
         >
           {t("db.editYaml")}
         </Link>
       </SettingRow>
-    </SettingsGroup>
+    </Section>
   )
 }
 
@@ -302,7 +302,7 @@ function Version({ project, database }: { project: string; database: Database })
       },
     })
   return (
-    <SettingsGroup title={t("db.field.version")}>
+    <Section title={t("db.field.version")}>
       <SettingRows id="version">
         {version ? (
           <SettingRow
@@ -324,7 +324,7 @@ function Version({ project, database }: { project: string; database: Database })
         )}
       </SettingRows>
       {planner.dialog}
-    </SettingsGroup>
+    </Section>
   )
 }
 
@@ -398,7 +398,7 @@ function Compute({
     : [...offered, database.members].toSorted((a, b) => a - b)
   const single = values.members === 1
   return (
-    <SettingsGroup title={t("settings.group.compute")}>
+    <Section title={t("settings.group.compute")}>
       <SettingRows id="compute">
         <SettingRow
           label={t("form.replicas")}
@@ -406,7 +406,6 @@ function Compute({
           value={values.members}
         >
           <Select
-            size="sm"
             aria-label={t("form.replicas")}
             className="w-full sm:w-28"
             value={String(values.members)}
@@ -452,7 +451,7 @@ function Compute({
           />
         )}
       </SettingRows>
-    </SettingsGroup>
+    </Section>
   )
 }
 

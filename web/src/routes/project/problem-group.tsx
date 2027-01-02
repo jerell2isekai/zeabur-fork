@@ -49,7 +49,7 @@ export function ProblemGroupRow({
     >
       <Link
         {...actionLink(project, first, { ...action, pod })}
-        className={buttonVariants({ variant: "outline", size: "sm" })}
+        className={buttonVariants({ variant: "secondary" })}
       >
         {t(action.label)}
       </Link>

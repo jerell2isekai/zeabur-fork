@@ -15,7 +15,7 @@ export function ServerLink({ name, className }: { name: string; className?: stri
       to="/cluster/servers/$server"
       params={{ server: name }}
       className={cn(
-        "min-w-0 truncate font-medium text-main outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring",
+        "min-w-0 truncate font-medium text-main outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring",
         className,
       )}
       translate="no"

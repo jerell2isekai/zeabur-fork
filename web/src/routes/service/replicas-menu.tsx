@@ -6,12 +6,12 @@ import { toast } from "sonner"
 import ArrowClockwiseIcon from "~icons/ph/arrow-clockwise"
 import BracketsCurlyIcon from "~icons/ph/brackets-curly"
 import CaretDownIcon from "~icons/ph/caret-down"
-import CaretRightIcon from "~icons/ph/caret-right"
 import CopyIcon from "~icons/ph/copy"
 import DotsThreeIcon from "~icons/ph/dots-three"
 
 import { useLogsReadable } from "@/api/logs-access"
 import { usageQuery } from "@/api/queries/usage"
+import { TitleLink } from "@/components/title-action"
 import { More } from "@/components/bits"
 import { type Gate, GatedMenuItem, GateTip, useGate } from "@/components/gate"
 import { useOpening, useOpenTerminal, useOwnTerminal } from "@/components/open-terminal"
@@ -148,7 +148,7 @@ export function ReplicasMenu({
               onRestart={(pod) => leave(() => restart(pod))()}
             />
             {statusOf(service).unchecked ? (
-              <div className="flex flex-col items-start gap-1 border-t border-v2-border px-4 py-3 type-meta text-secondary">
+              <div className="flex flex-col items-start gap-1 border-t border-border px-4 py-3 type-meta text-secondary">
                 <p>{t("status.uncheckedWhy")}</p>
                 <More onClick={leave(() => onTab("health-checks"))}>
                   {t("status.addTrafficCheck")}
@@ -195,12 +195,10 @@ function ReplicaList({
   const { limits } = templateAmounts(service)
   if (pods.length === 0)
     return (
-      <p className="border-t border-v2-border px-4 py-3 type-body text-secondary">
-        {t("pod.none")}
-      </p>
+      <p className="border-t border-border px-4 py-3 type-body text-secondary">{t("pod.none")}</p>
     )
   return (
-    <ul className="max-h-96 divide-y divide-v2-border overflow-y-auto border-t border-v2-border">
+    <ul className="max-h-96 divide-y divide-rule overflow-y-auto border-t border-border">
       {pods.map((pod) => {
         const name = shortPodName(service, pod)
         return (
@@ -311,17 +309,15 @@ function LastRestart({
           : t("pod.restarts", pod.restarts)}
       </p>
       {logs ? (
-        <Link
+        <TitleLink
           {...podLogsLink(project, service, pod.name, {
             previous: true,
             container: stop?.container,
           })}
           onClick={onLeave}
-          className="flex items-center gap-0.5 rounded text-xs font-medium text-secondary hover:text-main"
         >
           {t("replicas.previousLogs")}
-          <CaretRightIcon className="size-3.5" aria-hidden="true" />
-        </Link>
+        </TitleLink>
       ) : null}
     </div>
   )
@@ -353,7 +349,7 @@ function ReplicaActions({
         <Link
           {...podLogsLink(project, service, pod.name)}
           onClick={onLeave}
-          className={buttonVariants({ variant: "ghost", size: "xs" })}
+          className={buttonVariants({ variant: "ghost" })}
           aria-label={t("pod.logsOf", pod.name)}
         >
           {t("tab.logs")}
@@ -372,16 +368,14 @@ function ReplicaActions({
       <Link
         {...serviceLink(project, service, { tab: "files", pod: pod.name })}
         onClick={onLeave}
-        className={buttonVariants({ variant: "ghost", size: "xs" })}
+        className={buttonVariants({ variant: "ghost" })}
         aria-label={t("pod.filesOf", pod.name)}
       >
         {t("tab.files")}
       </Link>
       <Menu>
         <MenuTrigger
-          render={
-            <Button variant="muted" size="icon-xs" aria-label={t("replicas.more", pod.name)} />
-          }
+          render={<Button variant="ghost" icon aria-label={t("replicas.more", pod.name)} />}
         >
           <DotsThreeIcon aria-hidden="true" />
         </MenuTrigger>
@@ -420,7 +414,6 @@ function TerminalButton({
   const asks = useOwnTerminal() === "app" && pod.containers.length > 1
   const look = {
     variant: "ghost",
-    size: "xs",
     "aria-label": t("pod.terminalOf", pod.name),
     loading: useOpening("container", pod.name),
   } as const

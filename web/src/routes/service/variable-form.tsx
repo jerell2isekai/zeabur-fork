@@ -32,7 +32,6 @@ export function VariableForm({ row }: { row: EnvRow }) {
         <span className="flex min-w-0 flex-col gap-1 max-sm:col-span-2">
           {multi && !row.was ? (
             <Select
-              size="sm"
               value={row.container}
               onValueChange={(container) => editor.update({ ...row, container })}
               aria-label={t("vars.container")}
@@ -40,7 +39,6 @@ export function VariableForm({ row }: { row: EnvRow }) {
             />
           ) : null}
           <Input
-            size="sm"
             mono
             placeholder={t("vars.namePlaceholder")}
             aria-label={t("vars.name")}
@@ -64,7 +62,6 @@ export function VariableForm({ row }: { row: EnvRow }) {
         </span>
         <span className="flex min-w-0 flex-col gap-1">
           <Input
-            size="sm"
             mono
             placeholder={t("vars.value")}
             aria-label={t("vars.valueOf", row.was?.name || row.name || t("vars.name"))}
@@ -77,7 +74,7 @@ export function VariableForm({ row }: { row: EnvRow }) {
             <span className="truncate text-xs text-secondary">{sourceWords(t, row.from)}</span>
           ) : null}
         </span>
-        <Button type="submit" variant="secondary" size="sm">
+        <Button type="submit" variant="secondary">
           {t("vars.done")}
         </Button>
       </form>

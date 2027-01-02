@@ -123,7 +123,6 @@ export function RepositoryField({
         <RepositoryPicker github={github} />
       ) : (
         <Input
-          size="sm"
           mono
           type="url"
           value={url}
@@ -153,7 +152,7 @@ function RepositoryPicker({ github }: { github: GitHubSource }) {
         a.installationId === b.installationId && a.fullName === b.fullName
       }
     >
-      <ComboboxInput size="sm" placeholder={t("add.githubSearch")} autoFocus spellCheck={false} />
+      <ComboboxInput placeholder={t("add.githubSearch")} autoFocus spellCheck={false} />
       <ComboboxContent>
         <ComboboxEmpty>{t("add.githubEmpty")}</ComboboxEmpty>
         <ComboboxList>

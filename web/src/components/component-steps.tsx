@@ -2,7 +2,6 @@
 
 import type { Schemas } from "@/api/client"
 import { KubeWarnings } from "@/components/plan/kube-warnings"
-import { Sheet } from "@/components/section"
 import { StatusPill } from "@/components/status"
 import { YamlBlock } from "@/components/yaml"
 import { useI18n, useT } from "@/i18n"
@@ -11,6 +10,7 @@ import { formatTime } from "@/lib/format"
 
 import { progressHealth } from "@/model/component-list"
 import { repeatsUpgrade } from "@/model/component-plan"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 const health = {
   pending: "idle",
@@ -34,19 +34,19 @@ export function ComponentSteps({
     <div className="flex flex-col gap-5">
       <section className="flex flex-col gap-2">
         <h3 className="type-body font-medium text-main">{t("components.steps")}</h3>
-        <Sheet>
-          <ol className="divide-y divide-v2-border">
+        <Card>
+          <ol className="divide-y divide-rule">
             {plan.steps.map((step, index) => (
               <Step key={step.id} index={index} step={step} plan={plan} summary={summary} />
             ))}
           </ol>
-        </Sheet>
+        </Card>
       </section>
       {plan.checks.length > 0 ? (
         <section className="flex flex-col gap-2">
           <h3 className="type-body font-medium text-main">{t("components.checks")}</h3>
-          <Sheet>
-            <ul className="divide-y divide-v2-border">
+          <Card>
+            <ul className="divide-y divide-rule">
               {plan.checks.map((check, index) => (
                 <Check
                   key={`${check.component}/${check.name}`}
@@ -57,7 +57,7 @@ export function ComponentSteps({
                 />
               ))}
             </ul>
-          </Sheet>
+          </Card>
         </section>
       ) : null}
     </div>
@@ -86,16 +86,13 @@ function Step({
   const t = useT()
   const current = summary && plan.progress.step === step.id && !plan.progress.check
   return (
-    <li className="flex flex-col gap-2 px-5 py-3 type-body">
+    <li className="flex flex-col gap-2 px-4 py-3 type-body">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="min-w-0 font-medium break-words text-main" translate="no">
           {summary ? `${index + 1}. ` : null}
           {stepName(step, plan, summary).join(t("common.sep"))}
         </span>
-        <StatusPill
-          health={current ? progressHealth[plan.progress.verdict] : health[step.state]}
-          size="sm"
-        >
+        <StatusPill health={current ? progressHealth[plan.progress.verdict] : health[step.state]}>
           {current ? summary.title : t(`components.state.${step.state}`)}
         </StatusPill>
       </div>
@@ -256,15 +253,12 @@ function Check({
   const t = useT()
   const current = summary && plan.progress.check === `${check.component}/${check.name}`
   return (
-    <li className="flex flex-col gap-1 px-5 py-3">
+    <li className="flex flex-col gap-1 px-4 py-3">
       <div className="flex flex-wrap items-center gap-3">
         <span className="min-w-0 flex-1 break-words" translate="no">
           {summary ? `${index + 1}. ${summary.nameOf(check.component)}` : check.name}
         </span>
-        <StatusPill
-          health={current ? progressHealth[plan.progress.verdict] : health[check.state]}
-          size="sm"
-        >
+        <StatusPill health={current ? progressHealth[plan.progress.verdict] : health[check.state]}>
           {current ? summary.title : t(`components.state.${check.state}`)}
         </StatusPill>
       </div>

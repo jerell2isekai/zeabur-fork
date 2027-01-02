@@ -2,6 +2,7 @@ import { useRef, useState } from "react"
 import PlusIcon from "~icons/ph/plus"
 
 import { isUnread, type Schemas } from "@/api/client"
+import { TitleAction } from "@/components/title-action"
 import { EmptyLine } from "@/components/empty-page"
 import { DnsHint } from "@/components/domain-setup"
 import { FilterField } from "@/components/filter-field"
@@ -14,12 +15,13 @@ import { domainEntries, filterDomains, plainFirst, type DomainEntry } from "@/mo
 import type { stagedDomains } from "@/model/draft"
 import { isLongList } from "@/model/lists"
 import { endpointsOf, publicRoutesOf, type Network, type Service } from "@/model/service"
-import { Group, GroupAction, GroupRow } from "@/components/group"
 import { HostDialog } from "@/routes/service/domain-form"
 import { DomainRow } from "@/routes/service/domain-row"
 import { useDomainStates } from "@/routes/service/domain-states"
 import { Managed } from "@/routes/service/managed"
 import { Button } from "@zeabur-oss/design-system/components/button"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Section } from "@/components/section"
 
 interface Props {
   /** Whether the page is the open one: only then the domains are followed. */
@@ -59,7 +61,7 @@ export function PublicDomains(props: Props) {
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <RefusedKinds errors={refused} />
-      <Group
+      <Section
         id="net-public"
         title={t("net.publicTitle")}
         action={listed > 0 ? <AddButton {...props} inHeader /> : undefined}
@@ -71,7 +73,7 @@ export function PublicDomains(props: Props) {
         ) : null}
         {listed === 0 ? <NoDomain {...props} /> : null}
         {listed > 0 ? <DomainList {...props} entries={entries} stateOf={states.of} /> : null}
-      </Group>
+      </Section>
       {adding === undefined ? null : (
         <HostDialog
           value={adding}
@@ -110,12 +112,12 @@ function AddButton({
   return (
     <Managed tool={managed} gate={gate}>
       {inHeader ? (
-        <GroupAction disabled={disabled} onClick={onAdd}>
+        <TitleAction disabled={disabled} onClick={onAdd}>
           <PlusIcon aria-hidden="true" className="size-3.5" />
           {t("net.addDomain")}
-        </GroupAction>
+        </TitleAction>
       ) : (
-        <Button variant="secondary" size="sm" disabled={disabled} onClick={onAdd}>
+        <Button variant="secondary" disabled={disabled} onClick={onAdd}>
           {t("net.addDomain")}
         </Button>
       )}
@@ -147,7 +149,7 @@ function DomainList({
           <FilterField value={query} onChange={setQuery} label={t("net.filter")} />
         </div>
       ) : null}
-      <ul className="divide-y divide-main" aria-label={t("net.publicTitle")}>
+      <ul className="divide-y divide-rule" aria-label={t("net.publicTitle")}>
         {shown.length === 0 && entries.length > 0 ? (
           <li>
             <EmptyLine>{t("net.noMatch")}</EmptyLine>
@@ -165,14 +167,14 @@ function NoDomain(props: Props) {
   const t = useT()
   const reachable = endpointsOf(props.network, props.service).length > 0
   return (
-    <GroupRow
+    <ListRow
+      as="div"
       title={
         <span className="font-normal text-secondary">
           {reachable ? t("net.publicEmpty") : t("net.publicNeedsPrivate")}
         </span>
       }
-    >
-      {reachable ? <AddButton {...props} /> : null}
-    </GroupRow>
+      actions={reachable ? <AddButton {...props} /> : null}
+    />
   )
 }

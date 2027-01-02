@@ -317,7 +317,7 @@ function ServiceMenu({
             <Button
               ref={button}
               variant="secondary"
-              size="icon"
+              icon
               className="max-sm:order-last"
               aria-label={t("service.more")}
             />

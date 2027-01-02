@@ -31,13 +31,7 @@ export function SealedFooter({
         </span>
       ) : null}
       <span className="ml-auto">
-        {expired ? (
-          <Button size="sm" onClick={onReplan}>
-            {t("plan.replan")}
-          </Button>
-        ) : (
-          children
-        )}
+        {expired ? <Button onClick={onReplan}>{t("plan.replan")}</Button> : children}
       </span>
     </div>
   )

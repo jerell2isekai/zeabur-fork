@@ -1,4 +1,3 @@
-import CaretRightIcon from "~icons/ph/caret-right"
 import { lazy, Suspense, useState, type ReactNode } from "react"
 import { applyOperations, operations, fieldPointer } from "@/model/template-patch"
 import { readDocument, writeYaml } from "@/lib/yaml"
@@ -145,7 +144,6 @@ export function TemplateObjects({ project, target, draft, overrides, id, onDone 
                 {active.key}
               </span>
               <Button
-                size="sm"
                 type="button"
                 variant="ghost"
                 disabled={!!problem}
@@ -242,13 +240,12 @@ function ObjectActions({ entry, open }: { entry: Editor; open: (key: string) => 
       <span className="type-meta break-all" translate="no">
         {entry.key.split("/").slice(-2).join("/")}
       </span>
-      <Button type="button" size="sm" variant="ghost" onClick={() => open(entry.key)}>
+      <Button type="button" variant="ghost" onClick={() => open(entry.key)}>
         {t("add.editYaml")}
       </Button>
       {(entry.text !== entry.original || entry.pins.length > 0) && (
         <Button
           type="button"
-          size="sm"
           variant="ghost"
           onClick={() => {
             entry.change(entry.original)
@@ -264,10 +261,7 @@ function ObjectActions({ entry, open }: { entry: Editor; open: (key: string) => 
 function SettingsGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Collapsible>
-      <CollapsibleTrigger variant="disclosure">
-        <CaretRightIcon aria-hidden="true" />
-        {title}
-      </CollapsibleTrigger>
+      <CollapsibleTrigger variant="disclosure">{title}</CollapsibleTrigger>
       <CollapsibleContent>
         <div className="flex flex-col gap-4 pt-3">{children}</div>
       </CollapsibleContent>
@@ -299,7 +293,7 @@ function Volume({
     return <StorageClassField label={label} storage={storage} value={selected} onChange={write} />
   return (
     <FormField label={label}>
-      <Input size="sm" value={selected ?? ""} onChange={(e) => write(e.target.value)} />
+      <Input value={selected ?? ""} onChange={(e) => write(e.target.value)} />
     </FormField>
   )
 }
@@ -336,13 +330,7 @@ function ObjectField({ entry, field }: { entry: Editor; field: Field }) {
     <div className="flex flex-col gap-1">
       <FormField label={(prefix ?? "") + fieldLabel(t, field)}>
         {kind === "replicas" ? (
-          <Input
-            size="sm"
-            type="number"
-            min={0}
-            value={value}
-            onChange={(e) => write(e.target.value)}
-          />
+          <Input type="number" min={0} value={value} onChange={(e) => write(e.target.value)} />
         ) : (
           <AmountInput
             value={value}
@@ -379,7 +367,6 @@ function StructuredInput({ value, write }: { value: string; write: (s: string) =
   const [draft, setDraft] = useState<string>()
   return (
     <Input
-      size="sm"
       value={draft ?? value}
       placeholder={value || "{}"}
       onChange={(event) => {
@@ -437,7 +424,7 @@ function PatchMode({
           }}
         />
         {patch !== undefined && problem && (
-          <Button type="button" size="sm" variant="ghost" onClick={() => setPatch(undefined)}>
+          <Button type="button" variant="ghost" onClick={() => setPatch(undefined)}>
             {t("edit.cancel")}
           </Button>
         )}

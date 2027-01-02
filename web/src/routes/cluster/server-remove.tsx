@@ -109,7 +109,7 @@ function MoveFirst({ node, onMove }: { node: string; onMove: () => void }) {
   const { pending, reason } = useMoveBlocker(node)
   if (pending || reason !== undefined) return null
   return (
-    <Button variant="outline" size="sm" onClick={onMove}>
+    <Button variant="secondary" onClick={onMove}>
       {t("maint.move.first")}
     </Button>
   )
@@ -162,11 +162,7 @@ export function RemovedServer() {
     <Frame
       title={t("maint.removed")}
       onClose={close}
-      footer={
-        <Button size="sm" onClick={close}>
-          {t("maint.removed.done")}
-        </Button>
-      }
+      footer={<Button onClick={close}>{t("maint.removed.done")}</Button>}
     >
       <p className="text-pretty">
         {leave.length > 0 ? t("maint.removed.lead", node) : t("maint.removed.unknown", node)}

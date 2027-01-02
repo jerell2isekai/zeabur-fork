@@ -187,7 +187,7 @@ function Listing({
 }) {
   const t = useT()
   return (
-    <div className="overflow-hidden rounded-xl border border-v2-border bg-card">
+    <div className="overflow-hidden rounded-lg border border-border bg-card">
       <div className="relative max-h-frame overflow-auto">
         <table className="w-full table-fixed text-sm" aria-label={t("project.services")}>
           <thead className="sticky top-0 z-10 bg-card">
@@ -212,7 +212,7 @@ function Listing({
               <th className="w-11 shadow-rule" aria-label={t("service.more")} />
             </tr>
           </thead>
-          <tbody className="divide-y">
+          <tbody className="divide-y divide-rule">
             {shown.map((row) =>
               row.database ? (
                 <DatabaseLine key={rowKey(row)} project={project} database={row.database}>
@@ -238,7 +238,6 @@ function Listing({
         <div className="border-t p-1">
           <Button
             variant="ghost"
-            size="sm"
             className="w-full"
             aria-expanded={expanded}
             onClick={() => setExpanded(!expanded)}
@@ -361,7 +360,6 @@ function Tools({
       />
       <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
         <Select
-          size="sm"
           value={type ?? NONE}
           onValueChange={(next) => set({ type: next === NONE ? undefined : (next as RowType) })}
           aria-label={t("services.type")}
@@ -372,7 +370,6 @@ function Tools({
         />
         {wide ? null : (
           <Select
-            size="sm"
             value={isNumberSort(sort) ? sort : NONE}
             onValueChange={(next) =>
               set({ sort: next === NONE ? undefined : (next as NumberSort), desc: undefined })
@@ -451,7 +448,7 @@ function Cells({
         {row.database ? (
           <DatabaseState database={row.database} />
         ) : (
-          <ServiceStatus status={statusOf(row.service)} size="sm" />
+          <ServiceStatus status={statusOf(row.service)} inTable />
         )}
         {underState && under !== null ? (
           <span className="block type-meta text-muted-foreground tabular-nums">

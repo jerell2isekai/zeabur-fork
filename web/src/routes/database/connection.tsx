@@ -13,13 +13,13 @@ import {
   Step,
   WithSecret,
 } from "@/components/connection"
-import { GroupRow } from "@/components/group"
 import { Problem } from "@/components/problem"
 import { useReveal } from "@/components/reveal"
 import { StatusDot } from "@/components/status"
 import { useT } from "@/i18n"
 import { connectionUri, outside, withoutPassword } from "@/model/database-access"
 import { operatorName, type Database } from "@/model/databases"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
 
 export function DatabaseConnection({ project, database }: { project: string; database: Database }) {
   const reveal = useReveal(project, database.connection.secretName)
@@ -73,11 +73,12 @@ function InCluster({
   return (
     <>
       {open ? (
-        <div className="border-b border-main">
-          <GroupRow
-            lead={<StatusDot health="warn" />}
+        <div className="border-b border-border">
+          <ListRow
+            as="div"
+            leading={<StatusDot health="warn" />}
             title={t("db.noPassword")}
-            sub={t("db.noPasswordHint")}
+            description={t("db.noPasswordHint")}
           />
         </div>
       ) : null}

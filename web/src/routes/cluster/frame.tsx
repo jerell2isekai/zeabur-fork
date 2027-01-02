@@ -6,10 +6,9 @@ import type { Schemas } from "@/api/client"
 import { clusterQuery, upgradesQuery } from "@/api/queries/cluster"
 import { OpenClusterKubectl } from "@/components/dock/open-in-terminal"
 import { useClusterTools } from "@/components/open-terminal"
-import { PageTabsList } from "@/components/page-tabs"
 import { StatusPill } from "@/components/status"
 import { UnreachableBanner, useReachability } from "@/components/unreachable"
-import { Tabs, TabsTrigger } from "@zeabur-oss/design-system/components/tabs"
+import { Tabs, TabsTrigger, TabsList } from "@zeabur-oss/design-system/components/tabs"
 import { useT } from "@/i18n"
 import { Forbidden } from "@/components/cluster-forbidden"
 import { useUpgradeBadge } from "@/routes/cluster/upgrade"
@@ -41,20 +40,22 @@ export function ClusterFrame({ tab, children }: { tab: ClusterTab; children: Rea
       className="flex flex-col"
     >
       <header className="pt-6 md:pt-8">
-        <PageColumn gap="sm">
-          <Heading />
-          <PageTabsList label={t("cluster.tabs")} ruled>
-            <TabsTrigger value="overview">{t("cluster.overview")}</TabsTrigger>
-            <TabsTrigger value="events">{t("clusterEvents.title")}</TabsTrigger>
-            <TabsTrigger value="disks">{t("data.disks")}</TabsTrigger>
-            <TabsTrigger value="backups">{t("cluster.backups")}</TabsTrigger>
-            <TabsTrigger value="security">{t("findings.title")}</TabsTrigger>
-            <TabsTrigger value="components">{t("settings.components")}</TabsTrigger>
-            <TabsTrigger value="settings">{t("cluster.settings")}</TabsTrigger>
-          </PageTabsList>
+        <PageColumn>
+          <div className="flex flex-col gap-3">
+            <Heading />
+            <TabsList aria-label={t("cluster.tabs")} ruled>
+              <TabsTrigger value="overview">{t("cluster.overview")}</TabsTrigger>
+              <TabsTrigger value="events">{t("clusterEvents.title")}</TabsTrigger>
+              <TabsTrigger value="disks">{t("data.disks")}</TabsTrigger>
+              <TabsTrigger value="backups">{t("cluster.backups")}</TabsTrigger>
+              <TabsTrigger value="security">{t("findings.title")}</TabsTrigger>
+              <TabsTrigger value="components">{t("settings.components")}</TabsTrigger>
+              <TabsTrigger value="settings">{t("cluster.settings")}</TabsTrigger>
+            </TabsList>
+          </div>
         </PageColumn>
       </header>
-      <PageColumn gap="lg" className="mt-6 mb-12">
+      <PageColumn className="mt-6 mb-12">
         <UnreachableBanner />
         {children}
       </PageColumn>

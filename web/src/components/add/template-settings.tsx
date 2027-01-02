@@ -3,11 +3,11 @@ import { previewTemplate, type TemplateView, type TemplateChange } from "@/api/z
 import { DocsLink } from "@/components/docs-link"
 import { FormDrawer } from "@/components/plan/plan-drawer"
 import { Problem } from "@/components/problem"
-import { Sheet } from "@/components/section"
 import { SettingRow, SettingRows } from "@/components/settings-rows"
 import { useT } from "@/i18n"
 import type { Target, Overrides, Rendered, renderDraft } from "@/model/template-draft"
 import { Button } from "@zeabur-oss/design-system/components/button"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 const Editor = lazy(() =>
   import("./template-objects").then((m) => ({ default: m.TemplateObjects })),
@@ -17,10 +17,10 @@ function SettingsFooter({ state, id }: { state: ObjectDraft; id: string }) {
   const t = useT()
   return (
     <div className="flex w-full justify-end gap-2">
-      <Button size="sm" variant="ghost" onClick={state.close}>
+      <Button variant="ghost" onClick={state.close}>
         {t("edit.cancel")}
       </Button>
-      <Button size="sm" form={id} disabled={state.waiting} type="submit">
+      <Button form={id} disabled={state.waiting} type="submit">
         {t("link.done")}
       </Button>
     </div>
@@ -117,7 +117,7 @@ function PreviewProblem({ state }: { state: ObjectDraft }) {
   return (
     <>
       <Problem error={state.error} />
-      <Button type="button" variant="outline" size="sm" onClick={state.retry}>
+      <Button type="button" variant="secondary" onClick={state.retry}>
         {t("common.retry")}
       </Button>
     </>
@@ -233,8 +233,7 @@ export function ServiceSettings({
             >
               <Button
                 type="button"
-                size="sm"
-                variant="outline"
+                variant="secondary"
                 disabled={conflict}
                 aria-label={t("add.configureService", label)}
                 onClick={() => {
@@ -259,11 +258,11 @@ export function ObjectList({ state }: { state: ObjectDraft }) {
   if (!draft) return <Loading />
   return (
     <div className="flex flex-col gap-4">
-      <Sheet>
+      <Card>
         {Object.keys(draft.objects).map((key) => (
           <SettingRow
             key={key}
-            className="px-5 max-sm:flex-row max-sm:items-center"
+            className="px-4 max-sm:flex-row max-sm:items-center"
             label={
               <span translate="no" className="break-all">
                 {key.split("/").slice(-2).join("/")}
@@ -273,7 +272,6 @@ export function ObjectList({ state }: { state: ObjectDraft }) {
           >
             <Button
               type="button"
-              size="sm"
               variant="ghost"
               onClick={() =>
                 state.open({ title: key, label: t("add.editYaml"), keys: [key], yaml: true })
@@ -283,7 +281,7 @@ export function ObjectList({ state }: { state: ObjectDraft }) {
             </Button>
           </SettingRow>
         ))}
-      </Sheet>
+      </Card>
       <DocsLink page="deploy/templates" anchor={t("add.exportDocsAnchor")}>
         {t("add.exportDocs")}
       </DocsLink>
@@ -315,8 +313,7 @@ export function Conflicts({ state }: { state: ObjectDraft }) {
           {exists && (
             <Button
               type="button"
-              size="sm"
-              variant="outline"
+              variant="secondary"
               onClick={() =>
                 state.open({ title: key, label: t("add.editYaml"), keys: [key], yaml: true })
               }
@@ -326,7 +323,6 @@ export function Conflicts({ state }: { state: ObjectDraft }) {
           )}
           <Button
             type="button"
-            size="sm"
             variant="ghost"
             onClick={() => {
               const next = { ...state.overrides }

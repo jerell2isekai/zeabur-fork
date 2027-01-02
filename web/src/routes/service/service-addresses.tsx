@@ -1,9 +1,9 @@
 import { lazy, Suspense, useState, type ReactNode } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
 import WarningIcon from "~icons/ph/warning"
 import XIcon from "~icons/ph/x"
 
 import type { Schemas } from "@/api/client"
+import { TitleAction } from "@/components/title-action"
 import { CopyButton } from "@/components/bits"
 import { GateTip, useGate, type Gate } from "@/components/gate"
 import type { usePlanner } from "@/components/plan/planner"
@@ -11,9 +11,10 @@ import { useT } from "@/i18n"
 import { addressRows, isOutside, reachableOutside, type AddressRow } from "@/model/port-addresses"
 import { isOpened, portName } from "@/model/public-ports"
 import type { Endpoint, OpenedPort, Service } from "@/model/service"
-import { Group, GroupAction, GroupRow } from "@/components/group"
 import { Badge } from "@zeabur-oss/design-system/components/badge"
 import { Button } from "@zeabur-oss/design-system/components/button"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Section } from "@/components/section"
 
 const OpenPort = lazy(() => import("@/routes/service/open-port"))
 
@@ -56,25 +57,25 @@ export function ServiceAddresses({
       <div className="flex min-w-0 flex-col gap-3">
         {refused}
         {endpoints.length === 0 && empty === null ? null : (
-          <Group
+          <Section
             id="net-services"
             title={t("addr.title")}
             action={
               <GateTip gate={gate}>
-                <GroupAction
+                <TitleAction
+                  more
                   disabled={openable.length === 0 || managed}
                   onClick={() => setOpening(true)}
                 >
                   {t("ports.open")}
-                  <CaretRightIcon aria-hidden="true" className="size-3.5" />
-                </GroupAction>
+                </TitleAction>
               </GateTip>
             }
           >
             {endpoints.length === 0 ? (
               empty
             ) : (
-              <ul className="divide-y divide-main">
+              <ul className="divide-y divide-rule">
                 {inside.flatMap((e) =>
                   e.ports.map((p) => (
                     <PortRows
@@ -87,12 +88,12 @@ export function ServiceAddresses({
                 )}
               </ul>
             )}
-          </Group>
+          </Section>
         )}
       </div>
       {open.length > 0 ? (
-        <Group id="net-open" title={t("addr.openTitle")}>
-          <ul className="divide-y divide-main">
+        <Section id="net-open" title={t("addr.openTitle")}>
+          <ul className="divide-y divide-rule">
             {open.map((e) => (
               <OpenService
                 key={e.name}
@@ -103,7 +104,7 @@ export function ServiceAddresses({
               />
             ))}
           </ul>
-        </Group>
+        </Section>
       ) : null}
       {opening ? (
         <Suspense fallback={null}>
@@ -182,7 +183,6 @@ function CloseButton({
     <GateTip gate={gate}>
       <Button
         variant="ghost"
-        size="xs"
         onClick={() => onClose(opens)}
         aria-label={t("ports.close", portName(e.ports[0]?.port ?? opens.port, opens.protocol))}
       >
@@ -222,14 +222,21 @@ function AddressLines({ row, protocol }: { row: AddressRow; protocol?: string })
   if (row.pending)
     return (
       <li>
-        <GroupRow title={t(row.pending.message, row.pending.port)} sub={who} />
+        <ListRow as="div" title={t(row.pending.message, row.pending.port)} description={who} />
       </li>
     )
   return row.addresses.map((address) => (
     <li key={address}>
-      <GroupRow mono title={address} sub={who}>
-        <CopyButton value={address} of={address} />
-      </GroupRow>
+      <ListRow
+        as="div"
+        title={
+          <span className="type-mono" translate="no">
+            {address}
+          </span>
+        }
+        description={who}
+        actions={<CopyButton value={address} of={address} />}
+      />
     </li>
   ))
 }

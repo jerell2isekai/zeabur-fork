@@ -1,10 +1,11 @@
 import type { Problem, Schemas } from "@/api/client"
-import { FoldedRows, Sheet } from "@/components/section"
+import { FoldedRows } from "@/components/section"
 import { StatusDot } from "@/components/status"
 import { useT } from "@/i18n"
 import { kindName } from "@/i18n/kind-name"
 import { effectsOf, verbOf } from "@/model/effects"
 import type { Health } from "@/model/service"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 const LIMIT = 5
 
@@ -20,7 +21,7 @@ export function Effects({ problem }: { problem: Problem }) {
   const { done, refused, uncertain } = effects
   return (
     <section aria-label={t("effects.list")}>
-      <Sheet>
+      <Card>
         <FoldedRows items={done} limit={LIMIT} keyOf={keyOf}>
           {(object) => (
             <Row health="ok" object={object} said={t(`effects.done.${verbOf(object)}`)} />
@@ -34,7 +35,7 @@ export function Effects({ problem }: { problem: Problem }) {
             {uncertain.uid ? undefined : t("effects.uncertainNext")}
           </Row>
         ) : null}
-      </Sheet>
+      </Card>
     </section>
   )
 }
@@ -52,7 +53,7 @@ function Row({
 }) {
   const t = useT()
   return (
-    <div className="flex min-w-0 gap-3 px-5 py-2.5 type-body">
+    <div className="flex min-w-0 gap-3 px-4 py-2.5 type-body">
       <span className="flex h-5 shrink-0 items-center">
         <StatusDot health={health} />
       </span>

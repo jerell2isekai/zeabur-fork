@@ -713,7 +713,7 @@ test("a variable moved to a new Secret keeps its place in env and is edited in t
   await panel.getByText("List", { exact: true }).click()
   await review(page)
   await confirmPlan(page, `Save changes to ${editor}`, /^Apply/, `${editor}-env`)
-  const group = panel.locator(`#vars-secret-${editor}-env`)
+  const group = panel.getByRole("region", { name: `Secret ${editor}-env` })
   await expect(group).toContainText("E2E_MOVED", { timeout: 15_000 })
   await expect(panel).not.toContainText("a secret value")
 

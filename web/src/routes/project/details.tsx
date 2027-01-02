@@ -30,9 +30,9 @@ export function ProjectDetails({
   const [open, setOpen] = useState(false)
   const Icon = projectGlyphs[namespace.icon ?? "folder"]
   return (
-    <Card variant="list">
+    <Card>
       <div className="flex items-center gap-4 p-4">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-main">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border">
           <Icon aria-hidden="true" className="size-5 text-secondary" />
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -44,7 +44,7 @@ export function ProjectDetails({
           </span>
         </div>
         {readOnly ? null : (
-          <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
+          <Button variant="secondary" onClick={() => setOpen(true)}>
             {t("projectSettings.edit")}
           </Button>
         )}
@@ -135,7 +135,6 @@ function DetailsDrawer({
             aria-label={t("projectSettings.icon")}
             value={[icon]}
             onValueChange={(next) => setIcon(projectIcons.find((id) => id === next[0]) ?? icon)}
-            variant="outline"
             className="flex-wrap"
           >
             {projectIcons.map((id) => {
@@ -146,7 +145,7 @@ function DetailsDrawer({
                   value={id}
                   aria-label={t(`icon.${id}`)}
                   title={t(`icon.${id}`)}
-                  variant="outline"
+                  icon
                 >
                   <Glyph aria-hidden="true" />
                 </ToggleGroupItem>

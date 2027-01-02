@@ -27,7 +27,7 @@ export function GitHubConnect({ project }: { project: string }) {
   return (
     <div
       data-testid="github-connect"
-      className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-main bg-card px-3 py-2.5"
+      className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border bg-card px-3 py-2.5"
     >
       <GithubLogoIcon aria-hidden="true" className="size-5 shrink-0" />
       <p className="min-w-0 flex-1 type-meta text-muted-foreground">{lineOf(t, step)}</p>
@@ -80,7 +80,7 @@ function Action({
   onGrant: (installation: Installation) => void
 }) {
   const t = useT()
-  const outline = buttonVariants({ size: "sm", variant: "outline" })
+  const outline = buttonVariants({ variant: "secondary" })
   switch (step.step) {
     case "ask":
       return null
@@ -109,7 +109,7 @@ function ClusterLink({ project, label }: { project: string; label: string }) {
       to="/cluster/settings"
       search={{ project }}
       hash="github-app"
-      className={buttonVariants({ size: "sm", variant: "outline" })}
+      className={buttonVariants({ variant: "secondary" })}
     >
       {label}
     </Link>
@@ -127,13 +127,13 @@ function GrantButton({
   const [only] = installations
   if (only && installations.length === 1)
     return (
-      <Button type="button" size="sm" variant="outline" onClick={() => onGrant(only)}>
+      <Button type="button" variant="secondary" onClick={() => onGrant(only)}>
         {t("add.githubConnect.action")}
       </Button>
     )
   return (
     <Menu>
-      <MenuTrigger render={<Button type="button" size="sm" variant="outline" />}>
+      <MenuTrigger render={<Button type="button" variant="secondary" />}>
         {t("add.githubConnect.action")}
         <CaretDownIcon aria-hidden="true" data-icon="inline-end" />
       </MenuTrigger>

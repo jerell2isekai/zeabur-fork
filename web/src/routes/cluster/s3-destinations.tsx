@@ -26,7 +26,7 @@ import {
 import { Alert, AlertDescription } from "@zeabur-oss/design-system/components/alert"
 import { Button } from "@zeabur-oss/design-system/components/button"
 import { Card } from "@zeabur-oss/design-system/components/card"
-import { SectionHeader } from "@zeabur-oss/design-system/components/section-header"
+import { Section } from "@zeabur-oss/design-system/components/section"
 import { Input } from "@zeabur-oss/design-system/components/input"
 import { Textarea } from "@zeabur-oss/design-system/components/textarea"
 
@@ -117,7 +117,7 @@ function DestinationActions({
   const t = useT()
   return (
     <li id="s3-destinations" className="px-2 py-1.5">
-      <Button size="sm" variant="ghost" onClick={() => setEditing("new")}>
+      <Button variant="ghost" onClick={() => setEditing("new")}>
         <PlusIcon aria-hidden="true" data-icon="inline-start" />
         {t("s3d.add")}
       </Button>
@@ -138,14 +138,13 @@ function DestinationActions({
 export function S3Destinations() {
   const t = useT()
   return (
-    <section aria-label={t("s3d.title")} className="flex flex-col gap-3">
-      <SectionHeader title={t("s3d.title")} />
-      <Card variant="list">
-        <ul className="flex flex-col divide-y divide-main">
+    <Section title={t("s3d.title")}>
+      <Card>
+        <ul className="flex flex-col divide-y divide-rule">
           <S3DestinationRows />
         </ul>
       </Card>
-    </section>
+    </Section>
   )
 }
 
@@ -182,12 +181,12 @@ function DestinationRow({
       </div>
       <div className="ml-auto flex shrink-0 items-center gap-1">
         <GateTip gate={gate}>
-          <Button size="sm" variant="ghost" onClick={onRemove}>
+          <Button variant="ghost" onClick={onRemove}>
             {t("projectSettings.removeAction")}
           </Button>
         </GateTip>
         <GateTip gate={gate}>
-          <Button size="sm" variant="secondary" onClick={onEdit}>
+          <Button variant="secondary" onClick={onEdit}>
             {t("clusterBackups.edit")}
           </Button>
         </GateTip>
@@ -250,7 +249,6 @@ function DestinationEditor({
       .map((p) => t(problemText(p)))
   const input = (key: keyof DestinationForm, placeholder?: string) => (
     <Input
-      size="sm"
       mono
       autoFocus={key === (editing ? "endpoint" : "name")}
       value={form[key]}
@@ -286,7 +284,6 @@ function DestinationEditor({
           hint={editing ? t("clusterBackups.keepKeys") : undefined}
         >
           <Input
-            size="sm"
             mono
             type="password"
             value={form.secretAccessKey}
@@ -318,7 +315,6 @@ export function CaField({
     <FormField label={t("s3d.caCert")} hint={hint ?? t("s3d.caCertHint")}>
       <Textarea
         rows={3}
-        size="sm"
         mono
         value={value}
         placeholder="-----BEGIN CERTIFICATE-----"

@@ -16,7 +16,7 @@ import { Problem } from "@/components/problem"
 import { Ago } from "@/components/bits"
 import { refusedAmong, RefusedKinds } from "@/components/refused"
 import { StatusDot } from "@/components/status"
-import { SectionHeader } from "@zeabur-oss/design-system/components/section-header"
+import { Section } from "@zeabur-oss/design-system/components/section"
 import { Timeline, TimelineItem } from "@zeabur-oss/design-system/components/timeline"
 import { Tooltip } from "@zeabur-oss/design-system/components/tooltip"
 import {
@@ -405,13 +405,11 @@ export function ObjectStorageSection({ project }: { project: string }) {
   if (!data) return null
   if (data.items.length === 0 && data.error && !isRefused(data.error)) return null
   return (
-    <section aria-labelledby="project-object-storage" className="flex flex-col gap-1">
-      <SectionHeader
-        id="project-object-storage"
-        title={t("s3.title")}
-        count={data.items.length || undefined}
-        action={<NewObjectStorageButton project={project} data={data} />}
-      />
+    <Section
+      title={t("s3.title")}
+      count={data.items.length || undefined}
+      action={<NewObjectStorageButton project={project} data={data} />}
+    >
       {data.items.length === 0 && !data.error ? (
         <p className="border-t border-rule py-2.5 type-meta text-muted-foreground">
           {t("s3.empty")}
@@ -424,7 +422,7 @@ export function ObjectStorageSection({ project }: { project: string }) {
         </ul>
       )}
       <ObjectStorageNotes data={data} />
-    </section>
+    </Section>
   )
 }
 

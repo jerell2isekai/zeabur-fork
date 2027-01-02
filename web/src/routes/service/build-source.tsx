@@ -122,13 +122,7 @@ function SourceActions({
   const t = useT()
   return (
     <div className="flex flex-wrap gap-2">
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        disabled={disabled}
-        onClick={() => onOpen("git")}
-      >
+      <Button type="button" variant="secondary" disabled={disabled} onClick={() => onOpen("git")}>
         <GitBranchIcon aria-hidden="true" data-icon="inline-start" />
         {t(gitTitle(build))}
       </Button>
@@ -137,8 +131,7 @@ function SourceActions({
       ) : (
         <Button
           type="button"
-          variant="outline"
-          size="sm"
+          variant="secondary"
           disabled={disabled}
           onClick={() => onOpen("folder")}
         >
@@ -166,7 +159,6 @@ function ContainerField({
   return (
     <FormField label={t("gitSource.container")}>
       <Select
-        size="sm"
         value={value}
         onValueChange={(next) => onChange(next as string)}
         items={main.map((c) => ({ value: c.name, label: c.name }))}
@@ -263,9 +255,7 @@ function Connect({
         {...drawer}
         footer={
           <div className="flex justify-end">
-            <Button size="sm" onClick={onClose}>
-              {t("gitSource.done")}
-            </Button>
+            <Button onClick={onClose}>{t("gitSource.done")}</Button>
           </div>
         }
       >

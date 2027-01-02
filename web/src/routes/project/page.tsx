@@ -15,7 +15,7 @@ import { ProjectDeleting, useDeletion } from "@/components/project-deleting"
 import { BuildWarning, refusedAmong, RefusedKinds, UnansweredDatabases } from "@/components/refused"
 import { PageColumn } from "@zeabur-oss/design-system/components/page-column"
 import { PageHeader } from "@zeabur-oss/design-system/components/page-header"
-import { SectionHeader } from "@zeabur-oss/design-system/components/section-header"
+import { Section } from "@zeabur-oss/design-system/components/section"
 import { useT } from "@/i18n"
 import { useHistoryIndex, useLocationText } from "@/lib/history"
 import { PHONE } from "@/lib/media"
@@ -110,7 +110,7 @@ function ProjectBody({
     <>
       <Header project={project} data={data} unreadable={unreadable} view={view} />
       {outside && view ? (
-        <PageColumn className="mb-4">
+        <PageColumn className="mb-6">
           <OutsideNotice namespace={outside} />
         </PageColumn>
       ) : null}
@@ -132,7 +132,7 @@ function ProjectBody({
 function DatabasesUnread({ databases }: { databases: Schemas.DatabaseList }) {
   if (databases.errors.length === 0) return null
   return (
-    <PageColumn gap="sm" className="mb-4">
+    <PageColumn className="mb-6">
       <UnansweredDatabases operators={unanswered(databases)} line />
       <RefusedKinds errors={databases.errors} line />
     </PageColumn>
@@ -173,7 +173,7 @@ function Header({
     })
   }
   return (
-    <header className="shrink-0 pt-6 pb-4 md:pt-8">
+    <header className="shrink-0 pt-6 pb-6 md:pt-8">
       <PageColumn>
         <PageHeader
           title={<span translate="no">{projectTitle(details, project)}</span>}
@@ -251,7 +251,7 @@ function MapView({
         project={project}
         data={data}
         unreadable={unreadable}
-        className="mb-4 shrink-0"
+        className="mb-6 shrink-0"
       />
       <RefusedKinds errors={refusedAmong(unreadable, refusedPlaces.services)} />
       <UnansweredDatabases operators={unanswered(databases)} />
@@ -278,14 +278,13 @@ function ListView({
   // The domain column is empty where routes may not be listed.
   const refused = refusedAmong(unreadable, [...refusedPlaces.services, ...refusedPlaces.routes])
   return (
-    <PageColumn gap="lg" className="mb-12">
+    <PageColumn className="mb-12">
       <NeedsAttention project={project} data={data} unreadable={unreadable} />
-      <section aria-labelledby="project-services" className="flex flex-col gap-3">
-        <SectionHeader
-          id="project-services"
-          title={t("project.services")}
-          count={data.services.length + databases.length}
-        />
+      <Section
+        id="project-services"
+        title={t("project.services")}
+        count={data.services.length + databases.length}
+      >
         <RefusedKinds errors={refused} />
         <UnansweredDatabases operators={unanswered(read)} />
         <ServicesTable
@@ -295,7 +294,7 @@ function ListView({
           databases={databases}
           typed={typed}
         />
-      </section>
+      </Section>
     </PageColumn>
   )
 }

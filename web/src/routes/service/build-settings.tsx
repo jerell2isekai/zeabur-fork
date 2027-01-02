@@ -112,8 +112,7 @@ function StopBuilding({ project, service }: { project: string; service: Service 
     <SettingRow label={t("stopBuilding.action")} hint={t("stopBuilding.hint")}>
       <Button
         type="button"
-        variant="outline"
-        size="sm"
+        variant="secondary"
         onClick={() =>
           planner.plan({
             title: t("title.stopBuilding", service.name),
@@ -266,7 +265,6 @@ function BuildOptionsDrawer({
       errors={shown(problems[key], t(`add.problem.${key}`))}
     >
       <Input
-        size="sm"
         mono
         value={options[key]}
         placeholder={placeholder}
@@ -352,7 +350,7 @@ function BuildVariables({
       {variables.length === 0 ? (
         <p className="type-meta text-muted-foreground">{t("buildOptions.none")}</p>
       ) : (
-        <ul className="flex flex-col divide-y divide-v2-border rounded-lg border border-v2-border">
+        <ul className="flex flex-col divide-y divide-rule rounded-lg border border-border">
           {variables.map(({ name, secretName }) => (
             <li key={name} className="flex min-w-0 items-center gap-3 px-3 py-2">
               <div className="flex min-w-0 flex-1 flex-col">
@@ -371,7 +369,7 @@ function BuildVariables({
                     : t("buildOptions.literal")}
                 </span>
               </div>
-              <Button type="button" variant="ghost" size="xs" onClick={() => toggle(name)}>
+              <Button type="button" variant="ghost" onClick={() => toggle(name)}>
                 {removed.includes(name) ? t("vars.undo") : t("buildOptions.remove")}
               </Button>
             </li>

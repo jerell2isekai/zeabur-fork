@@ -43,7 +43,7 @@ export function StoreOverview({
   const { project, store } = shown
   return (
     <div className="@container">
-      <div className="flex flex-col gap-4 @3xl:gap-5">
+      <div className="flex flex-col gap-6">
         <StoreNumbers project={project} store={store} desired={store.pods.length}>
           <Notices {...shown} />
         </StoreNumbers>

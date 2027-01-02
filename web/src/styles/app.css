@@ -7,6 +7,12 @@
   color-scheme: light dark;
 }
 
+/* The edge of a field, as light as 3:1 against a card and the page allows.
+   Goes when zeabur-oss/design-system#155 is released. */
+:root {
+  --input: light-dark(rgb(145, 141, 152), rgb(106, 102, 113));
+}
+
 /* Markup carries no arbitrary values (shadcn/lint no-arbitrary-values); each variable here makes
    its utility (`grid-cols-event`). */
 @theme {
@@ -49,7 +55,7 @@
   --height-frame: max(60vh, 420px);
   --grid-template-columns-tiles: repeat(auto-fill, minmax(7rem, 1fr));
   /* A sticky table head's rule, which a collapsed border would leave behind. */
-  --shadow-rule: inset 0 -1px 0 var(--color-border);
+  --shadow-rule: inset 0 -1px 0 var(--color-rule);
   --animate-route-progress: route-progress 1.2s ease-in-out infinite;
   @keyframes route-progress {
     from {
@@ -116,40 +122,39 @@
   grid-template-columns: fit-content(9rem) minmax(0, 1fr);
   column-gap: calc(var(--spacing) * 4);
 }
-/* The design system's segmented tabs as page tabs: words on the page, the chosen one underlined. Its
-   parts are found by their slots, since the package has no such variant. */
-@utility page-tabs {
-  & [data-slot="tabs-list"] {
-    gap: calc(var(--spacing) * 6);
-    height: calc(var(--spacing) * 10.25);
-    padding: 0;
-    border: 0;
+/* The menu on a phone: the sidebar from the left edge. */
+@utility nav-sheet {
+  &[data-slot="dialog-content"] {
+    inset: 0 auto 0 0;
+    width: 16rem;
+    max-width: 88vw;
+    height: 100svh;
+    max-height: none;
+    border-width: 0 1px 0 0;
     border-radius: 0;
-    background: transparent;
-    @media (width < 40rem) {
-      gap: calc(var(--spacing) * 3.5);
-    }
-    [data-compact] & {
-      gap: calc(var(--spacing) * 3.5);
-    }
+    background: var(--chrome);
+    translate: none;
+    @apply sheet-motion-start;
   }
-  & [data-slot="tabs-trigger"] {
-    height: 100%;
-    padding-inline: 0;
-    border-radius: var(--radius-sm);
-    outline-offset: -2px;
-  }
-  & [data-slot="tabs-indicator"] {
-    top: auto;
-    bottom: 0;
-    height: 2px;
-    translate: var(--active-tab-left) 0;
-    border: 0;
-    border-radius: 0;
-    background: var(--brand);
-    box-shadow: none;
+  &[data-slot="dialog-content"]:is([data-starting-style], [data-ending-style]) {
+    scale: none;
+    @media (prefers-reduced-motion: no-preference) {
+      translate: -100% 0;
+    }
   }
 }
+
+/* Rows keep one edge inside a card on a phone: the design system's own have 12 px there.
+   Goes when zeabur-oss/design-system#155 is released. */
+@media (width < 40rem) {
+  [data-slot="card-row"],
+  [data-slot="card-bar"],
+  [data-slot="card-body"],
+  [data-slot="list-row"] {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+}
+
 /* Centres a size-4 inline box on 0.4em above the baseline: the middle of both the ideographic
    em box and Latin capitals, where `middle` (half the x-height) sits low beside Chinese. */
 @utility align-glyph-middle {

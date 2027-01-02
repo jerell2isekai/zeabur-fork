@@ -3,7 +3,8 @@
 // Its own module, so the shell carries this and not the planner.
 import { lazy, Suspense } from "react"
 
-import { PlanDialogPending } from "@/components/plan/pending"
+import { RestartPending } from "@/components/plan/pending"
+import { useLoadedDialogs } from "@/components/shell/load-dialogs"
 import { afterOf, current, fallback, stopped } from "@/components/plan/shell"
 
 const PlanDialog = lazy(() =>
@@ -17,6 +18,7 @@ const StoppedDialog = lazy(() =>
 export function PlanFallback() {
   const open = current.useValue()
   const outcome = stopped.useValue()
+  const dialogs = useLoadedDialogs()
   if (outcome)
     return (
       <Suspense fallback={null}>
@@ -25,7 +27,15 @@ export function PlanFallback() {
     )
   if (!open) return null
   return (
-    <Suspense fallback={<PlanDialogPending title={open.ask.title} onClose={fallback.close} />}>
+    <Suspense
+      fallback={
+        dialogs ? (
+          <dialogs.PlanDialogPending title={open.ask.title} onClose={fallback.close} />
+        ) : (
+          <RestartPending />
+        )
+      }
+    >
       <PlanDialog
         key={open.attempt}
         open={open}

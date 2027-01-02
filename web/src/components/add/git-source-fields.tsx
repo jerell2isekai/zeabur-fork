@@ -114,7 +114,6 @@ export function RepositoryFields({ git, shown }: { git: GitSourceState; shown: S
           errors={shown(problems.branch, () => t("add.problem.branch"))}
         >
           <Input
-            size="sm"
             mono
             value={form.branch}
             placeholder={git.readByApp?.defaultBranch ?? t("add.branchDefault")}
@@ -251,7 +250,6 @@ function TokenFields({
     <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
       <FormField label={t("add.registryUser")}>
         <Input
-          size="sm"
           value={username}
           autoComplete="off"
           onChange={(event) => onUsername(event.target.value)}
@@ -259,7 +257,6 @@ function TokenFields({
       </FormField>
       <FormField label={t("add.token")} hint={hint} errors={errors}>
         <Input
-          size="sm"
           type="password"
           value={token}
           autoComplete="new-password"
@@ -323,8 +320,7 @@ function DeployKeyFields({
         ) : (
           <Button
             type="button"
-            variant="outline"
-            size="sm"
+            variant="secondary"
             className="self-start"
             disabled={check.isPending || knownHosts.trim() === ""}
             onClick={() => check.mutate(knownHosts)}

@@ -9,27 +9,32 @@ import { GateTip, useGates } from "@/components/gate"
 import { bounded } from "@/components/plan/groups"
 import { usePlanner } from "@/components/plan/planner"
 import { refusedAmong, resourceName } from "@/components/refused"
-import { SettingsGroup } from "@/components/setting-rows"
 import { useT, type Translate } from "@/i18n"
 import { isNotInstalled } from "@/lib/status"
 import { pausingOf } from "@/model/project"
 import { losesDisks } from "@/model/replace-effects"
 import { rulesUnread } from "@/model/scaling"
 import { pauseKinds } from "@/model/refused-places"
-import { GroupRow } from "@/components/group"
 import { Button } from "@zeabur-oss/design-system/components/button"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Section } from "@/components/section"
 
 /** Pausing, removing and deleting the project. Each says what stops and what stays first. */
 export function StopProject({ project }: { project: string }) {
   const t = useT()
   return (
-    <SettingsGroup title={t("projectSettings.stop")}>
+    <Section title={t("projectSettings.stop")}>
       <PauseRow project={project} />
-      <GroupRow title={t("projectSettings.remove")} sub={t("projectSettings.removeHint")}>
-        <AdoptButton namespace={project} adopted label={t("projectSettings.removeAction")} />
-      </GroupRow>
+      <ListRow
+        as="div"
+        title={t("projectSettings.remove")}
+        description={t("projectSettings.removeHint")}
+        actions={
+          <AdoptButton namespace={project} adopted label={t("projectSettings.removeAction")} />
+        }
+      />
       <DeleteRow project={project} />
-    </SettingsGroup>
+    </Section>
   )
 }
 
@@ -141,19 +146,25 @@ function PauseRow({ project }: { project: string }) {
     })
   }
   return (
-    <GroupRow title={t("projectSettings.pauseAll")} sub={pauseHint(t, missing, pausing)}>
-      <GateTip gate={gate}>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={!pausing?.pausable.length || checking}
-          onClick={pause}
-        >
-          {t("projectSettings.pause")}
-        </Button>
-      </GateTip>
-      {planner.dialog}
-    </GroupRow>
+    <ListRow
+      as="div"
+      title={t("projectSettings.pauseAll")}
+      description={pauseHint(t, missing, pausing)}
+      actions={
+        <>
+          <GateTip gate={gate}>
+            <Button
+              variant="secondary"
+              disabled={!pausing?.pausable.length || checking}
+              onClick={pause}
+            >
+              {t("projectSettings.pause")}
+            </Button>
+          </GateTip>
+          {planner.dialog}
+        </>
+      }
+    />
   )
 }
 
@@ -161,20 +172,26 @@ function DeleteRow({ project }: { project: string }) {
   const t = useT()
   const planner = usePlanner(project)
   return (
-    <GroupRow title={t("projectSettings.delete")} sub={t("projectSettings.deleteHint")}>
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={() =>
-          planner.plan({
-            title: t("title.deleteProject", project),
-            changes: [{ op: "deleteProject" }],
-          })
-        }
-      >
-        <span className="text-destructive">{t("projectSettings.deleteAction")}</span>
-      </Button>
-      {planner.dialog}
-    </GroupRow>
+    <ListRow
+      as="div"
+      title={t("projectSettings.delete")}
+      description={t("projectSettings.deleteHint")}
+      actions={
+        <>
+          <Button
+            variant="secondary"
+            onClick={() =>
+              planner.plan({
+                title: t("title.deleteProject", project),
+                changes: [{ op: "deleteProject" }],
+              })
+            }
+          >
+            <span className="text-destructive">{t("projectSettings.deleteAction")}</span>
+          </Button>
+          {planner.dialog}
+        </>
+      }
+    />
   )
 }

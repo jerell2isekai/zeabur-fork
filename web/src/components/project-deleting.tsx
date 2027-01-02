@@ -9,6 +9,7 @@ import type { Schemas } from "@/api/client"
 import { isStatus } from "@/api/client"
 import { deletionFallbackQuery, namespaceQuery } from "@/api/queries/projects"
 import { POLL } from "@/api/query-client"
+import { titleAction } from "@/components/title-action"
 import { DocsLink } from "@/components/docs-link"
 import { EmptyPage } from "@/components/empty-page"
 import { usePlanner } from "@/components/plan/planner"
@@ -43,7 +44,7 @@ export function ProjectDeleting({ project }: { project: string }) {
     !list.data.items.some((p) => p.name === project)
   if (!gone && (isStatus(namespace.error, 404) || missing)) setGone(true)
   return (
-    <PageColumn width="content" gap="xl" className="mt-6 mb-20 md:mt-8">
+    <PageColumn className="mt-6 mb-20 md:mt-8">
       {gone ? (
         <Gone title={title} />
       ) : (
@@ -57,7 +58,7 @@ function Gone({ title }: { title: string }) {
   const t = useT()
   return (
     <EmptyPage icon={TrashIcon} title={t("deleting.gone", title)} role="status">
-      <Link to="/projects" className={buttonVariants({ variant: "outline" })}>
+      <Link to="/projects" className={buttonVariants({ variant: "secondary" })}>
         {t("deleting.toProjects")}
       </Link>
     </EmptyPage>
@@ -90,7 +91,7 @@ function Progress({
         <Held project={project} held={state.held} stalled={stalled} />
       ) : stalled ? (
         <Section id="deleting-held" title={t("deleting.held")} action={<Why />}>
-          <p className="px-5 py-4 type-body text-secondary">{t("deleting.heldUnread")}</p>
+          <p className="px-4 py-4 type-body text-secondary">{t("deleting.heldUnread")}</p>
         </Section>
       ) : null}
     </>
@@ -110,7 +111,11 @@ function Since({ state }: { state: Schemas.ProjectDeleting }) {
 function Why() {
   const t = useT()
   return (
-    <DocsLink page="configure/delete-project" anchor={t("deleting.docsAnchor")}>
+    <DocsLink
+      page="configure/delete-project"
+      anchor={t("deleting.docsAnchor")}
+      className={titleAction}
+    >
       {t("deleting.docs")}
     </DocsLink>
   )
@@ -133,7 +138,7 @@ function Held({
       count={held.length}
       action={stalled ? <Why /> : undefined}
     >
-      <ul className="divide-y divide-v2-border">
+      <ul className="divide-y divide-rule">
         {held.map((h) => (
           <li key={`${h.resource}.${h.group}/${h.name}`} translate="no">
             <Entry health={stalled ? "warn" : "progress"} title={h.name}>
@@ -151,14 +156,13 @@ function ForceDelete({ project }: { project: string }) {
   const t = useT()
   const planner = usePlanner(project, undefined, true)
   return (
-    <div className="flex flex-col gap-x-6 gap-y-3 px-5 py-4 sm:flex-row sm:items-center">
+    <div className="flex flex-col gap-x-6 gap-y-3 px-4 py-4 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 type-body">
         <p className="font-medium text-main">{t("deleting.stuck")}</p>
         <p className="text-secondary">{t("deleting.forceHint")}</p>
       </div>
       <Button
-        variant="outline"
-        size="sm"
+        variant="secondary"
         className="self-start sm:self-center"
         onClick={() =>
           planner.plan({

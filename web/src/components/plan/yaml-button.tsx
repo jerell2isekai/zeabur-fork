@@ -6,7 +6,7 @@ import { useT } from "@/i18n"
 export function YamlButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
   const t = useT()
   return (
-    <Button variant="muted" size="sm" className="mr-auto" disabled={disabled} onClick={onClick}>
+    <Button variant="ghost" className="mr-auto" disabled={disabled} onClick={onClick}>
       {t("tab.yaml")}
     </Button>
   )

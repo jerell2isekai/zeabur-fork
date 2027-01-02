@@ -36,7 +36,7 @@ import { Card } from "@zeabur-oss/design-system/components/card"
 import { Input } from "@zeabur-oss/design-system/components/input"
 import { PageColumn } from "@zeabur-oss/design-system/components/page-column"
 import { PageHeader } from "@zeabur-oss/design-system/components/page-header"
-import { SectionHeader } from "@zeabur-oss/design-system/components/section-header"
+import { Section } from "@zeabur-oss/design-system/components/section"
 
 const route = getRouteApi("/projects/$project/create")
 
@@ -47,7 +47,7 @@ export function CreateServicePage() {
   const deleting = useDeletion(project)
   if (deleting) return <ProjectDeleting key={project} project={project} />
   return (
-    <PageColumn width="content" gap="lg" className="my-6 md:my-8">
+    <PageColumn className="my-6 md:my-8">
       <PageHeader title={t("project.entry.create")} />
       {!choices ? (
         <LoadingRows label={t("common.loading")} rows={4} />
@@ -176,14 +176,14 @@ function Found({
   return (
     <>
       {services.length > 0 ? (
-        <Group id="create-code" title={t("createService.code")}>
+        <Section id="create-code" title={t("createService.code")}>
           <ClosedNote entries={services} />
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {services.map((entry) => (
               <EntryTile key={entry.what} entry={entry} onClick={choose(entry)} />
             ))}
           </div>
-        </Group>
+        </Section>
       ) : null}
       <DataGroup project={project} entries={data} unread={unread} />
       <TemplateGroup project={project} templates={templates} query={query} mayDeploy={mayDeploy} />
@@ -208,14 +208,14 @@ function TemplateGroup({
   const t = useT()
   if (!templates.items.length && !templates.error && (query || templates.waiting)) return null
   return (
-    <Group
+    <Section
       id="create-apps"
       title={t("createService.apps")}
       count={templates.error ? undefined : templates.items.length}
     >
       {templates.error ? <Problem error={templates.error} /> : null}
       <Apps project={project} items={templates.items} open={mayDeploy} />
-    </Group>
+    </Section>
   )
 }
 
@@ -233,7 +233,7 @@ function DataGroup({
   const choose = useChoose(project)
   if (entries.length === 0 && !unread) return null
   return (
-    <Group id="create-data" title={t("add.group.data")}>
+    <Section id="create-data" title={t("add.group.data")}>
       <ClosedNote entries={entries} />
       <ChoicesUnread unread={unread} />
       <Cards>
@@ -249,7 +249,7 @@ function DataGroup({
           </ChoiceCard>
         ))}
       </Cards>
-    </Group>
+    </Section>
   )
 }
 
@@ -321,25 +321,6 @@ function Apps({ project, items, open }: { project: string; items: AppTemplate[];
   )
 }
 
-function Group({
-  id,
-  title,
-  count,
-  children,
-}: {
-  id: string
-  title: string
-  count?: number
-  children: ReactNode
-}) {
-  return (
-    <section aria-labelledby={id} className="flex flex-col gap-3">
-      <SectionHeader id={id} title={title} count={count} />
-      {children}
-    </section>
-  )
-}
-
 const Cards = ({ children }: { children: ReactNode }) => (
   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{children}</div>
 )
@@ -356,7 +337,7 @@ function ClosedNote({ entries }: { entries: AddEntry[] }) {
 }
 
 const choiceCard =
-  "flex min-w-0 items-center gap-3 rounded-lg border border-main bg-card px-4 py-3 text-left transition-colors hover:bg-v2-surface-hover disabled:cursor-not-allowed disabled:opacity-50"
+  "flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3 text-left transition-colors hover:bg-hover disabled:cursor-not-allowed disabled:opacity-50"
 
 /** Opens a page (`to`) or a form (`onClick`); closed without either. */
 function ChoiceCard({
@@ -401,7 +382,7 @@ function ChoiceCard({
 function FromYaml({ project }: { project: string }) {
   const t = useT()
   return (
-    <Card variant="list">
+    <Card>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3">
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <h2 className="text-sm font-medium text-main">{t("createService.yaml")}</h2>
@@ -410,7 +391,7 @@ function FromYaml({ project }: { project: string }) {
         <Link
           to="/projects/$project/create/yaml"
           params={{ project }}
-          className={buttonVariants({ variant: "outline", size: "sm" })}
+          className={buttonVariants({ variant: "secondary" })}
         >
           {t("createService.yamlOpen")}
         </Link>

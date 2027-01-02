@@ -33,9 +33,9 @@ export function ClusterName() {
       : t(editable ? "clusterSettings.name.seen" : "clusterSettings.readOnly"))
   return (
     <Anchor id="settings-cluster-name">
-      <Card variant="list">
+      <Card>
         <div className="flex items-center gap-4 p-4">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-main">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border">
             <StackIcon aria-hidden="true" className="size-5 text-secondary" />
           </span>
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -46,8 +46,7 @@ export function ClusterName() {
           </div>
           {editable ? (
             <Button
-              variant="outline"
-              size="sm"
+              variant="secondary"
               aria-label={t("projectSettings.editOf", t("settings.clusterName"))}
               onClick={() => setOpen(true)}
             >

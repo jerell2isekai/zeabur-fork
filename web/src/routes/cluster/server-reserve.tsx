@@ -11,7 +11,7 @@ import { PlanDiffs } from "@/components/cluster-plan"
 import { LoadingRows } from "@/components/page"
 import { FormDrawer, ReviewFooter, ReviewForm } from "@/components/plan/plan-drawer"
 import { Problem } from "@/components/problem"
-import { Entry, FoldedNames, Sheet } from "@/components/section"
+import { Entry, FoldedNames } from "@/components/section"
 import { useT } from "@/i18n"
 import {
   nextReservation,
@@ -30,6 +30,7 @@ import {
   WhoField,
 } from "@/routes/cluster/server-reserve-fields"
 import { Button } from "@zeabur-oss/design-system/components/button"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 export function ReserveDrawer({
   node,
@@ -150,11 +151,10 @@ function Review({
       onClose={onClose}
       footer={
         <div className="flex items-center justify-between gap-2">
-          <Button variant="ghost" size="sm" onClick={onBack}>
+          <Button variant="ghost" onClick={onBack}>
             {t("plan.back")}
           </Button>
           <Button
-            size="sm"
             disabled={!ready}
             loading={apply.isPending}
             onClick={() => plan.data && apply.mutate(plan.data)}
@@ -230,9 +230,9 @@ function Unnoticed({
         <p className="text-pretty">{t(said[request.type], node)}</p>
       ) : null}
       {plan.buildsMove ? (
-        <Sheet>
+        <Card>
           <BuildsMoved node={node} request={request} plan={plan} />
-        </Sheet>
+        </Card>
       ) : null}
     </div>
   )
@@ -270,7 +270,7 @@ function Consequences({
   const stopping = new Set(replaced.map((service) => workloadKey(service.workload)))
   const names = (services: Schemas.ReplacedService[]) => services.map((s) => s.workload)
   return (
-    <Sheet>
+    <Card>
       <Effect
         warn
         services={stranded?.filter((service) => stopping.has(workloadKey(service))) ?? []}
@@ -317,7 +317,7 @@ function Consequences({
         why={t("reserve.still.why")}
       />
       <BuildsMoved node={node} request={request} plan={plan} />
-    </Sheet>
+    </Card>
   )
 }
 

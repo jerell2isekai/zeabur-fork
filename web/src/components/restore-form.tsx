@@ -201,15 +201,10 @@ function StartFooter({
   const clears = into === "current"
   return (
     <div className="flex items-center justify-end gap-2">
-      <Button variant="ghost" size="sm" onClick={onCancel}>
+      <Button variant="ghost" onClick={onCancel}>
         {t("edit.cancel")}
       </Button>
-      <Button
-        size="sm"
-        variant={clears ? "destructive" : "default"}
-        disabled={disabled}
-        onClick={onStart}
-      >
+      <Button variant={clears ? "destructive" : "default"} disabled={disabled} onClick={onStart}>
         {t(clears ? "restore.clearAndStart" : "restore.start")}
       </Button>
     </div>
@@ -309,7 +304,6 @@ function TimeField({
         errors={outside ? [words.outside] : []}
       >
         <Input
-          size="sm"
           type="datetime-local"
           step={1}
           value={text}
@@ -340,8 +334,7 @@ function TimeField({
       {other ? (
         <Button
           type="button"
-          variant="outline"
-          size="sm"
+          variant="secondary"
           className="self-start"
           onClick={() => onTime(wholeSecond(other.to))}
         >

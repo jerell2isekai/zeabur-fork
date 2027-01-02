@@ -5,6 +5,7 @@ import PencilSimpleIcon from "~icons/ph/pencil-simple"
 import ProhibitIcon from "~icons/ph/prohibit"
 
 import type { Schemas } from "@/api/client"
+import { TitleAction } from "@/components/title-action"
 import { CopyButton } from "@/components/bits"
 import { EmptyPage, NothingFound } from "@/components/empty-page"
 import { GatedMenuItem } from "@/components/gate"
@@ -18,35 +19,11 @@ import { useVariables } from "@/routes/service/variable-context"
 import { GivenRow, Line, Name, Value, VariableRow } from "@/routes/service/variable-row"
 import { Masked, PendingMark, SecretToggle, sourceWords } from "@/routes/service/variable-sources"
 import { Button } from "@zeabur-oss/design-system/components/button"
-import { Container } from "@zeabur-oss/design-system/components/container"
 import { Menu, MenuContent, MenuTrigger } from "@zeabur-oss/design-system/components/menu"
-
-export function Group({
-  id,
-  title,
-  action,
-  children,
-}: {
-  id?: string
-  title: ReactNode
-  action?: ReactNode
-  children: ReactNode
-}) {
-  return (
-    <Container
-      id={id}
-      variant="list"
-      className="scroll-mt-4"
-      title={<h3 className="min-w-0 truncate">{title}</h3>}
-      titleAction={action}
-    >
-      {children}
-    </Container>
-  )
-}
+import { Section } from "@/components/section"
 
 const Rows = ({ children }: { children: ReactNode }) => (
-  <ul className="flex flex-col divide-y divide-main">{children}</ul>
+  <ul className="flex flex-col divide-y divide-rule">{children}</ul>
 )
 
 /** Rows under the name of each container, when the service has several. */
@@ -81,7 +58,7 @@ export function OwnGroup({ rows }: { rows: EnvRow[] }) {
   const added = shown.filter((row) => !row.was)
   const stored = shown.filter((row) => row.was)
   return (
-    <Group title={t("vars.envGroup")}>
+    <Section title={t("vars.envGroup")}>
       {added.length > 0 ? (
         <Rows>
           {added.map((row) => (
@@ -99,7 +76,7 @@ export function OwnGroup({ rows }: { rows: EnvRow[] }) {
           <NothingFound title={t("vars.noMatch")} query={query} onClear={clearQuery} framed />
         )
       ) : null}
-    </Group>
+    </Section>
   )
 }
 
@@ -115,7 +92,7 @@ function NoVariables() {
       framed
     >
       {mayAdd ? (
-        <Button variant="outline" size="sm" onClick={() => editor.view("add")}>
+        <Button variant="secondary" onClick={() => editor.view("add")}>
           {t("vars.add")}
         </Button>
       ) : null}
@@ -157,7 +134,7 @@ export function ObjectFrame({
   const secret = kind === "Secret"
   const edit = t(secret ? "vars.editSecret" : "vars.editConfig")
   return (
-    <Group
+    <Section
       id={`vars-${kind.toLowerCase()}-${name}`}
       title={
         <>
@@ -176,15 +153,10 @@ export function ObjectFrame({
               onHide={() => secrets.hide(name)}
             />
           ) : null}
-          <Button
-            variant="ghost"
-            size="xs"
-            aria-label={`${edit} ${name}`}
-            onClick={() => openObject({ kind, name })}
-          >
-            <PencilSimpleIcon aria-hidden="true" data-icon="inline-start" />
+          <TitleAction aria-label={`${edit} ${name}`} onClick={() => openObject({ kind, name })}>
+            <PencilSimpleIcon aria-hidden="true" className="size-3.5" />
             <span className="max-sm:sr-only">{edit}</span>
-          </Button>
+          </TitleAction>
           <StopMenu group={group} planner={planner} />
         </span>
       }
@@ -207,7 +179,7 @@ export function ObjectFrame({
           )}
         </ByContainer>
       ) : null}
-    </Group>
+    </Section>
   )
 }
 
@@ -246,7 +218,12 @@ function StopMenu({
     <Menu>
       <MenuTrigger
         render={
-          <Button variant="muted" size="icon-xs" aria-label={t("connect.actionsFor", name)} />
+          <Button
+            variant="ghost"
+            icon
+            className="-me-2"
+            aria-label={t("connect.actionsFor", name)}
+          />
         }
       >
         <DotsThreeIcon aria-hidden="true" />
@@ -353,10 +330,10 @@ export function SystemGroup({ items }: { items: { container: string; env: Schema
   const shown = items.filter(({ env }) => matches(env.name))
   if (shown.length === 0) return null
   return (
-    <Group id="vars-system" title={t("vars.fromCluster")}>
+    <Section id="vars-system" title={t("vars.fromCluster")}>
       <ByContainer items={shown}>
         {(item) => <GivenRow key={`${item.container}/${item.env.name}`} {...item} />}
       </ByContainer>
-    </Group>
+    </Section>
   )
 }

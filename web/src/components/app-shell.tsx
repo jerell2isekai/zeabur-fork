@@ -2,20 +2,18 @@ import { Link, Outlet, useLocation } from "@tanstack/react-router"
 import { lazy, Suspense } from "react"
 import ListIcon from "~icons/ph/list"
 import MagnifyingGlassIcon from "~icons/ph/magnifying-glass"
-import XIcon from "~icons/ph/x"
 
 import { AddedOnly } from "@/components/shell/added-only"
 import { GatedPage } from "@/components/shell/admin-only"
 import { RouteProgress } from "@/components/shell/route-progress"
 import { StaleNotice } from "@/components/freshness"
 import { PlanFallback } from "@/components/plan/fallback"
-import { CopyRefused } from "@/components/copy-refused"
 import { ComponentInstalls } from "@/components/component-installs"
-import { CommandPalette } from "@/components/shell/command-palette"
+import { preloadDialogs } from "@/components/shell/load-dialogs"
+import { ShellDialogs } from "@/components/shell/shell-dialogs"
 import { DockSlot } from "@/components/shell/dock-slot"
 import { Sidebar } from "@/components/shell/sidebar"
 import { ProjectUpdates } from "@/components/project-updates"
-import { TerminalCommandDialog } from "@/components/terminal-command"
 import { useT } from "@/i18n"
 import { usePlace } from "@/lib/place"
 import { usePageTitle } from "@/model/title"
@@ -23,7 +21,6 @@ import { mobileNav, palette } from "@/lib/stores"
 import { useTheme } from "@/theme"
 import { Logo } from "@zeabur-oss/design-system/components/brand"
 import { Button } from "@zeabur-oss/design-system/components/button"
-import { Dialog, DialogContent, DialogTitle } from "@zeabur-oss/design-system/components/dialog"
 import { AppFrame, FramePanel, FrameSidebar } from "@zeabur-oss/design-system/components/frame"
 import { usePageTransition } from "@zeabur-oss/design-system/components/page-transition"
 import { TooltipProvider } from "@zeabur-oss/design-system/components/tooltip"
@@ -41,7 +38,6 @@ export function AppShell() {
   const t = useT()
   const place = usePlace()
   usePageTitle()
-  const mobileOpen = mobileNav.useValue()
   const theme = useTheme()
   const pathname = useLocation({ select: (location) => location.pathname })
   const content = usePageTransition<HTMLElement>(pathname)
@@ -84,32 +80,8 @@ export function AppShell() {
             <DockSlot />
           </FramePanel>
         </AppFrame>
-        <Dialog open={mobileOpen} onOpenChange={(open) => mobileNav.set(open)}>
-          <DialogContent variant="sheet" className="flex flex-col" aria-describedby={undefined}>
-            <DialogTitle className="sr-only">{t("shell.menu")}</DialogTitle>
-            <Button
-              variant="muted"
-              size="icon-sm"
-              onClick={() => mobileNav.set(false)}
-              className="absolute top-5 right-3 z-10"
-              aria-label={t("common.close")}
-            >
-              <XIcon aria-hidden="true" />
-            </Button>
-            <div
-              onClickCapture={(event) => {
-                if ((event.target as HTMLElement).closest("a")) mobileNav.set(false)
-              }}
-              className="flex min-h-0 flex-1 flex-col"
-            >
-              {nav}
-            </div>
-          </DialogContent>
-        </Dialog>
-        <CommandPalette />
+        <ShellDialogs nav={nav} />
         <PlanFallback />
-        <CopyRefused />
-        <TerminalCommandDialog />
         <Suspense fallback={<div aria-live="polite" />}>
           {/* Above the buttons at the end of a bar or a drawer. */}
           <Toaster
@@ -128,10 +100,12 @@ export function AppShell() {
 function PhoneBar() {
   const t = useT()
   return (
-    <header className="flex h-14 shrink-0 items-center gap-2 border-b border-main bg-card px-3 md:hidden">
+    <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-card px-3 md:hidden">
       <Button
-        variant="muted"
-        size="icon-sm"
+        variant="ghost"
+        icon
+        onPointerEnter={preloadDialogs}
+        onFocus={preloadDialogs}
         onClick={() => mobileNav.set(true)}
         aria-label={t("shell.menu")}
       >
@@ -141,9 +115,11 @@ function PhoneBar() {
         <Logo className="h-5" aria-hidden="true" />
       </Link>
       <Button
-        variant="muted"
-        size="icon-sm"
+        variant="ghost"
+        icon
         className="ml-auto"
+        onPointerEnter={preloadDialogs}
+        onFocus={preloadDialogs}
         onClick={() => palette.set(true)}
         aria-label={t("shell.search")}
       >

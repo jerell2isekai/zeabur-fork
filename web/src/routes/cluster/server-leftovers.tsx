@@ -53,7 +53,7 @@ export function Maintenance({ node, issue }: { node: Schemas.NodeView; issue: Sc
         {(waiting) => <Waiting waiting={waiting} />}
       </FoldedRows>
       {drain?.waitingPartial ? (
-        <p className="px-5 py-4 type-body text-secondary">{t("maint.waiting.partial")}</p>
+        <p className="px-4 py-4 type-body text-secondary">{t("maint.waiting.partial")}</p>
       ) : null}
     </>
   )
@@ -69,7 +69,7 @@ function Waiting({ waiting: { workload, message } }: { waiting: Schemas.WaitingP
         hasServicePage(workload) ? (
           <Link
             {...serviceLink(workload.namespace, workload)}
-            className={buttonVariants({ variant: "outline", size: "sm" })}
+            className={buttonVariants({ variant: "secondary" })}
           >
             {t("maint.waiting.view")}
           </Link>

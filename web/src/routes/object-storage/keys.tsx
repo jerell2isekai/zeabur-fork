@@ -5,10 +5,10 @@ import { useState } from "react"
 import DotsThreeIcon from "~icons/ph/dots-three"
 import PlusIcon from "~icons/ph/plus"
 
+import { TitleAction } from "@/components/title-action"
 import { EmptyLine } from "@/components/empty-page"
 import { FormField, NameField } from "@/components/form-field"
 import { useGate } from "@/components/gate"
-import { Group, GroupAction } from "@/components/group"
 import { PlanDrawer, ReviewFooter, ReviewForm } from "@/components/plan/plan-drawer"
 import { usePlanner, usePlanStep } from "@/components/plan/planner"
 import { UnreadKinds } from "@/components/refused"
@@ -35,6 +35,7 @@ import { Badge } from "@zeabur-oss/design-system/components/badge"
 import { Button } from "@zeabur-oss/design-system/components/button"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@zeabur-oss/design-system/components/menu"
 import { Select } from "@zeabur-oss/design-system/components/select"
+import { Section } from "@/components/section"
 
 /** The store's endpoint with a key's Secret; none until the gateway's address is known, or when
  * the Secret is in another namespace. */
@@ -69,15 +70,15 @@ export function Keys({ project, store }: { project: string; store: ObjectStorage
     })
   }
   return (
-    <Group
+    <Section
       id="s3-keys"
       title={t("s3.keys")}
       action={
         open ? (
-          <GroupAction onClick={() => setAdding(true)}>
+          <TitleAction onClick={() => setAdding(true)}>
             <PlusIcon aria-hidden="true" className="size-3.5" />
             {t("s3.newKey")}
-          </GroupAction>
+          </TitleAction>
         ) : null
       }
     >
@@ -91,7 +92,7 @@ export function Keys({ project, store }: { project: string; store: ObjectStorage
           <EmptyLine>{t("s3.keysEmpty")}</EmptyLine>
         )
       ) : (
-        <ul className="divide-y divide-main">
+        <ul className="divide-y divide-rule">
           {keys.map((key) => (
             <KeyRow
               key={key.name}
@@ -107,7 +108,7 @@ export function Keys({ project, store }: { project: string; store: ObjectStorage
         <NewKeyDrawer project={project} store={store} onClose={() => setAdding(false)} />
       ) : null}
       {planner.dialog}
-    </Group>
+    </Section>
   )
 }
 
@@ -139,20 +140,14 @@ function KeyRow({
         <div className="flex shrink-0 items-center gap-1">
           <KeyPhase phase={accessKey.phase} />
           {connection ? (
-            <Button variant="ghost" size="sm" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <Button variant="ghost" aria-expanded={open} onClick={() => setOpen(!open)}>
               {t(open ? "s3.keyHide" : "s3.keyShow")}
             </Button>
           ) : null}
           {revocation.type === "deletes" && onRevoke ? (
             <Menu>
               <MenuTrigger
-                render={
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    aria-label={t("connect.actionsFor", name)}
-                  />
-                }
+                render={<Button variant="ghost" icon aria-label={t("connect.actionsFor", name)} />}
               >
                 <DotsThreeIcon aria-hidden="true" />
               </MenuTrigger>
@@ -164,7 +159,7 @@ function KeyRow({
         </div>
       </div>
       {open && connection ? (
-        <div className="border-t border-main">
+        <div className="border-t border-border">
           <Credentials project={project} connection={connection} accessKey={accessKey.id} />
         </div>
       ) : null}
@@ -187,11 +182,7 @@ function keptWords(t: Translate, revocation: AccessKey["revocation"]): string | 
 
 function KeyPhase({ phase }: { phase: AccessKey["phase"] }) {
   if (!phase || phase === "Ready") return null
-  return (
-    <StatusPill health={phase === "Failed" ? "fail" : "progress"} size="sm">
-      {phase}
-    </StatusPill>
-  )
+  return <StatusPill health={phase === "Failed" ? "fail" : "progress"}>{phase}</StatusPill>
 }
 
 function NewKeyDrawer({
@@ -255,7 +246,6 @@ function NewKeyDrawer({
               {store.buckets.map((bucket) => (
                 <CardRow key={bucket.name} label={bucket.s3Name}>
                   <Select
-                    size="sm"
                     aria-label={t("s3.keyAccessOf", bucket.s3Name)}
                     value={grants[bucket.s3Name] ?? "none"}
                     onValueChange={(access) => choose(bucket.s3Name, access)}
@@ -334,7 +324,7 @@ function Grants({ grants }: { grants: Record<string, BucketAccess> }) {
   return (
     <span className="flex flex-wrap gap-1">
       {Object.entries(grants).map(([bucket, granted]) => (
-        <Badge key={bucket} variant="outline">
+        <Badge key={bucket} variant="neutral">
           <span translate="no">{bucket}</span>
           <span className="text-muted-foreground">{t(`s3.keyAccess.${granted}`)}</span>
         </Badge>

@@ -1,4 +1,3 @@
-import CaretRightIcon from "~icons/ph/caret-right"
 import CheckCircleFillIcon from "~icons/ph/check-circle-fill"
 import MinusCircleIcon from "~icons/ph/minus-circle"
 import XCircleFillIcon from "~icons/ph/x-circle-fill"
@@ -55,7 +54,6 @@ export function RouteChecks({ route }: { route: Route }) {
   return (
     <Collapsible>
       <CollapsibleTrigger variant="disclosure">
-        <CaretRightIcon aria-hidden="true" />
         {t("trace.showChecks")}
         <span className="sr-only"> {route.address}</span>
       </CollapsibleTrigger>

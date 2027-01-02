@@ -7,13 +7,14 @@ import { isStatus, type Schemas, isUnread, shownData } from "@/api/client"
 import { clusterProblemsQuery } from "@/api/queries/problems"
 import { nodesQuery } from "@/api/queries/nodes"
 import { projectsQuery } from "@/api/queries/projects"
+import { TitleLink } from "@/components/title-action"
 import { Ago } from "@/components/bits"
 import { useVerdicts } from "@/components/browser-check"
 import { EmptyPage } from "@/components/empty-page"
 import { LoadingRows } from "@/components/page"
 import { NewProjectButton } from "@/components/new-project"
 import { Problem } from "@/components/problem"
-import { FoldedRows, PageState, Section, Sheet } from "@/components/section"
+import { FoldedRows, PageState, Section } from "@/components/section"
 import { ClusterProblem, ProblemsUnchecked } from "@/components/cluster-problem"
 import { ServiceProblem } from "@/components/problem-row"
 import { StatusDot } from "@/components/status"
@@ -32,8 +33,9 @@ import { Forbidden } from "@/components/cluster-forbidden"
 import { useNotices } from "@/routes/home-notices"
 import { byRoom, HomeServers, SERVERS_SHOWN } from "@/routes/home-servers"
 import { PageHeader } from "@zeabur-oss/design-system/components/page-header"
-import { SectionHeader } from "@zeabur-oss/design-system/components/section-header"
+import { Section as PageSection } from "@zeabur-oss/design-system/components/section"
 import { PageColumn } from "@zeabur-oss/design-system/components/page-column"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 type ProjectItem = Schemas.ProjectSummary
 
@@ -50,7 +52,7 @@ export function HomePage() {
   const reach = useReachability()
   useRemembered()
   return (
-    <PageColumn gap="lg" className="mt-6 mb-12 md:mt-8">
+    <PageColumn className="mt-6 mb-12 md:mt-8">
       {reach.down ? (
         <>
           <PageHeader title={t("home.title")} />
@@ -135,18 +137,12 @@ function RecentProjects({ projects }: { projects: ProjectItem[] }) {
   const t = useT()
   const { usage } = useProjectsUsage()
   return (
-    <section aria-labelledby="home-projects" className="flex flex-col gap-3">
-      <SectionHeader
-        id="home-projects"
-        title={t("home.recent")}
-        action={
-          <Link to="/projects" className="type-body text-secondary hover:text-main hover:underline">
-            {t("home.allProjects", projects.length)}
-          </Link>
-        }
-      />
+    <PageSection
+      title={t("home.recent")}
+      action={<TitleLink to="/projects">{t("home.allProjects", projects.length)}</TitleLink>}
+    >
       <ProjectCards projects={recentOf(projects)} label={t("home.recent")} usage={usage} recent />
-    </section>
+    </PageSection>
   )
 }
 
@@ -166,7 +162,7 @@ function FirstProject({ list: { items, canCreate } }: { list: Schemas.ProjectLis
           <Link
             to="/projects"
             hash="other-services"
-            className={buttonVariants({ variant: "outline", size: "sm" })}
+            className={buttonVariants({ variant: "secondary" })}
           >
             {t("home.otherServices")}
           </Link>
@@ -206,12 +202,11 @@ function LastKnown() {
           </>
         ) : null}
       </p>
-      <div className="flex flex-col gap-8 opacity-60 grayscale">
+      <div className="flex flex-col gap-6 opacity-60 grayscale">
         {projects.length > 0 ? (
-          <section aria-labelledby="home-projects" className="flex flex-col gap-3">
-            <SectionHeader id="home-projects" title={t("home.recent")} />
+          <PageSection title={t("home.recent")}>
             <ProjectCards projects={projects} label={t("home.recent")} recent />
-          </section>
+          </PageSection>
         ) : null}
         <HomeServers nodes={servers} />
       </div>
@@ -271,7 +266,7 @@ function StateLine({
   return (
     <section aria-label={t("home.status")}>
       {pending ? (
-        <Skeleton className="h-(--type-body-leading) w-72 max-w-full" />
+        <Skeleton className="h-5 w-72 max-w-full" />
       ) : (
         <PageState health={health} sentence={text} />
       )}
@@ -291,7 +286,7 @@ function ProblemsSection({ problems, adopted }: { problems: Problems; adopted: P
   if (problems.list.length === 0) return <Unchecked problems={problems} />
   return (
     <section aria-label={t("attention.title")}>
-      <Sheet>
+      <Card>
         <FoldedRows items={problems.list} limit={PROBLEMS_SHOWN} keyOf={(p) => p.key}>
           {(row) =>
             "item" in row ? (
@@ -304,7 +299,7 @@ function ProblemsSection({ problems, adopted }: { problems: Problems; adopted: P
           }
         </FoldedRows>
         <Unchecked problems={problems} inset />
-      </Sheet>
+      </Card>
     </section>
   )
 }
@@ -315,7 +310,7 @@ function Unchecked({ problems, inset }: { problems: Problems; inset?: boolean })
   const { projects, partial } = uncheckedNotes(problems)
   if (projects.length === 0 && !partial.length) return null
   return (
-    <ul className={cn("flex flex-col gap-1 type-meta text-secondary", inset && "px-5 py-3")}>
+    <ul className={cn("flex flex-col gap-1 type-meta text-secondary", inset && "px-4 py-3")}>
       {projects.length > 0 ? (
         <li className="flex items-center gap-2">
           <StatusDot health="idle" />

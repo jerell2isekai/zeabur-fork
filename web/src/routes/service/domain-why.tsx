@@ -48,7 +48,6 @@ export function DomainWhy({ project, service, route, unreached }: DomainWhyProps
         <Drawer
           open
           onOpenChange={(next) => (next ? undefined : close())}
-          size="md"
           title={t("trace.title")}
           closeLabel={t("common.close")}
         >

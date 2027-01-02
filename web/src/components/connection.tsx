@@ -10,12 +10,12 @@ import PlusIcon from "~icons/ph/plus"
 
 import { unreadWhy, type Schemas } from "@/api/client"
 import { projectQuery } from "@/api/queries/projects"
+import { TitleAction } from "@/components/title-action"
 import { CopyButton, Segmented } from "@/components/bits"
 import { ConnectDrawer, useTargets } from "@/components/connect"
 import { DocsLink } from "@/components/docs-link"
 import { EmptyLine } from "@/components/empty-page"
 import { useGate, useGateReason } from "@/components/gate"
-import { Group, GroupAction, GroupRow } from "@/components/group"
 import { usePlanner } from "@/components/plan/planner"
 import type { useReveal } from "@/components/reveal"
 import { ServiceIcon } from "@/components/service-icon"
@@ -28,6 +28,8 @@ import { connected, disconnectReader, type Connectable } from "@/model/connect"
 import { serviceTitle, type Service } from "@/model/service"
 import { Button } from "@zeabur-oss/design-system/components/button"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@zeabur-oss/design-system/components/menu"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Section } from "@/components/section"
 
 const MASK = "••••••••"
 
@@ -83,19 +85,19 @@ export function ConnectedServices({
   const { open } = useGate(project, "changeServices")
   const connects = database.app && open && targets.some((s) => !connected(s, database))
   return (
-    <Group
+    <Section
       id="connected-services"
       title={t("connect.used")}
       action={
         connects ? (
-          <GroupAction onClick={() => setConnecting(true)}>
+          <TitleAction onClick={() => setConnecting(true)}>
             <PlusIcon aria-hidden="true" className="size-3.5" />
             {t("connect.action")}
-          </GroupAction>
+          </TitleAction>
         ) : null
       }
     >
-      <div className="divide-y divide-main">
+      <div className="divide-y divide-rule">
         {services.map(({ service, reader }) => (
           <ReaderRow
             key={service.id}
@@ -107,9 +109,13 @@ export function ConnectedServices({
           />
         ))}
         {database.app || database.unread ? null : (
-          <GroupRow
+          <ListRow
+            as="div"
             title={t("connect.cannot")}
-            sub={t(database.engine === "s3" ? "connect.noKey" : "connect.noApp", database.name)}
+            description={t(
+              database.engine === "s3" ? "connect.noKey" : "connect.noApp",
+              database.name,
+            )}
           />
         )}
         <Unlisted failed={failed} unread={unread} none={none} />
@@ -117,7 +123,7 @@ export function ConnectedServices({
       {connecting ? (
         <ConnectDrawer project={project} database={database} onClose={() => setConnecting(false)} />
       ) : null}
-    </Group>
+    </Section>
   )
 }
 
@@ -161,10 +167,11 @@ function ReaderRow({
       notes: secret ? [t("connect.disconnectNote", database.name, secret)] : undefined,
     })
   return (
-    <GroupRow
-      lead={<ServiceIcon service={service} />}
+    <ListRow
+      as="div"
+      leading={<ServiceIcon service={service} />}
       title={<span translate="no">{serviceTitle(service)}</span>}
-      sub={
+      description={
         names.length === 0 ? (
           t("connect.wholeSecret")
         ) : database.engine === "s3" ? (
@@ -175,35 +182,37 @@ function ReaderRow({
           </span>
         )
       }
-    >
-      <Button
-        variant="ghost"
-        size="sm"
-        nativeButton={false}
-        render={<Link {...serviceLink(project, service, { tab: "variables" })} />}
-      >
-        {t("connect.viewVariables")}
-      </Button>
-      {removable ? (
-        <Menu>
-          <MenuTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                aria-label={t("connect.actionsFor", serviceTitle(service))}
-              />
-            }
+      actions={
+        <>
+          <Button
+            variant="ghost"
+            nativeButton={false}
+            render={<Link {...serviceLink(project, service, { tab: "variables" })} />}
           >
-            <DotsThreeIcon aria-hidden="true" />
-          </MenuTrigger>
-          <MenuContent align="end">
-            <MenuItem onClick={disconnect}>{t("connect.disconnect")}</MenuItem>
-          </MenuContent>
-        </Menu>
-      ) : null}
-      {planner.dialog}
-    </GroupRow>
+            {t("connect.viewVariables")}
+          </Button>
+          {removable ? (
+            <Menu>
+              <MenuTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    icon
+                    aria-label={t("connect.actionsFor", serviceTitle(service))}
+                  />
+                }
+              >
+                <DotsThreeIcon aria-hidden="true" />
+              </MenuTrigger>
+              <MenuContent align="end">
+                <MenuItem onClick={disconnect}>{t("connect.disconnect")}</MenuItem>
+              </MenuContent>
+            </Menu>
+          ) : null}
+          {planner.dialog}
+        </>
+      }
+    />
   )
 }
 
@@ -221,7 +230,7 @@ export function ConnectionDetails({
   const t = useT()
   const [from, setFrom] = useState<From>("cluster")
   return (
-    <Group
+    <Section
       id="connection-details"
       title={t("overview.connection")}
       action={
@@ -239,13 +248,13 @@ export function ConnectionDetails({
       }
     >
       {from === "computer" && computer ? computer : cluster}
-    </Group>
+    </Section>
   )
 }
 
 /** The rows of the connection details. */
 export const Details = ({ children }: { children: ReactNode }) => (
-  <dl className="divide-y divide-main">{children}</dl>
+  <dl className="divide-y divide-rule">{children}</dl>
 )
 
 /** One value with its name, and what copies or shows it. */
@@ -323,8 +332,8 @@ function useSecretText({ label, reveal, text }: SecretText) {
     actions: (
       <>
         <Button
-          variant="muted"
-          size="icon-xs"
+          variant="ghost"
+          icon
           loading={secret?.pending}
           aria-label={`${word} ${label}`}
           title={word}
@@ -372,8 +381,8 @@ export function FromComputer({
   const t = useT()
   const reason = useGateReason()(useGate(project, "portForward"))
   return (
-    <div className="divide-y divide-main">
-      <ol className="divide-y divide-main">
+    <div className="divide-y divide-rule">
+      <ol className="divide-y divide-rule">
         <Step n={1} title={t("connection.forward")}>
           <CodeLine
             text={forward}
@@ -398,7 +407,7 @@ export function Step({ n, title, children }: { n: number; title: string; childre
     <li className="flex min-w-0 gap-3 px-4 py-4">
       <span
         aria-hidden="true"
-        className="flex size-5 shrink-0 items-center justify-center rounded-full border border-main text-xs text-secondary"
+        className="flex size-5 shrink-0 items-center justify-center rounded-full border border-border text-xs text-secondary"
       >
         {n}
       </span>

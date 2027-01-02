@@ -2,7 +2,6 @@ import { lazy, Suspense, useState, type ReactNode } from "react"
 
 import type { Schemas } from "@/api/client"
 import { GateTip, useGate } from "@/components/gate"
-import { Group, GroupRow } from "@/components/group"
 import { useDraft } from "@/components/plan/draft"
 import type { PlanAsk } from "@/components/plan/planner"
 import { ManagedNote } from "@/components/rename"
@@ -15,6 +14,8 @@ import type { Service } from "@/model/service"
 import { errorTextOf, useAllowed, usePages, useRedirect } from "@/routes/service/domain-reads"
 import { UndoButton } from "@/routes/service/domain-row"
 import { Button } from "@zeabur-oss/design-system/components/button"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Section } from "@/components/section"
 
 const drawers = {
   certificate: lazy(() => import("@/routes/service/domain-certificate")),
@@ -57,20 +58,20 @@ export function DomainSettings(props: Props) {
     <>
       <ManagedNote tool={service.provenance.tool} />
       {host ? (
-        <Group id="domain-address" title={t("domainPage.address")}>
+        <Section id="domain-address" title={t("domainPage.address")}>
           <Certificate {...row} host={host} />
           <Redirect {...row} host={host} />
-        </Group>
+        </Section>
       ) : null}
-      <Group id="domain-access" title={t("domainPage.access")}>
+      <Section id="domain-access" title={t("domainPage.access")}>
         <Password {...row} />
         <AllowedIps {...row} />
-      </Group>
+      </Section>
       {host ? (
-        <Group id="domain-pages" title={t("domainPage.pages")}>
+        <Section id="domain-pages" title={t("domainPage.pages")}>
           <ErrorPage {...row} />
           <Maintenance {...row} host={host} />
-        </Group>
+        </Section>
       ) : null}
       {Drawer ? (
         <Suspense fallback={null}>
@@ -124,20 +125,24 @@ function SettingRow<S extends Setting>({
   if (staged.changes.length > 0)
     return <ChangedRow title={title} next={change && next(change)} onUndo={staged.undo} />
   return (
-    <GroupRow title={title} sub={value}>
-      {unsupported || service.provenance.tool ? null : (
-        <GateTip gate={gate}>
-          <Button
-            variant="secondary"
-            size="sm"
-            data-testid={`domain-${setting}`}
-            onClick={() => onOpen(setting)}
-          >
-            {button ?? <EditWord of={title} />}
-          </Button>
-        </GateTip>
-      )}
-    </GroupRow>
+    <ListRow
+      as="div"
+      title={title}
+      description={value}
+      actions={
+        unsupported || service.provenance.tool ? null : (
+          <GateTip gate={gate}>
+            <Button
+              variant="secondary"
+              data-testid={`domain-${setting}`}
+              onClick={() => onOpen(setting)}
+            >
+              {button ?? <EditWord of={title} />}
+            </Button>
+          </GateTip>
+        )
+      }
+    />
   )
 }
 
@@ -154,17 +159,17 @@ function EditWord({ of }: { of: string }) {
 function ChangedRow({ title, next, onUndo }: { title: string; next?: string; onUndo: () => void }) {
   const t = useT()
   return (
-    <GroupRow
+    <ListRow
+      as="div"
       title={title}
-      sub={
+      description={
         <span className="flex flex-wrap gap-x-3">
           {next ? <span>{next}</span> : null}
           <span className="text-warn-strong">{t("vars.state.changed")}</span>
         </span>
       }
-    >
-      <UndoButton onUndo={onUndo} of={title} />
-    </GroupRow>
+      actions={<UndoButton onUndo={onUndo} of={title} />}
+    />
   )
 }
 

@@ -159,7 +159,7 @@ function Said({ run }: { run: BuildRun }) {
   if (!run.message || run.phases.some((p) => p.state === "failed")) return null
   return (
     <pre
-      className="max-h-96 overflow-auto rounded-lg border border-main bg-muted p-3 font-mono text-xs leading-5 wrap-anywhere whitespace-pre-wrap text-main"
+      className="max-h-96 overflow-auto rounded-lg border border-border bg-muted p-3 font-mono text-xs leading-5 wrap-anywhere whitespace-pre-wrap text-main"
       lang="en"
       translate="no"
     >
@@ -229,7 +229,7 @@ function RawLog({
   const [raw, setRaw] = useState(false)
   return (
     <>
-      <Button variant="ghost" size="xs" className="-ml-2 self-start" onClick={() => setRaw(!raw)}>
+      <Button variant="ghost" className="-ml-2 self-start" onClick={() => setRaw(!raw)}>
         {t(raw ? "builds.hideRawLog" : "builds.rawLog")}
       </Button>
       {raw ? <PodLogs project={project} pod={pod} containers={containers} /> : null}
@@ -264,7 +264,7 @@ function PodLogs({
         />
       ) : null}
       {logs.isPending ? (
-        <Skeleton variant="card" className="h-40 w-full" />
+        <Skeleton className="h-40 w-full" />
       ) : isUnread(logs) ? (
         toProblem(logs.error).unavailableLog ? (
           <p className="text-sm text-secondary">{t("builds.noLogsYet")}</p>
@@ -273,7 +273,7 @@ function PodLogs({
         )
       ) : (
         <pre
-          className="max-h-96 overflow-auto rounded-lg border border-main bg-muted p-3 font-mono text-xs leading-5 text-main"
+          className="max-h-96 overflow-auto rounded-lg border border-border bg-muted p-3 font-mono text-xs leading-5 text-main"
           translate="no"
         >
           {logs.data.lines.join("\n") || t("builds.emptyLog")}

@@ -106,7 +106,6 @@ function Address({
     >
       <TrimmedInput
         ref={ref}
-        size="sm"
         mono
         value={value}
         autoComplete="off"
@@ -145,12 +144,11 @@ function KubeconfigShown({
         {kubeconfig}
       </pre>
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" onClick={onIncomplete ?? (() => void copy(kubeconfig, onCopied))}>
+        <Button onClick={onIncomplete ?? (() => void copy(kubeconfig, onCopied))}>
           {t(copied ? "common.copied" : "apiTokens.shown.copyKubeconfig")}
         </Button>
         <Button
-          size="sm"
-          variant="outline"
+          variant="secondary"
           onClick={
             onIncomplete ??
             (() => {

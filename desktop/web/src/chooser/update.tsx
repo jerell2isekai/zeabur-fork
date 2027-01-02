@@ -30,7 +30,7 @@ export function UpdateButton() {
   const { update } = useUpdateState()
   if (!update) return null
   return (
-    <Button variant="secondary" size="sm" className="w-full" onClick={show}>
+    <Button variant="secondary" className="w-full" onClick={show}>
       <ArrowCircleUpIcon className="text-brand" aria-hidden="true" />
       {t("desktop.update.available", update.version)}
     </Button>
@@ -43,9 +43,7 @@ export function AboutMenu() {
   const { version, check: last } = useUpdateState()
   return (
     <Menu>
-      <MenuTrigger
-        render={<Button variant="muted" size="icon-sm" aria-label={t("desktop.update.about")} />}
-      >
+      <MenuTrigger render={<Button variant="ghost" icon aria-label={t("desktop.update.about")} />}>
         <InfoIcon aria-hidden="true" />
       </MenuTrigger>
       <MenuContent align="start">
@@ -125,10 +123,14 @@ export function UpdateDialog() {
             {update.install === "download" ? (
               <p className="text-pretty">{t("desktop.update.download")}</p>
             ) : null}
-            <Button variant="link" className="w-fit" onClick={() => void openReleases()}>
+            <button
+              type="button"
+              className="inline-flex w-fit items-center gap-1.5 text-brand underline-offset-4 hover:underline"
+              onClick={() => void openReleases()}
+            >
               {t("desktop.update.whatsNew", update.version)}
               <ArrowSquareOutIcon className="size-3" aria-hidden="true" />
-            </Button>
+            </button>
             {installFailed ? (
               <p className="text-fail-strong" role="alert">
                 {t("desktop.update.installFailed")}
@@ -139,24 +141,19 @@ export function UpdateDialog() {
         <DialogFooter>
           {update.install === "inPlace" ? (
             <>
-              <Button variant="ghost" size="sm" disabled={installing} onClick={close}>
+              <Button variant="ghost" disabled={installing} onClick={close}>
                 {t("desktop.update.later")}
               </Button>
-              <Button
-                size="sm"
-                loading={installing}
-                disabled={installing}
-                onClick={() => void install()}
-              >
+              <Button loading={installing} disabled={installing} onClick={() => void install()}>
                 {installFailed ? t("desktop.update.retry") : t("desktop.update.install")}
               </Button>
             </>
           ) : (
             <>
-              <Button variant="ghost" size="sm" onClick={close}>
+              <Button variant="ghost" onClick={close}>
                 {t("desktop.update.close")}
               </Button>
-              <Button size="sm" onClick={() => void openReleases()}>
+              <Button onClick={() => void openReleases()}>
                 {t("desktop.update.openReleases")}
               </Button>
             </>

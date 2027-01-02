@@ -1,6 +1,5 @@
 // Falco's alerts of the servers as a list, newest first: the rule, where it fired and the command,
 // with Falco's own sentence behind a disclosure.
-import CaretRightIcon from "~icons/ph/caret-right"
 
 import { Ago } from "@/components/bits"
 import { StatusDot } from "@/components/status"
@@ -48,10 +47,7 @@ export function AlertList({ alerts, limit }: { alerts: Alert[]; limit?: number }
               </code>
             ) : null}
             <Collapsible>
-              <CollapsibleTrigger variant="disclosure">
-                <CaretRightIcon aria-hidden="true" />
-                {t("alerts.output")}
-              </CollapsibleTrigger>
+              <CollapsibleTrigger variant="disclosure">{t("alerts.output")}</CollapsibleTrigger>
               <CollapsibleContent>
                 <p className="pt-1 type-mono break-words" lang="en" translate="no">
                   {alert.output}

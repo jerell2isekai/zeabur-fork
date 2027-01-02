@@ -45,7 +45,7 @@ interface ItemProps {
 
 function SourceItem({ source, active, onSelect, onRemove }: ItemProps) {
   const { t } = useI18n()
-  const tone = active ? "bg-v2-surface-active" : "hover:bg-v2-surface-hover"
+  const tone = active ? "bg-selected" : "hover:bg-hover"
   return (
     <div className={`group flex items-start gap-2 rounded-md px-2 py-1 ${tone}`}>
       <button
@@ -54,11 +54,9 @@ function SourceItem({ source, active, onSelect, onRemove }: ItemProps) {
         onClick={onSelect}
         title={source.path}
       >
-        <span className="flex h-control-xs items-center text-tertiary">
-          {sourceIcons[source.kind]()}
-        </span>
+        <span className="flex h-7 items-center text-tertiary">{sourceIcons[source.kind]()}</span>
         <span className="min-w-0 flex-1">
-          <span className="flex h-control-xs items-center gap-2">
+          <span className="flex h-7 items-center gap-2">
             <span className="min-w-0 flex-1 truncate type-body text-main" translate="no">
               {baseName(source.path)}
             </span>
@@ -72,7 +70,7 @@ function SourceItem({ source, active, onSelect, onRemove }: ItemProps) {
       </button>
       <Button
         variant="ghost"
-        size="icon-xs"
+        icon
         aria-label={t("desktop.sourceRemove", baseName(source.path))}
         onClick={onRemove}
       >
@@ -93,10 +91,9 @@ interface Props {
 
 export function Sidebar({ sources, total, only, setOnly, removeSource, addFiles }: Props) {
   const { t } = useI18n()
-  const allTone =
-    only === null ? "bg-v2-surface-active text-main" : "text-secondary hover:bg-v2-surface-hover"
+  const allTone = only === null ? "bg-selected text-main" : "text-secondary hover:bg-hover"
   return (
-    <aside className="flex w-64 shrink-0 flex-col border-r border-v2-border bg-sidebar">
+    <aside className="flex w-64 shrink-0 flex-col border-r border-border bg-sidebar">
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3">
         <p className="px-2 pt-1 type-label text-tertiary">{t("desktop.sources")}</p>
         <nav className="flex flex-col gap-0.5">
@@ -115,7 +112,7 @@ export function Sidebar({ sources, total, only, setOnly, removeSource, addFiles 
           ))}
         </nav>
         <div className="px-2">
-          <Button variant="secondary" size="sm" className="w-full" onClick={addFiles}>
+          <Button variant="secondary" className="w-full" onClick={addFiles}>
             <PlusIcon aria-hidden="true" />
             {t("desktop.addSource")}
           </Button>

@@ -9,7 +9,7 @@ import { projectQuery } from "@/api/queries/projects"
 import { releasesQuery } from "@/api/queries/deployments"
 import { More } from "@/components/bits"
 import { useGate } from "@/components/gate"
-import { FactValue, OverviewFact, OverviewFacts, OverviewPart } from "@/components/overview-card"
+import { FactValue, OverviewFact, OverviewFacts } from "@/components/overview-card"
 import { refusedAmong } from "@/components/refused"
 import { SignInFacts } from "@/components/sign-in"
 import { useI18n, useSentence, useT } from "@/i18n"
@@ -42,6 +42,7 @@ import { RelatedFacts } from "@/routes/service/related"
 import { showsAbove, type Facts } from "@/routes/service/service-numbers"
 import { Skeleton } from "@zeabur-oss/design-system/components/skeleton"
 import { Tooltip } from "@zeabur-oss/design-system/components/tooltip"
+import { Section } from "@/components/section"
 
 const SHOWN = 3
 
@@ -77,12 +78,12 @@ export function ServiceDetails(shown: Shown) {
     facts.amounts.state !== "none" &&
     service.pods.length > 0
   return (
-    <OverviewPart
+    <Section
       id="details"
       title={t("details.title")}
       // Alone in its row when nothing happened lately.
       className="@3xl:only:col-span-2"
-      aside={current?.createdAt && !back ? <DeployedAt iso={current.createdAt} /> : undefined}
+      action={current?.createdAt && !back ? <DeployedAt iso={current.createdAt} /> : undefined}
     >
       <OverviewFacts>
         <Source project={project} service={service} changes={changes} />
@@ -104,7 +105,7 @@ export function ServiceDetails(shown: Shown) {
         <CreatedBy project={project} service={service} />
         <KubernetesName service={service} />
       </OverviewFacts>
-    </OverviewPart>
+    </Section>
   )
 }
 
@@ -128,7 +129,7 @@ function DeployedAt({ iso }: { iso: string }) {
   const recent = Date.now() - Date.parse(iso) < HOUR
   return (
     <Tooltip content={formatTime(iso, locale)}>
-      <time dateTime={iso} className="tabular-nums">
+      <time dateTime={iso} className="type-meta text-secondary tabular-nums">
         {t("details.deployed", (recent ? formatAgo : formatMoment)(iso, locale))}
       </time>
     </Tooltip>

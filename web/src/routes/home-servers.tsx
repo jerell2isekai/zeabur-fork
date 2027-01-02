@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router"
 
 import type { Schemas } from "@/api/client"
+import { TitleLink } from "@/components/title-action"
 import { FoldedRows, Section } from "@/components/section"
 import { ServerState } from "@/components/server-state"
 import { useT } from "@/i18n"
@@ -27,11 +28,7 @@ export function HomeServers({ nodes }: { nodes: readonly NodeView[] }) {
     <Section
       id="home-servers"
       title={t("cluster.nodes")}
-      action={
-        <Link to="/cluster" className="type-body text-secondary hover:text-main hover:underline">
-          {t("home.openCluster")}
-        </Link>
-      }
+      action={<TitleLink to="/cluster">{t("home.openCluster")}</TitleLink>}
     >
       <div className="@container">
         <FoldedRows items={byRoom(nodes)} limit={SERVERS_SHOWN} keyOf={(node) => node.id}>
@@ -44,7 +41,7 @@ export function HomeServers({ nodes }: { nodes: readonly NodeView[] }) {
 
 function ServerRow({ node }: { node: NodeView }) {
   return (
-    <div className="relative grid grid-cols-2 items-center gap-x-6 gap-y-2 px-5 py-3 type-body hover:bg-v2-surface-hover @3xl:grid-cols-home-server">
+    <div className="relative grid grid-cols-2 items-center gap-x-6 gap-y-2 px-4 py-3 type-body hover:bg-hover @3xl:grid-cols-home-server">
       <ServerLink name={node.name} />
       <ServerState node={node} className="justify-self-end @3xl:justify-self-start" />
       <Meter node={node} room="memory" />

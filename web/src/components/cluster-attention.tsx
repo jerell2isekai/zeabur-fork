@@ -2,7 +2,6 @@
 // lists all items, and Home lists the versions.
 import { useQuery } from "@tanstack/react-query"
 import type { ReactNode } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
 
 import { isStatus, type Schemas } from "@/api/client"
 import { upgradesQuery } from "@/api/queries/cluster"
@@ -159,7 +158,6 @@ export function AttentionEntry({ item }: { item: ClusterItem }) {
       {item.members ? (
         <Collapsible>
           <CollapsibleTrigger variant="disclosure">
-            <CaretRightIcon aria-hidden="true" />
             {t("cluster.showMembers", item.members.length)}
           </CollapsibleTrigger>
           <CollapsibleContent>

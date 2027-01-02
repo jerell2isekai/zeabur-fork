@@ -57,7 +57,7 @@ function Capsule({
     <button
       type="button"
       className={cn(
-        "pointer-events-auto relative flex max-w-screen min-h-9 items-center gap-2 overflow-hidden rounded-full border border-main bg-card px-3.5 py-1 text-sm text-pretty shadow-md hover:border-foreground/20 motion-safe:transition-all motion-safe:duration-fast motion-safe:ease-emphasized",
+        "pointer-events-auto relative flex max-w-screen min-h-9 items-center gap-2 overflow-hidden rounded-full border border-border bg-card px-3.5 py-1 text-sm text-pretty shadow-md hover:border-foreground/20 motion-safe:transition-all motion-safe:duration-fast motion-safe:ease-emphasized",
         className,
       )}
       {...props}
@@ -119,7 +119,7 @@ function Several({ shown, onOpen }: { shown: Install[]; onOpen: (id: string) => 
     // the 2px is the border.
     <div
       data-open={open ? "" : undefined}
-      className="pointer-events-auto relative overflow-hidden border border-main bg-card shadow-md not-data-open:hover:border-foreground/20 data-open:shadow-lg morph-motion"
+      className="pointer-events-auto relative overflow-hidden border border-border bg-card shadow-md not-data-open:hover:border-foreground/20 data-open:shadow-lg morph-motion"
       style={{ "--closed-w": `${sizes.face + 2}px`, "--open-h": `${sizes.list + 36}px` }}
     >
       <ul

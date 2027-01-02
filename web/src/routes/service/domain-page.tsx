@@ -11,7 +11,6 @@ import TrashIcon from "~icons/ph/trash"
 import { isUnread, type Schemas } from "@/api/client"
 import { DnsHint } from "@/components/domain-setup"
 import { useGate, useGateReason } from "@/components/gate"
-import { Group } from "@/components/group"
 import { usePlanner } from "@/components/plan/planner"
 import { useT } from "@/i18n"
 import { copyText } from "@/lib/copy"
@@ -36,6 +35,7 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from "@zeabur-oss/design-system/components/menu"
+import { Section } from "@/components/section"
 
 const page = getRouteApi("/projects/$project/services/$kind/$name")
 
@@ -68,7 +68,7 @@ export function DomainPage(props: Props) {
     <div className="flex min-w-0 flex-col gap-5">
       <Link
         {...serviceLink(project, service, { tab: "networking" })}
-        className={buttonVariants({ variant: "ghost", size: "sm", className: "-ml-3 self-start" })}
+        className={buttonVariants({ variant: "ghost", className: "-ml-3 self-start" })}
       >
         <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" />
         {t("tab.networking")}
@@ -81,7 +81,7 @@ export function DomainPage(props: Props) {
               href={url}
               target="_blank"
               rel="noreferrer noopener"
-              className={buttonVariants({ variant: "outline", size: "sm" })}
+              className={buttonVariants({ variant: "secondary" })}
             >
               {t("domainPage.open")}
               <ArrowUpRightIcon aria-hidden="true" data-icon="inline-end" />
@@ -94,11 +94,11 @@ export function DomainPage(props: Props) {
         </div>
       </header>
       {edit ? (
-        <Group id="domain-staged" title={t("domainPage.staged")}>
+        <Section id="domain-staged" title={t("domainPage.staged")}>
           <ul>
             <PendingDomain edit={edit} />
           </ul>
-        </Group>
+        </Section>
       ) : null}
       <DomainStatus
         shown={props.shown}
@@ -173,8 +173,8 @@ function PageMenu(props: MenuProps) {
         <MenuTrigger
           render={
             <Button
-              variant="outline"
-              size="icon-sm"
+              variant="secondary"
+              icon
               aria-label={t("net.actionsFor", host)}
               data-testid="domain-menu"
             />

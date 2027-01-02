@@ -5,13 +5,7 @@ import * as zeabur from "@/api/zeabur"
 import { useGate } from "@/components/gate"
 import { useDraftPlanner } from "@/components/plan/planner"
 import type { Renaming } from "@/components/rename"
-import {
-  ReadOnlySettings,
-  SettingButton,
-  SettingRow,
-  SettingRows,
-  SettingsGroup,
-} from "@/components/setting-rows"
+import { ReadOnlySettings, SettingButton, SettingRow, SettingRows } from "@/components/setting-rows"
 import { YamlRow } from "@/components/yaml-row"
 import { useT } from "@/i18n"
 import { useQuantityFormat } from "@/lib/quantity"
@@ -25,6 +19,7 @@ import {
   useEdits,
   WhyFixed,
 } from "@/components/store/settings"
+import { Section } from "@/components/section"
 
 export const storeRenaming = (store: ObjectStorage): Renaming => ({
   name: store.name,
@@ -78,7 +73,7 @@ export function ObjectStorageSettings({
   const planner = useDraftPlanner(project, reset)
   return (
     <ReadOnlySettings value={!!renaming.tool || !gate.open}>
-      <div className="flex min-w-0 flex-col gap-8">
+      <div className="flex min-w-0 flex-col gap-6">
         <WhyFixed tool={renaming.tool} gate={gate} />
         <Version project={project} store={store} />
         <DiskGroup
@@ -88,9 +83,9 @@ export function ObjectStorageSettings({
           value={value.storage}
           onChange={(storage) => change({ storage })}
         />
-        <SettingsGroup title={t("settings.group.advanced")}>
+        <Section title={t("settings.group.advanced")}>
           <YamlRow project={project} root={storeRef(store)} />
-        </SettingsGroup>
+        </Section>
         <NameAndDeletion
           renaming={renaming}
           createdAt={store.createdAt}
@@ -123,7 +118,7 @@ function Version({ project, store }: { project: string; store: ObjectStorage }) 
   if (!version) return null
   const label = patchVersion ? t("components.updateTo", patchVersion) : ""
   return (
-    <SettingsGroup title={t("db.field.version")}>
+    <Section title={t("db.field.version")}>
       <SettingRows id="version">
         <SettingRow
           label={`${t("s3.engine")} ${version}`}
@@ -150,6 +145,6 @@ function Version({ project, store }: { project: string; store: ObjectStorage }) 
         </SettingRow>
       </SettingRows>
       {planner.dialog}
-    </SettingsGroup>
+    </Section>
   )
 }

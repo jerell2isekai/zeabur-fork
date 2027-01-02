@@ -11,7 +11,6 @@ import { nodesQuery } from "@/api/queries/nodes"
 import { upgradesQuery } from "@/api/queries/cluster"
 import { ClusterProblem, ProblemsUnchecked } from "@/components/cluster-problem"
 import { LoadingRows } from "@/components/page"
-import { Fact, Facts, Sheet } from "@/components/section"
 import { StatusPill } from "@/components/status"
 import { UnreachableBanner } from "@/components/unreachable"
 import { useSentence, useT } from "@/i18n"
@@ -34,6 +33,8 @@ import { buttonVariants } from "@zeabur-oss/design-system/components/button"
 import { PageColumn } from "@zeabur-oss/design-system/components/page-column"
 import { PageHeader } from "@zeabur-oss/design-system/components/page-header"
 import { Stat, StatGroup } from "@zeabur-oss/design-system/components/stat"
+import { Card } from "@zeabur-oss/design-system/components/card"
+import { Facts, Fact } from "@zeabur-oss/design-system/components/facts"
 
 type NodeView = Schemas.NodeView
 
@@ -45,11 +46,11 @@ export function ServerPage() {
   const nodes = useQuery(nodesQuery)
   const node = nodes.data?.items.find((n) => n.name === server)
   return (
-    <PageColumn gap="lg" className="my-6 md:my-8">
+    <PageColumn className="my-6 md:my-8">
       <div className="flex flex-col gap-2">
         <Link
           to="/cluster"
-          className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2 self-start")}
+          className={cn(buttonVariants({ variant: "ghost" }), "-ml-2 self-start")}
         >
           <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" />
           {t("shell.cluster")}
@@ -133,7 +134,7 @@ function Wrong({ node, data }: { node: NodeView; data: Schemas.NodeList }) {
   const maintenance = node.issues.find(isMaintenance)
   if (problems.length + items.length === 0 && !maintenance && !unchecked) return null
   return (
-    <Sheet>
+    <Card>
       {problems.map((problem) => (
         <ClusterProblem key={problem.id} problem={problem} on="server" />
       ))}
@@ -142,11 +143,11 @@ function Wrong({ node, data }: { node: NodeView; data: Schemas.NodeList }) {
       ))}
       {maintenance ? <Maintenance node={node} issue={maintenance} /> : null}
       {unchecked ? (
-        <div className="px-5 py-3">
+        <div className="px-4 py-3">
           <ProblemsUnchecked sources={[t("cluster.whatProblems")]} />
         </div>
       ) : null}
-    </Sheet>
+    </Card>
   )
 }
 
@@ -187,7 +188,7 @@ function SystemFacts({ node, scan }: { node: NodeView; scan: Schemas.PodScan }) 
   const t = useT()
   const skew = useQuery(upgradesQuery).data?.skew.find((s) => s.node === node.name)
   return (
-    <Sheet>
+    <Card>
       <Facts>
         <ReservedFact node={node} scan={scan} />
         {managesCluster(node) ? (
@@ -222,7 +223,7 @@ function SystemFacts({ node, scan }: { node: NodeView; scan: Schemas.PodScan }) 
           {node.internalIp ? <CopyAddress address={node.internalIp} /> : <NotMeasured />}
         </Fact>
       </Facts>
-    </Sheet>
+    </Card>
   )
 }
 

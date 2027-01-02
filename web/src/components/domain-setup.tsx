@@ -1,5 +1,4 @@
 import ArrowClockwiseIcon from "~icons/ph/arrow-clockwise"
-import CaretRightIcon from "~icons/ph/caret-right"
 import CheckIcon from "~icons/ph/check"
 import CopyIcon from "~icons/ph/copy"
 
@@ -51,7 +50,7 @@ export function DomainTrouble({ check }: { check: DomainCheck }) {
   const wrongName = check.readAsAddress && check.dns === "elsewhere"
   if (!wrongName && !troubled) return null
   return (
-    <div className="flex flex-col gap-3 px-5 pb-5 text-xs">
+    <div className="flex flex-col gap-3 px-4 pb-5 text-xs">
       {wrongName ? (
         <p className="text-secondary">
           {t("domain.sslipName", t("common.list", check.resolved ?? []))}
@@ -89,10 +88,7 @@ function CertificateTrouble({
       ) : null}
       {certificate.message ? (
         <Collapsible defaultOpen={failed}>
-          <CollapsibleTrigger variant="disclosure">
-            <CaretRightIcon aria-hidden="true" />
-            {t("domain.cert.says")}
-          </CollapsibleTrigger>
+          <CollapsibleTrigger variant="disclosure">{t("domain.cert.says")}</CollapsibleTrigger>
           <CollapsibleContent>
             <p className="pt-1 type-meta break-words text-secondary" lang="en" translate="no">
               {certificate.message}
@@ -137,7 +133,7 @@ export function DnsBlock({
       id={id}
       role="group"
       aria-label={t("domain.dnsOf", host)}
-      className="@container divide-y divide-main overflow-hidden rounded-lg border border-main"
+      className="@container divide-y divide-rule overflow-hidden rounded-lg border border-border"
     >
       <div className="flex flex-col gap-1 px-4 py-3">
         <p className="text-sm font-medium text-main">{title}</p>
@@ -158,7 +154,7 @@ export function DnsBlock({
           <StatusDot health={settled ? foundHealth[dns.as] : "idle"} />
           {checking ? t("domain.checking") : found()}
         </p>
-        <Button size="sm" variant="secondary" disabled={checking} onClick={onCheck}>
+        <Button variant="secondary" disabled={checking} onClick={onCheck}>
           {t("domain.checkAgain")}
         </Button>
       </div>
@@ -170,7 +166,7 @@ export function DnsBlock({
 function RecordCells({ record, was }: { record: DnsRecord; was?: string[] }) {
   const t = useT()
   return (
-    <dl className="grid divide-y divide-main @2xl:grid-cols-dns-record @2xl:divide-x @2xl:divide-y-0">
+    <dl className="grid divide-y divide-rule @2xl:grid-cols-dns-record @2xl:divide-x @2xl:divide-y-0">
       <div className="flex gap-3 px-4 py-3 @2xl:flex-col @2xl:gap-1">
         <dt className={cellLabel}>{t("domain.record.type")}</dt>
         <dd className="type-mono leading-5 text-main" translate="no">
@@ -189,7 +185,7 @@ function CopyCell({ label, value, was }: { label: string; value: string; was?: s
   const t = useT()
   const { copied, copy } = useCopied()
   return (
-    <div className="group relative flex min-w-0 items-start gap-3 px-4 py-3 transition-colors hover:bg-v2-surface-hover">
+    <div className="group relative flex min-w-0 items-start gap-3 px-4 py-3 transition-colors hover:bg-hover">
       <div className="flex min-w-0 flex-1 gap-3 @2xl:flex-col @2xl:gap-1">
         <dt className={cellLabel}>{label}</dt>
         <dd className="min-w-0 leading-5 wrap-anywhere">
@@ -282,7 +278,7 @@ export function CheckAgain({ checking, onCheck }: { checking?: boolean; onCheck:
   const t = useT()
   return (
     <div>
-      <Button size="xs" variant="outline" disabled={checking} onClick={onCheck}>
+      <Button variant="secondary" disabled={checking} onClick={onCheck}>
         <ArrowClockwiseIcon aria-hidden="true" data-icon="inline-start" />
         {checking ? t("domain.checking") : t("domain.checkAgain")}
       </Button>

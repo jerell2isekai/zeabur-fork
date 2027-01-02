@@ -128,7 +128,6 @@ function UpdatesForm({
         value={items.find((item) => item.value === form.policy)?.label}
       >
         <Select
-          size="sm"
           aria-label={t("part.updates")}
           value={form.policy}
           onValueChange={(policy) => set({ policy: policy as UpdateForm["policy"] })}
@@ -172,7 +171,6 @@ function WhenRow({
     >
       <div className="flex flex-wrap gap-2">
         <Select
-          size="sm"
           aria-label={t("imageUpdates.when")}
           value={form.when}
           onValueChange={(when) => set({ when: when as When })}
@@ -180,7 +178,6 @@ function WhenRow({
         />
         {form.when === "weekly" ? (
           <Select
-            size="sm"
             aria-label={t("imageUpdates.day")}
             value={String(form.day)}
             onValueChange={(day) => set({ day: Number(day) })}
@@ -189,7 +186,6 @@ function WhenRow({
         ) : null}
         {form.when === "hourly" ? null : (
           <Select
-            size="sm"
             aria-label={t("imageUpdates.hour")}
             value={String(form.hour)}
             onValueChange={(hour) => set({ hour: Number(hour) })}

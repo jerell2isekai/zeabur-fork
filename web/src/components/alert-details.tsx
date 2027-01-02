@@ -7,12 +7,14 @@ import { EmptyLine } from "@/components/empty-page"
 import { Behavior } from "@/components/findings"
 import { LoadingRows } from "@/components/page"
 import { Problem } from "@/components/problem"
-import { Fact, Facts, FoldedRows, Section, Sheet } from "@/components/section"
+import { FoldedRows, Section } from "@/components/section"
 import { StatusDot } from "@/components/status"
 import { useT } from "@/i18n"
 import { alertsOfPod, type Alert } from "@/model/alerts"
 import { behaviorHealth } from "@/model/findings"
 import { Drawer } from "@zeabur-oss/design-system/components/drawer"
+import { Card } from "@zeabur-oss/design-system/components/card"
+import { Facts, Fact } from "@zeabur-oss/design-system/components/facts"
 
 export const alertKey = ({ origin }: Alert) => `${origin.name}/${origin.fieldPath ?? ""}`
 
@@ -22,14 +24,13 @@ export function AlertDrawer({ alert, onClose }: { alert: Alert; onClose: () => v
     <Drawer
       open
       onOpenChange={(open) => (open ? undefined : onClose())}
-      size="md"
       title={<Behavior rule={alert.rule} />}
       closeLabel={t("common.close")}
     >
       <div className="flex flex-col gap-6">
-        <Sheet>
+        <Card>
           <AlertFacts alert={alert} />
-        </Sheet>
+        </Card>
         <Section id="alert-output" title={t("alerts.output")}>
           <Output text={alert.output} />
         </Section>
@@ -55,31 +56,30 @@ export function PodAlertsDrawer({
     <Drawer
       open
       onOpenChange={(open) => (open ? undefined : onClose())}
-      size="md"
       title={t("findings.suspicious")}
       closeLabel={t("common.close")}
     >
       {failed ? (
         <Problem error={failed} />
       ) : data ? (
-        <Sheet>
+        <Card>
           {alerts.length === 0 ? (
-            <EmptyLine className="px-5">{t("findings.none")}</EmptyLine>
+            <EmptyLine className="px-4">{t("findings.none")}</EmptyLine>
           ) : null}
           <FoldedRows items={alerts} limit={5} keyOf={alertKey}>
             {(alert) => (
               <>
-                <h3 className="flex items-center gap-2 px-5 pt-4 pb-2 text-sm font-medium text-main">
+                <h3 className="flex items-center gap-2 px-4 pt-4 pb-2 text-sm font-medium text-main">
                   <StatusDot health={behaviorHealth(alert.severity)} />
                   <Behavior rule={alert.rule} />
                 </h3>
                 <AlertFacts alert={alert} />
-                <p className="px-5 pt-3.5 type-body text-secondary">{t("alerts.output")}</p>
+                <p className="px-4 pt-3.5 type-body text-secondary">{t("alerts.output")}</p>
                 <Output text={alert.output} className="pt-1" />
               </>
             )}
           </FoldedRows>
-        </Sheet>
+        </Card>
       ) : (
         <LoadingRows label={t("common.loading")} rows={4} />
       )}
@@ -117,7 +117,7 @@ function AlertFacts({ alert }: { alert: Alert }) {
 }
 
 const Output = ({ text, className = "pt-4" }: { text: string; className?: string }) => (
-  <p className={`px-5 pb-4 type-mono break-words ${className}`} lang="en" translate="no">
+  <p className={`px-4 pb-4 type-mono break-words ${className}`} lang="en" translate="no">
     {text}
   </p>
 )

@@ -14,6 +14,7 @@ import { DraftBar } from "@zeabur-oss/design-system/components/draft-bar"
 import { usePresence } from "@zeabur-oss/design-system/components/presence"
 
 import { toProblem, type Problem, type Schemas } from "@/api/client"
+import { LinkButton } from "@/components/bits"
 import { useLogsReadable } from "@/api/logs-access"
 import { planProject } from "@/api/zeabur"
 import { useApplyReviewed } from "@/components/plan/apply-reviewed"
@@ -193,7 +194,7 @@ const BarView = memo(
       return (
         <>
           {before}
-          <Button size="sm" ref={action} {...main} />
+          <Button ref={action} {...main} />
           {after}
         </>
       )
@@ -211,7 +212,7 @@ const BarView = memo(
         },
         {
           before: (
-            <Button variant="ghost" size="sm" disabled={busy} onClick={draft.discard}>
+            <Button variant="ghost" disabled={busy} onClick={draft.discard}>
               {t("draft.discard")}
             </Button>
           ),
@@ -223,7 +224,7 @@ const BarView = memo(
     function doneActions(undo?: () => void, recovery?: ReactNode) {
       const cross = {
         variant: "ghost",
-        size: "icon-sm",
+        icon: true,
         "aria-label": t("common.close"),
         onClick: close,
         children: <XIcon aria-hidden="true" />,
@@ -235,7 +236,7 @@ const BarView = memo(
 
     const undoButton = (undo: () => void) =>
       ({
-        variant: "outline",
+        variant: "secondary",
         onClick: () => {
           close()
           undo()
@@ -261,18 +262,16 @@ const BarView = memo(
             <DraftEdits edits={label || busy ? edits : []} />
             {sentence(
               effect,
-              <Button
-                variant="link"
-                size="xs"
-                disabled={busy}
-                focusableWhenDisabled={busy}
+              <LinkButton
+                className="text-xs aria-disabled:opacity-50"
+                aria-disabled={busy || undefined}
                 tabIndex={busy ? -1 : undefined}
                 // The dialog returns the focus here, and only the main button stays after Apply.
                 onFocus={busy ? () => action.current?.focus() : undefined}
-                onClick={details}
+                onClick={busy ? undefined : details}
               >
                 {t("refused.details")}
-              </Button>,
+              </LinkButton>,
             )}
           </>
         ),
@@ -311,9 +310,8 @@ const BarView = memo(
           label={current ? <Progress service={service} rollout={current} /> : t("draft.replacing")}
           detail={sentence(
             t(error ? "draft.unread" : "draft.leaveSafe"),
-            <Button
-              variant="link"
-              size="xs"
+            <LinkButton
+              className="text-xs"
               // Without Undo the button that had the focus is gone.
               ref={(node) => {
                 if (!undo && document.activeElement === document.body) node?.focus()
@@ -321,7 +319,7 @@ const BarView = memo(
               onClick={() => onTab("overview")}
             >
               {t("draft.progress")}
-            </Button>,
+            </LinkButton>,
           )}
           actions={undo ? actions(undoButton(undo)) : null}
         />
@@ -340,9 +338,9 @@ const BarView = memo(
           detail={sentence(
             rollout.old > 0 ? t("rollout.older", rollout.old) : undefined,
             logs ? (
-              <Button variant="link" size="xs" onClick={() => onTab("logs")}>
+              <LinkButton className="text-xs" onClick={() => onTab("logs")}>
                 {t("deployments.seeLogs")}
-              </Button>
+              </LinkButton>
             ) : null,
           )}
           actions={doneActions(

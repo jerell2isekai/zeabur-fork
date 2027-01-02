@@ -49,7 +49,7 @@ function InUse({
       </div>
     )
   return (
-    <ul className="flex flex-col divide-y divide-v2-border rounded-lg border border-v2-border">
+    <ul className="flex flex-col divide-y divide-rule rounded-lg border border-border">
       {read.data.items.map((user) => (
         <li key={`${user.kind}/${user.name}`} className="px-3 py-2.5">
           <User project={project} user={user} onStop={onStop} />
@@ -85,7 +85,7 @@ function User({
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 type-body text-main">
       <span className="min-w-0 flex-1 basis-52">{t("restore.volume.inUse", name)}</span>
       <GateTip gate={gate}>
-        <Button variant="secondary" size="sm" onClick={stop}>
+        <Button variant="secondary" onClick={stop}>
           {title}
         </Button>
       </GateTip>

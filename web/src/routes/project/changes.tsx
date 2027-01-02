@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query"
-import { getRouteApi, Link, type LinkProps } from "@tanstack/react-router"
+import { getRouteApi, type LinkProps } from "@tanstack/react-router"
 import { useMemo } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
 import ClockCounterClockwiseIcon from "~icons/ph/clock-counter-clockwise"
 
 import { isUnread, type Schemas } from "@/api/client"
 import { projectQuery, projectChangesQuery, withoutOwnedJobs } from "@/api/queries/projects"
+import { TitleLink } from "@/components/title-action"
 import { useDatabases } from "@/components/databases"
 import { EmptyPage, NothingFound } from "@/components/empty-page"
 import { LoadingRows } from "@/components/page"
@@ -72,12 +72,11 @@ export function ChangesPage() {
       .toSorted((a, b) => a.label.localeCompare(b.label)),
   ]
   return (
-    <PageColumn width="content" gap="lg" className="my-6 md:my-8">
+    <PageColumn className="my-6 md:my-8">
       <PageHeader
         title={t("project.entry.changes")}
         actions={
           <Select
-            size="sm"
             aria-label={t("projectChanges.service")}
             value={service ?? ""}
             onValueChange={choose}
@@ -156,8 +155,8 @@ function Days({
   return daysOf(entries, Date.now(), timeZone).map(({ day, ago, items }) => (
     <section key={day} aria-label={nameOf(day, ago)} className="flex flex-col gap-3">
       <h2 className="type-body font-medium text-main">{nameOf(day, ago)}</h2>
-      <Card variant="list">
-        <ul className="divide-y divide-v2-border">
+      <Card>
+        <ul className="divide-y divide-rule">
           {items.map((entry, i) => (
             // oxlint-disable-next-line react/no-array-index-key -- Two writes can have one time.
             <li key={`${entry.at}/${workloadKey(entry.workload)}/${i}`}>
@@ -208,14 +207,9 @@ function Change({ entry, changed }: { entry: Entry; changed: Changed }) {
         )),
       ]}
       actions={
-        <Link
-          {...changed.link}
-          className="flex items-center gap-0.5 rounded text-xs font-medium text-secondary hover:text-main"
-          aria-label={t("projectChanges.viewOf", changed.title)}
-        >
+        <TitleLink {...changed.link} aria-label={t("projectChanges.viewOf", changed.title)}>
           {t("projectChanges.view")}
-          <CaretRightIcon className="size-3.5" aria-hidden="true" />
-        </Link>
+        </TitleLink>
       }
     />
   )

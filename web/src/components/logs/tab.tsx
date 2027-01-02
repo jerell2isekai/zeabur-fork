@@ -120,7 +120,7 @@ function NoPods({ picker }: { picker?: ReactNode }) {
   const t = useT()
   return (
     <Frame>
-      {picker ? <div className="border-b border-main p-3">{picker}</div> : null}
+      {picker ? <div className="border-b border-border p-3">{picker}</div> : null}
       <EmptyPage icon={ArticleIcon} title={t("logs.noPods")} text={t("logs.noPodsBody")} framed />
     </Frame>
   )
@@ -182,7 +182,7 @@ function useToolbar(
       asked: containers.length > 1 ? container : undefined,
       follow,
       row: ({ whose, time, canFollow, file }) => (
-        <div className="flex flex-wrap items-center gap-2 border-b border-main p-3">
+        <div className="flex flex-wrap items-center gap-2 border-b border-border p-3">
           {picker}
           {whose}
           <ContainerPicker names={containers} chosen={container} onChange={setContainer} />
@@ -211,7 +211,7 @@ interface FrameProps extends Toolbar {
 
 function Frame({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-105 flex-1 flex-col overflow-hidden rounded-xl border border-v2-border bg-card">
+    <div className="flex min-h-105 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-card">
       {children}
     </div>
   )
@@ -343,7 +343,7 @@ function Replaced({ asked, pod }: { asked?: string; pod: Pod }) {
   const t = useT()
   if (!asked || asked === pod.name) return null
   return (
-    <p role="status" className="border-b border-main px-3 py-2 text-sm text-secondary">
+    <p role="status" className="border-b border-border px-3 py-2 text-sm text-secondary">
       {t("logs.replaced", asked, pod.name)}
     </p>
   )
@@ -382,16 +382,11 @@ function Snapshot({
         <p className="text-muted-foreground">{t(`logs.unavailableFix.${reason}`)}</p>
         <div className="flex gap-2">
           {options.previous ? (
-            <Button variant="outline" size="sm" onClick={onCurrentRun}>
+            <Button variant="secondary" onClick={onCurrentRun}>
               {t("logs.currentRun")}
             </Button>
           ) : null}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => void logs.refetch()}
-            disabled={logs.isFetching}
-          >
+          <Button variant="ghost" onClick={() => void logs.refetch()} disabled={logs.isFetching}>
             <ArrowClockwiseIcon aria-hidden="true" data-icon="inline-start" />
             {t("logs.refresh")}
           </Button>
@@ -404,12 +399,7 @@ function Snapshot({
       lines={logs.data.lines}
       {...props}
       status={
-        <Button
-          variant="ghost"
-          size="xs"
-          onClick={() => void logs.refetch()}
-          disabled={logs.isFetching}
-        >
+        <Button variant="ghost" onClick={() => void logs.refetch()} disabled={logs.isFetching}>
           <ArrowClockwiseIcon aria-hidden="true" data-icon="inline-start" />
           {t("logs.refresh")}
         </Button>
@@ -465,12 +455,7 @@ function History({
   if (isUnread(history)) return <Failed problem={toProblem(history.error)} />
   const data = history.data
   const refresh = (
-    <Button
-      variant="ghost"
-      size="xs"
-      onClick={() => void history.refetch()}
-      disabled={history.isFetching}
-    >
+    <Button variant="ghost" onClick={() => void history.refetch()} disabled={history.isFetching}>
       <ArrowClockwiseIcon aria-hidden="true" data-icon="inline-start" />
       {t("logs.refresh")}
     </Button>
@@ -554,7 +539,7 @@ function Stream({
   return (
     <>
       {stream.problem ? (
-        <div className="border-b border-main p-3">
+        <div className="border-b border-border p-3">
           <Problem problem={stream.problem} />
         </div>
       ) : null}
@@ -568,7 +553,7 @@ function Stream({
                 <StatusDot health="idle" />
                 {t("logs.ended")}
                 {stream.endedAt ? <Ago iso={stream.endedAt} /> : null}
-                <Button variant="ghost" size="xs" onClick={onResume}>
+                <Button variant="ghost" onClick={onResume}>
                   <ArrowClockwiseIcon aria-hidden="true" data-icon="inline-start" />
                   {t("logs.resume")}
                 </Button>

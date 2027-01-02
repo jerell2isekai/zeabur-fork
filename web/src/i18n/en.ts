@@ -2010,6 +2010,8 @@ export const en = {
     kept ? "Data stays after the disk is deleted." : "Deleting the disk deletes its data.",
 
   // Palette
+  "shell.openFailed": "Couldn't open this. Reload the page and try again.",
+  "shell.reload": "Reload page",
   "palette.search": "Jump to a project, service, replica, or domain",
   "palette.recent": "Recent",
   "palette.actions": "Actions",

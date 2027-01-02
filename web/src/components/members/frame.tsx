@@ -30,14 +30,12 @@ export function Frame({
   const t = useT()
   return (
     <Dialog open onOpenChange={(open) => (open ? undefined : onClose())}>
-      <DialogContent variant={wide ? "wide" : "compact"}>
+      <DialogContent className={wide ? "max-w-3xl" : "max-w-lg"}>
         <div className="flex items-center gap-2 border-b px-5 py-3">
           <div className="min-w-0 flex-1 truncate">
             <DialogTitle>{title}</DialogTitle>
           </div>
-          <DialogClose
-            render={<Button variant="ghost" size="icon-sm" aria-label={t("common.close")} />}
-          >
+          <DialogClose render={<Button variant="ghost" icon aria-label={t("common.close")} />}>
             <XIcon aria-hidden="true" />
           </DialogClose>
         </div>
@@ -83,7 +81,6 @@ export function StepDrawer({
   return (
     <Drawer
       open
-      size="md"
       title={step?.title ?? title}
       description={step?.title ? undefined : description}
       closeLabel={t("common.close")}
@@ -121,11 +118,7 @@ export function useCopyFirst(notCopied: string, onDone: () => void) {
             {notCopied}
           </p>
         ) : null}
-        <Button
-          size="sm"
-          variant={copied ? "default" : "outline"}
-          onClick={unsaved ? done : onClose}
-        >
+        <Button variant={copied ? "default" : "secondary"} onClick={unsaved ? done : onClose}>
           {t(unsaved ? "link.closeAnyway" : "link.done")}
         </Button>
       </div>

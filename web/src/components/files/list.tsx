@@ -55,7 +55,7 @@ function useRow(props: RowsProps, entry: Listed, index: number) {
         ? "bg-(--brand-soft) ring-1 ring-(--violet-accent) ring-inset"
         : chosen
           ? "bg-(--brand-soft)"
-          : "hover:bg-v2-surface-hover",
+          : "hover:bg-hover",
       props.cut.includes(idOf(entry)) && "opacity-50",
     ),
     handlers: {
@@ -131,7 +131,6 @@ function NameBox({
         onFocus={(event) =>
           event.currentTarget.setSelectionRange(0, stemOf(entry.name, entry.folder).length)
         }
-        size="sm"
         mono
         aria-label={t("files.newName")}
         aria-invalid={wrong ? true : undefined}
@@ -165,8 +164,8 @@ function MoreButton({ props, entry }: { props: RowsProps; entry: Listed }) {
   return (
     <span className="opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:opacity-100">
       <Button
-        variant="muted"
-        size="icon-xs"
+        variant="ghost"
+        icon
         tabIndex={-1}
         aria-haspopup="menu"
         aria-label={t("files.actionsFor", entry.name)}
@@ -315,7 +314,7 @@ export function Rows({
     <>
       <div
         role="row"
-        className="sticky top-0 z-1 flex items-center gap-4 border-b border-main bg-card px-4 text-xs text-secondary"
+        className="sticky top-0 z-1 flex items-center gap-4 border-b border-border bg-card px-4 text-xs text-secondary"
       >
         <Head by="name" order={order} onOrder={onOrder} className="min-w-0 flex-1">
           {t("files.name")}

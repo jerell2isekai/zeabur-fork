@@ -71,7 +71,7 @@ export function StaleNotice() {
   return (
     <div role="status">
       {shown ? (
-        <div className="flex flex-wrap items-center gap-x-2 border-b border-main px-4 py-1.5 type-meta text-secondary md:px-6">
+        <div className="flex flex-wrap items-center gap-x-2 border-b border-border px-4 py-1.5 type-meta text-secondary md:px-6">
           <StatusDot health="warn" />
           <span className="text-main">{t("freshness.failed")}</span>
           {cluster ? (
@@ -104,7 +104,7 @@ function RefreshButton({ refresh: ask }: { refresh: () => Promise<void> }) {
     <Tooltip content={t("freshness.refresh")}>
       <Button
         variant="ghost"
-        size="icon-xs"
+        icon
         onClick={() => void refresh()}
         disabled={refreshing}
         aria-busy={refreshing}

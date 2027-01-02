@@ -211,7 +211,6 @@ export function PublicFields({
           errors={error}
         >
           <TrimmedInput
-            size="sm"
             mono
             inputMode="url"
             value={host}

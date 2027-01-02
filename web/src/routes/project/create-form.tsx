@@ -35,7 +35,7 @@ export function CreateFormPage() {
   const deleting = useDeletion(project)
   if (deleting) return <ProjectDeleting key={project} project={project} />
   return (
-    <PageColumn width="content" gap="lg" className="my-6 md:my-8">
+    <PageColumn className="my-6 md:my-8">
       <Page />
     </PageColumn>
   )
@@ -90,7 +90,7 @@ function Lacks({ entry }: { entry: AddEntry }) {
         <span className="flex flex-wrap items-center justify-between gap-3">
           {entry.why}
           {install ? (
-            <Button size="sm" variant="outline" onClick={install}>
+            <Button variant="secondary" onClick={install}>
               {t("gap.install")}
             </Button>
           ) : null}

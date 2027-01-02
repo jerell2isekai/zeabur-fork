@@ -1833,6 +1833,8 @@ export const zhCN: Messages = {
     kept ? "删除磁盘后，数据仍会保留。" : "删除磁盘时，数据也会删除。",
 
   "palette.title": "命令面板",
+  "shell.openFailed": "无法打开，请重新加载页面再试一次。",
+  "shell.reload": "重新加载",
   "palette.search": "跳转到项目、服务、副本或域名",
   "palette.recent": "最近",
   "palette.actions": "操作",

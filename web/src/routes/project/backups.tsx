@@ -9,7 +9,6 @@ import { isStatus, toProblem, type Schemas } from "@/api/client"
 import { OpenComponentButton } from "@/components/component-installs"
 import { EmptyPage, NothingFound } from "@/components/empty-page"
 import { useGate } from "@/components/gate"
-import { GroupRow } from "@/components/group"
 import { LoadingRows } from "@/components/page"
 import { Refused, UnreadKinds } from "@/components/refused"
 import { Problem } from "@/components/problem"
@@ -31,7 +30,8 @@ import { WholeProject } from "@/routes/project/backup-whole"
 import { useBackupRows } from "@/routes/project/use-backup-rows"
 import { Button, buttonVariants } from "@zeabur-oss/design-system/components/button"
 import { Card } from "@zeabur-oss/design-system/components/card"
-import { SectionHeader } from "@zeabur-oss/design-system/components/section-header"
+import { Section } from "@zeabur-oss/design-system/components/section"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
 
 /** From this many rows on there is a filter. */
 const FILTERED = 8
@@ -61,7 +61,7 @@ export function Backups({
   const found = rows.filter((row) => !needle || row.name.toLowerCase().includes(needle))
   const open = (row: Row, drawer: Opened["drawer"]) => setOpened({ key: row.key, drawer })
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6">
       {isStatus(read.error, 403) ? (
         <Refused
           refusal={toProblem(read.error)}
@@ -80,8 +80,7 @@ export function Backups({
         databases={read.databases}
         restores={read.restores}
       />
-      <section className="flex flex-col gap-3">
-        <SectionHeader title={t("dataBackups.list")} />
+      <Section title={t("dataBackups.list")}>
         {rows.length >= FILTERED ? (
           <FilterField
             wide
@@ -109,7 +108,7 @@ export function Backups({
             onOpen={open}
           />
         )}
-      </section>
+      </Section>
       <WholeProject project={project} data={read.data} rows={rows} />
       <Drawers
         project={project}
@@ -180,32 +179,34 @@ function Causes({
   if (stopped.length === 0 && uninstalled.length === 0) return null
   const k8up = data && k8upOf(data)?.component
   return (
-    <Card variant="list">
+    <Card>
       {stopped.map((outage) => (
         <OutageLine key={outage.location} project={project} outage={outage} onOpen={onOpen} />
       ))}
       {uninstalled.length > 0 ? (
-        <GroupRow
-          lead={<StatusDot health="warn" className="shrink-0" />}
+        <ListRow
+          as="div"
+          leading={<StatusDot health="warn" className="shrink-0" />}
           title={t("dataBackups.notInstalled")}
-          sub={t(
+          description={t(
             "dataBackups.affects",
             t(
               "common.list",
               uninstalled.map((row) => row.name),
             ),
           )}
-        >
-          {uninstalled.every((row) => row.kind === "disk") && k8up ? (
-            <OpenComponentButton id={k8up.id} className={buttonVariants({ size: "sm" })}>
-              {t("backups.seeComponents")}
-            </OpenComponentButton>
-          ) : (
-            <Link to="/cluster/components" className={buttonVariants({ size: "sm" })}>
-              {t("backups.seeComponents")}
-            </Link>
-          )}
-        </GroupRow>
+          actions={
+            uninstalled.every((row) => row.kind === "disk") && k8up ? (
+              <OpenComponentButton id={k8up.id} className={buttonVariants({})}>
+                {t("backups.seeComponents")}
+              </OpenComponentButton>
+            ) : (
+              <Link to="/cluster/components" className={buttonVariants({})}>
+                {t("backups.seeComponents")}
+              </Link>
+            )
+          }
+        />
       ) : null}
     </Card>
   )
@@ -234,22 +235,20 @@ function OutageLine({
       void navigate(serviceLink(project, service.disk.users[0], { tab: "storage" }))
   }
   return (
-    <GroupRow
-      lead={<StatusDot health="warn" className="shrink-0" />}
+    <ListRow
+      as="div"
+      leading={<StatusDot health="warn" className="shrink-0" />}
       title={t("dataBackups.outage", location)}
-      sub={[
+      description={[
         since ? t("dataBackups.since", formatDayTime(since, locale)) : undefined,
         t("dataBackups.affects", names),
       ]
         .filter(Boolean)
         .join(t("common.gap"))}
-    >
-      {database || service ? (
-        <Button size="sm" onClick={check}>
-          {t("dataBackups.check")}
-        </Button>
-      ) : null}
-    </GroupRow>
+      actions={
+        database || service ? <Button onClick={check}>{t("dataBackups.check")}</Button> : null
+      }
+    />
   )
 }
 

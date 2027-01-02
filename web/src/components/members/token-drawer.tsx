@@ -185,7 +185,7 @@ function Renewal({
       <div className="flex items-center justify-between gap-3">
         <p className="text-pretty text-secondary">{t(renewAbout(token))}</p>
         <GateTip gate={manage}>
-          <Button size="sm" variant={late ? "default" : "outline"} onClick={onRenew}>
+          <Button variant={late ? "default" : "secondary"} onClick={onRenew}>
             {t("apiTokens.renew")}
           </Button>
         </GateTip>
@@ -206,10 +206,10 @@ function Delete({
   const t = useT()
   const [asking, setAsking] = useState(false)
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-v2-border pt-4 text-sm">
+    <div className="flex items-center justify-between gap-3 border-t border-border pt-4 text-sm">
       <p className="text-pretty text-secondary">{t("apiTokens.plan.revokes")}</p>
       <GateTip gate={manage}>
-        <Button size="sm" variant="secondary-destructive" onClick={() => setAsking(true)}>
+        <Button variant="secondary-destructive" onClick={() => setAsking(true)}>
           {t("apiTokens.delete")}
         </Button>
       </GateTip>

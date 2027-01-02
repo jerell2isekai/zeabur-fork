@@ -1,12 +1,10 @@
 // The API server's readiness checks (/readyz) and the scheduler's and controller manager's
 // leader leases: one line when all is well, the failing checks named otherwise.
 import { useQuery } from "@tanstack/react-query"
-import CaretRightIcon from "~icons/ph/caret-right"
 
 import { shownData, isStatus, isUnreachable, toProblem, type Schemas, isUnread } from "@/api/client"
 import { clusterHealthQuery } from "@/api/queries/cluster"
 import { Ago } from "@/components/bits"
-import { Sheet } from "@/components/section"
 import { Problem } from "@/components/problem"
 import { Refused } from "@/components/refused"
 import { StatusDot } from "@/components/status"
@@ -18,6 +16,7 @@ import {
 } from "@zeabur-oss/design-system/components/collapsible"
 import { useT, type Translate } from "@/i18n"
 import { Section } from "@/routes/cluster/section"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 type ClusterHealth = Schemas.ClusterHealth
 
@@ -30,14 +29,13 @@ export function ApiServerRow() {
   const health = shownData(useQuery(clusterHealthQuery))
   if (!health || troubled(health)) return null
   return (
-    <Sheet>
+    <Card>
       <Collapsible>
-        <div className="flex items-center gap-3 px-5 py-3.5">
+        <div className="flex items-center gap-3 px-4 py-3.5">
           <StatusDot health="ok" />
           <span className="text-sm font-medium text-main">{t("cluster.apiServer")}</span>
           <span className="type-meta text-secondary">{t("cluster.apiReady")}</span>
           <CollapsibleTrigger variant="disclosure" className="ml-auto">
-            <CaretRightIcon aria-hidden="true" />
             {t("refused.details")}
             <span className="sr-only">{t("cluster.apiServer")}</span>
           </CollapsibleTrigger>
@@ -48,7 +46,7 @@ export function ApiServerRow() {
           </div>
         </CollapsibleContent>
       </Collapsible>
-    </Sheet>
+    </Card>
   )
 }
 
@@ -79,11 +77,11 @@ export function HealthSection() {
           </div>
         )
       ) : (
-        <Sheet>
-          <div className="px-5 py-4">
+        <Card>
+          <div className="px-4 py-4">
             <Readiness health={health.data} />
           </div>
-        </Sheet>
+        </Card>
       )}
     </Section>
   )
@@ -148,10 +146,7 @@ function Coverage({ health }: { health: ClusterHealth }) {
   const t = useT()
   return (
     <Collapsible>
-      <CollapsibleTrigger variant="disclosure">
-        <CaretRightIcon aria-hidden="true" />
-        {t("refused.details")}
-      </CollapsibleTrigger>
+      <CollapsibleTrigger variant="disclosure">{t("refused.details")}</CollapsibleTrigger>
       <CollapsibleContent>
         <CoverageText health={health} />
       </CollapsibleContent>

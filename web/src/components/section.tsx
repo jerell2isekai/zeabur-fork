@@ -1,5 +1,5 @@
 // What every page is built from: a title on the page and one white sheet of rows under it.
-import { useState, type ReactNode } from "react"
+import { useState, type ComponentProps, type ReactNode } from "react"
 import CaretDownIcon from "~icons/ph/caret-down"
 
 import { StatusDot } from "@/components/status"
@@ -11,74 +11,15 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@zeabur-oss/design-system/components/popover"
-import { SectionHeader } from "@zeabur-oss/design-system/components/section-header"
+import { Card } from "@zeabur-oss/design-system/components/card"
+import { Section as PageSection } from "@zeabur-oss/design-system/components/section"
 
-export function Section({
-  id,
-  title,
-  count,
-  description,
-  action,
-  children,
-}: {
-  id: string
-  title: ReactNode
-  count?: ReactNode
-  description?: ReactNode
-  action?: ReactNode
-  children: ReactNode
-}) {
+/** A title on the page over one card of rows, as tall as the one beside it. */
+export function Section({ children, ...props }: ComponentProps<typeof PageSection>) {
   return (
-    <section aria-labelledby={id} className="flex min-w-0 flex-col gap-3">
-      <SectionHeader
-        id={id}
-        title={title}
-        count={count}
-        description={description}
-        action={action}
-      />
-      <Sheet>{children}</Sheet>
-    </section>
-  )
-}
-
-/** The rows of a section, a hairline between them. A sheet never holds another box. */
-export function Sheet({ children }: { children: ReactNode }) {
-  return (
-    <div className="min-w-0 divide-y divide-v2-border overflow-hidden rounded-xl border border-v2-border bg-card">
-      {children}
-    </div>
-  )
-}
-
-/** Facts in a sheet, every value at one left edge. */
-export function Facts({ children }: { children: ReactNode }) {
-  return <dl className="divide-y divide-v2-border empty:hidden">{children}</dl>
-}
-
-export function Fact({
-  label,
-  action,
-  tall = false,
-  children,
-}: {
-  label: ReactNode
-  action?: ReactNode
-  /** The value has several lines; the label lines up with the first. */
-  tall?: boolean
-  children: ReactNode
-}) {
-  return (
-    <div
-      className={cn(
-        "flex min-h-12 min-w-0 gap-x-4 gap-y-0.5 px-5 type-body max-sm:flex-wrap",
-        tall ? "items-start py-3.5" : "items-center py-2.5",
-      )}
-    >
-      <dt className="w-fact-label shrink-0 text-secondary max-sm:w-full">{label}</dt>
-      <dd className="flex min-w-0 flex-1 items-center gap-2 text-main">{children}</dd>
-      {action ? <dd className="flex shrink-0 items-center">{action}</dd> : null}
-    </div>
+    <PageSection {...props}>
+      <Card className="grow">{children}</Card>
+    </PageSection>
   )
 }
 
@@ -96,7 +37,7 @@ export function Entry({
   children?: ReactNode
 }) {
   return (
-    <div className="px-5 py-4">
+    <div className="px-4 py-4">
       <div className="relative flex min-w-0 flex-wrap items-center gap-x-6 gap-y-3 pl-4.75">
         <span className="absolute top-0 left-0 flex h-5 items-center">
           <StatusDot health={health} />
@@ -120,7 +61,7 @@ export function ColumnNames({ className, children }: { className: string; childr
   return (
     <div
       className={cn(
-        "min-h-9 items-center gap-x-6 px-5 type-meta whitespace-nowrap text-secondary",
+        "min-h-9 items-center gap-x-6 px-4 type-meta whitespace-nowrap text-secondary",
         className,
       )}
     >
@@ -170,7 +111,7 @@ export function FoldedRows<Item>({
   if (items.length === 0) return null
   return (
     <>
-      <ul className="divide-y divide-v2-border">
+      <ul className="divide-y divide-rule">
         {(all ? items : items.slice(0, limit)).map((item) => (
           <li key={keyOf(item)}>{children(item)}</li>
         ))}
@@ -180,7 +121,7 @@ export function FoldedRows<Item>({
           type="button"
           aria-expanded={all}
           onClick={() => setAll(!all)}
-          className="flex h-11 w-full items-center gap-2 px-5 focus-inset type-body text-secondary hover:bg-v2-surface-hover hover:text-main"
+          className="flex h-11 w-full items-center gap-2 px-4 focus-inset type-body text-secondary hover:bg-hover hover:text-main"
         >
           <CaretDownIcon className={cn("size-3.5", all && "rotate-180")} aria-hidden="true" />
           {all ? t("services.showFewer") : t("common.more", more)}

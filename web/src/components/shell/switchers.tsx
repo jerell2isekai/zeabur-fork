@@ -54,7 +54,6 @@ export function ProjectSwitcher({ current }: { current: string }) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        variant="ghost"
         className={cn(triggerClass, "size-7")}
         aria-label={t("shell.switchProject")}
         title={t("shell.switchProject")}
@@ -67,7 +66,7 @@ export function ProjectSwitcher({ current }: { current: string }) {
         {projects.isLoadingError ? (
           <p role="alert" className="flex items-center gap-2 px-2 pt-2 pb-1">
             <span className="flex-1 text-secondary">{t("shell.projectsUnread")}</span>
-            <Button variant="outline" size="sm" onClick={() => void projects.refetch()}>
+            <Button variant="secondary" onClick={() => void projects.refetch()}>
               {t("common.retry")}
             </Button>
           </p>

@@ -39,7 +39,6 @@ export function SaveFile({
       label={t("files.keep")}
       description={t("files.keepHint")}
       menuLabel={t("files.moreSaves")}
-      size="sm"
       disabled={busy}
       onClick={() => keep(false)}
     >
@@ -145,7 +144,7 @@ export function useKeeping(
   }
   const offline = (
     <>
-      <Button size="sm" variant="secondary" onClick={() => setAdding({ folder: "/" })}>
+      <Button variant="secondary" onClick={() => setAdding({ folder: "/" })}>
         {t("files.newFile")}
       </Button>
       {files.map((m) => {
@@ -156,14 +155,10 @@ export function useKeeping(
             className="flex max-w-full flex-wrap items-center justify-center gap-2"
           >
             <span className="wrap-anywhere type-mono">{m.mountPath}</span>
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => replace(m.mountPath, m.kind === "Secret")}
-            >
+            <Button variant="secondary" onClick={() => replace(m.mountPath, m.kind === "Secret")}>
               {t("files.replace")}
             </Button>
-            <Button size="sm" variant="outline" onClick={action?.run}>
+            <Button variant="secondary" onClick={action?.run}>
               {action?.label}
             </Button>
           </div>
@@ -280,7 +275,7 @@ function Contents({
       {file ? (
         <div className="flex min-w-0 items-center gap-2 text-sm">
           <span className="min-w-0 wrap-anywhere">{file.name}</span>
-          <Button variant="ghost" size="sm" onClick={() => onFile(undefined)}>
+          <Button variant="ghost" onClick={() => onFile(undefined)}>
             {t("files.unpick")}
           </Button>
         </div>
@@ -304,12 +299,7 @@ function Contents({
           event.target.value = ""
         }}
       />
-      <Button
-        variant="outline"
-        size="sm"
-        className="self-start"
-        onClick={() => input.current?.click()}
-      >
+      <Button variant="secondary" className="self-start" onClick={() => input.current?.click()}>
         {t("files.fromComputer")}
       </Button>
     </div>
@@ -358,11 +348,7 @@ function NewFile(props: NewFileProps) {
   function primaryAction() {
     if (replaceSecret !== undefined)
       return (
-        <Button
-          size="sm"
-          disabled={busy || (!file && !text)}
-          onClick={() => void save(replaceSecret)}
-        >
+        <Button disabled={busy || (!file && !text)} onClick={() => void save(replaceSecret)}>
           {t("action.save")}
         </Button>
       )
@@ -375,7 +361,7 @@ function NewFile(props: NewFileProps) {
         />
       )
     return (
-      <Button size="sm" disabled={!nameOf(path)} onClick={() => setWriting(true)}>
+      <Button disabled={!nameOf(path)} onClick={() => setWriting(true)}>
         {t("files.newFile.next")}
       </Button>
     )
@@ -410,7 +396,6 @@ function NewFile(props: NewFileProps) {
           {writing && !replacing ? (
             <Button
               variant="ghost"
-              size="sm"
               onClick={() => {
                 setWriting(false)
                 setFile(undefined)
@@ -420,7 +405,7 @@ function NewFile(props: NewFileProps) {
               {t("plan.back")}
             </Button>
           ) : (
-            <Button variant="ghost" size="sm" onClick={close}>
+            <Button variant="ghost" onClick={close}>
               {t("plan.cancel")}
             </Button>
           )}

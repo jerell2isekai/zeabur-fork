@@ -81,20 +81,12 @@ export const HOW = {
 } as const satisfies Record<Schemas.InstallMethod, string>
 
 /** "How to upgrade", opening the steps for the way Zeabur was installed. */
-export function UpgradeButton({
-  zeabur,
-  newer,
-  size = "sm",
-}: {
-  zeabur: Schemas.ZeaburVersion
-  newer: Newer
-  size?: "xs" | "sm"
-}) {
+export function UpgradeButton({ zeabur, newer }: { zeabur: Schemas.ZeaburVersion; newer: Newer }) {
   const t = useT()
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Button variant="outline" size={size} onClick={() => setOpen(true)}>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
         {t("update.guide")}
       </Button>
       {open ? <UpgradeDialog zeabur={zeabur} newer={newer} onClose={() => setOpen(false)} /> : null}
@@ -153,7 +145,7 @@ function UpgradeDialog({
           </div>
         </DialogBody>
         <DialogFooter>
-          <Button variant="ghost" size="sm" onClick={onClose}>
+          <Button variant="ghost" onClick={onClose}>
             {t("common.close")}
           </Button>
         </DialogFooter>

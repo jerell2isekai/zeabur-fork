@@ -3,7 +3,6 @@ import type { UseMutationResult } from "@tanstack/react-query"
 import { useState, type ReactNode } from "react"
 
 import { isStatus, unreadWhy, type Schemas } from "@/api/client"
-import { GroupRow } from "@/components/group"
 import { useAnchor } from "@/components/part-nav"
 import { FormDrawer, ReviewFooter, ReviewForm } from "@/components/plan/plan-drawer"
 import { Problem } from "@/components/problem"
@@ -11,6 +10,7 @@ import { StatusDot } from "@/components/status"
 import { useT } from "@/i18n"
 import { isRefused, resourceOf } from "@/lib/status"
 import { Button } from "@zeabur-oss/design-system/components/button"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
 
 type Health = Schemas.Health
 
@@ -73,26 +73,29 @@ export function SettingLine({
   const t = useT()
   const [open, setOpen] = useState(startOpen)
   const row = (
-    <GroupRow
+    <ListRow
+      as="div"
       title={title}
-      sub={<span className="wrap-anywhere">{now}</span>}
-      lead={health ? <StatusDot health={health} /> : undefined}
-    >
-      {children}
-      {drawer ? (
-        <Button
-          variant="outline"
-          size="sm"
-          aria-label={
-            button || typeof title !== "string" ? undefined : t("projectSettings.editOf", title)
-          }
-          onClick={() => setOpen(true)}
-        >
-          {button ?? t("projectSettings.edit")}
-        </Button>
-      ) : null}
-      {open ? drawer?.(() => setOpen(false)) : null}
-    </GroupRow>
+      description={<span className="wrap-anywhere">{now}</span>}
+      leading={health ? <StatusDot health={health} /> : undefined}
+      actions={
+        <>
+          {children}
+          {drawer ? (
+            <Button
+              variant="secondary"
+              aria-label={
+                button || typeof title !== "string" ? undefined : t("projectSettings.editOf", title)
+              }
+              onClick={() => setOpen(true)}
+            >
+              {button ?? t("projectSettings.edit")}
+            </Button>
+          ) : null}
+          {open ? drawer?.(() => setOpen(false)) : null}
+        </>
+      }
+    />
   )
   return id ? <Anchor id={id}>{row}</Anchor> : row
 }
@@ -142,8 +145,7 @@ export function SaveDrawer<T>({
           <div>
             <Button
               type="button"
-              size="sm"
-              variant="outline"
+              variant="secondary"
               disabled={save.isPending}
               onClick={() => send(reset.value)}
             >

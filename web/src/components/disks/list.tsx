@@ -7,7 +7,6 @@ import HardDriveIcon from "~icons/ph/hard-drive"
 import { useDiskDeletion } from "@/components/disks/deletion"
 import { missingCopies, placeWords, useRoom } from "@/components/disks/words"
 import { useGate } from "@/components/gate"
-import { GroupRow } from "@/components/group"
 import { ServiceIcon } from "@/components/service-icon"
 import { StatusDot } from "@/components/status"
 import { useI18n, useT } from "@/i18n"
@@ -21,11 +20,11 @@ import {
   Table,
   TableBody,
   TableCell,
-  TableContainer,
   TableHead,
   TableHeader,
   TableRow,
 } from "@zeabur-oss/design-system/components/table"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
 
 /** Where one disk of a list is. */
 export interface DiskAt {
@@ -63,8 +62,8 @@ export function DiskList<D extends ListedDisk>({ disks, at, onOpen, ...list }: D
   })
   return (
     <>
-      <TableContainer className="max-lg:hidden">
-        <Table variant="ruled">
+      <Card className="max-lg:hidden">
+        <Table>
           <TableHeader>
             <TableRow>
               <TableHead>{t("data.name")}</TableHead>
@@ -88,8 +87,8 @@ export function DiskList<D extends ListedDisk>({ disks, at, onOpen, ...list }: D
             ))}
           </TableBody>
         </Table>
-      </TableContainer>
-      <Card variant="list" className="lg:hidden">
+      </Card>
+      <Card className="lg:hidden">
         {rows.map(({ key, ...row }) => (
           <DiskItem key={key} {...row} />
         ))}
@@ -149,20 +148,20 @@ function DiskItem(props: OneProps) {
   const { shown, shared, label } = props
   const room = useRoom()(shown.disk)
   return (
-    <GroupRow
-      lead={shared ? undefined : <StatusDot health={room.health} className="shrink-0" />}
+    <ListRow
+      as="div"
+      leading={shared ? undefined : <StatusDot health={room.health} className="shrink-0" />}
       title={
         <span className="flex items-center gap-2">
           <DiskName {...props} />
           <WithoutPod shown={shown} />
         </span>
       }
-      sub={
+      description={
         shared ? <SharedSub shown={shown} label={label} /> : <RoomSub shown={shown} label={label} />
       }
-    >
-      <DiskAction {...props} />
-    </GroupRow>
+      actions={<DiskAction {...props} />}
+    />
   )
 }
 
@@ -232,7 +231,7 @@ function DiskName({ project, shown, nameOf }: OneProps) {
 
 const WithoutPod = ({ shown }: { shown: ListedDisk }) => {
   const t = useT()
-  return withoutPod(shown) ? <Badge variant="secondary">{t("disk.withoutPod")}</Badge> : null
+  return withoutPod(shown) ? <Badge variant="neutral">{t("disk.withoutPod")}</Badge> : null
 }
 
 /** Under the name of a disk that no Pod uses: since when, if the cluster records it. */
@@ -318,7 +317,7 @@ function ProjectAction(props: OneProps) {
 
 function OpenDisk({ shown, nameOf, onOpen, word }: OneProps & { word: string }) {
   return (
-    <Button variant="ghost" size="sm" aria-label={`${word} ${nameOf(shown)}`} onClick={onOpen}>
+    <Button variant="ghost" aria-label={`${word} ${nameOf(shown)}`} onClick={onOpen}>
       {word}
     </Button>
   )
@@ -329,12 +328,7 @@ function RemoveDisk({ project, claim, uid }: { project: string; claim: string; u
   const deletion = useDiskDeletion(project, { name: claim, uid }, { type: "root" })
   return (
     <>
-      <Button
-        variant="ghost"
-        size="sm"
-        aria-label={`${t("data.delete")} ${claim}`}
-        onClick={deletion.start}
-      >
+      <Button variant="ghost" aria-label={`${t("data.delete")} ${claim}`} onClick={deletion.start}>
         {t("data.delete")}
       </Button>
       {deletion.dialog}

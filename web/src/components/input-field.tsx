@@ -4,7 +4,6 @@
 import { reading, type Schemas } from "@/api/client"
 import { useQuery } from "@tanstack/react-query"
 import { useId, useState, type ReactNode } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
 
 import { projectsQuery } from "@/api/queries/projects"
 import { FormField, TrimmedInput } from "@/components/form-field"
@@ -137,7 +136,6 @@ function ValueField({
     >
       {choices ? (
         <Select
-          size="sm"
           className="w-full"
           value={value || fallback}
           onValueChange={onChange}
@@ -145,7 +143,6 @@ function ValueField({
         />
       ) : (
         <TrimmedInput
-          size="sm"
           mono
           ref={focus ? focusSetting : undefined}
           value={value}
@@ -215,10 +212,7 @@ export function MoreInputs({
   const [open, setOpen] = useState(focus)
   return (
     <Collapsible open={open || refused} onOpenChange={setOpen}>
-      <CollapsibleTrigger variant="disclosure">
-        <CaretRightIcon aria-hidden="true" />
-        {t("add.more")}
-      </CollapsibleTrigger>
+      <CollapsibleTrigger variant="disclosure">{t("add.more")}</CollapsibleTrigger>
       <CollapsibleContent>
         <div className="flex flex-col gap-6 pt-4">{children}</div>
       </CollapsibleContent>
@@ -256,7 +250,6 @@ export function SwitchField({
     <div className="flex items-start gap-2.5">
       <Switch
         id={id}
-        size="sm"
         checked={checked}
         disabled={disabled}
         onCheckedChange={onChange}
@@ -343,7 +336,7 @@ function NamespacesField({
         <p className="text-pretty type-meta text-muted-foreground">{description}</p>
       ) : null}
       {projects.state === "failed" ? <Problem error={projects.error} /> : null}
-      <ul className="max-h-64 divide-y divide-main overflow-y-auto rounded-lg border border-main empty:hidden">
+      <ul className="max-h-64 divide-y divide-rule overflow-y-auto rounded-lg border border-border empty:hidden">
         {shown.length === 0 && projects.state === "known" ? (
           <li className="px-3 py-2 text-muted-foreground">{t("components.noNamespaces")}</li>
         ) : null}

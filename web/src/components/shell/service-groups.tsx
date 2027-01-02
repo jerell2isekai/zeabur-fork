@@ -57,7 +57,7 @@ export function GroupButton({ project, services }: { project: string; services: 
   const button = (
     <Button
       variant="ghost"
-      size="icon-xs"
+      icon
       aria-label={t("group.edit")}
       data-testid="group-services"
       onClick={() => setOpen(true)}
@@ -196,10 +196,10 @@ function GroupDialog({
         </DialogBody>
         <DialogFooter>
           <YamlButton disabled={moves.length === 0} onClick={() => onSave(moves, true)} />
-          <Button variant="ghost" size="sm" onClick={onClose}>
+          <Button variant="ghost" onClick={onClose}>
             {t("edit.cancel")}
           </Button>
-          <Button size="sm" disabled={moves.length === 0} onClick={() => onSave(moves)}>
+          <Button disabled={moves.length === 0} onClick={() => onSave(moves)}>
             {t("action.saveGroup")}
           </Button>
         </DialogFooter>
@@ -216,8 +216,8 @@ function Section({ section, label }: { section: GroupSection; label: string }) {
       ref={setNodeRef}
       aria-label={label}
       className={cn(
-        "flex flex-col gap-1 rounded-xl border border-v2-border p-2 transition-colors",
-        isOver && "border-v2-border-strong bg-v2-surface-hover",
+        "flex flex-col gap-1 rounded-xl border border-border p-2 transition-colors",
+        isOver && "border-border bg-hover",
       )}
     >
       <h3 className="flex items-center gap-2 px-1 py-1 text-xs font-medium text-secondary">
@@ -257,7 +257,7 @@ function Row({ service }: { service: Service }) {
           : undefined
       }
       className={cn(
-        "flex h-10 items-center gap-2 rounded-lg border border-v2-border bg-card px-2 type-body",
+        "flex h-10 items-center gap-2 rounded-lg border border-border bg-card px-2 type-body",
         managed ? "text-tertiary" : "cursor-grab touch-manipulation",
         transform && "translate-x-(--drag-x) translate-y-(--drag-y)",
         isDragging && "relative z-10 cursor-grabbing shadow-lg",
@@ -284,8 +284,7 @@ function NewGroup({ taken, onAdd }: { taken: string[]; onAdd: (name: string) => 
   if (typed === undefined)
     return (
       <Button
-        variant="outline"
-        size="sm"
+        variant="secondary"
         className="self-start"
         data-testid="group-new"
         onClick={() => setTyped("")}
@@ -316,7 +315,6 @@ function NewGroup({ taken, onAdd }: { taken: string[]; onAdd: (name: string) => 
         className="min-w-0 flex-1"
       >
         <Input
-          size="sm"
           autoFocus
           value={typed}
           placeholder={t("group.placeholder")}
@@ -330,7 +328,7 @@ function NewGroup({ taken, onAdd }: { taken: string[]; onAdd: (name: string) => 
           }}
         />
       </FormField>
-      <Button type="submit" size="sm" variant="outline" disabled={!name || invalid}>
+      <Button type="submit" variant="secondary" disabled={!name || invalid}>
         {t("group.add")}
       </Button>
     </form>

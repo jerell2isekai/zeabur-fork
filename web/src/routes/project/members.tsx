@@ -20,7 +20,7 @@ import { TokenRow } from "@/components/members/token-row"
 import { LoadingRows } from "@/components/page"
 import { Problem } from "@/components/problem"
 import { RefusedSome, UnreadList, Unusable } from "@/components/refused"
-import { ColumnNames, FoldedRows, Section, Sheet } from "@/components/section"
+import { ColumnNames, FoldedRows, Section } from "@/components/section"
 import { useT } from "@/i18n"
 import { listItems, unreadError } from "@/lib/status"
 import { cn } from "@/lib/utils"
@@ -29,6 +29,7 @@ import { linksOf, projectPeople, workingLinks, type Member } from "@/model/membe
 import { Button, buttonVariants } from "@zeabur-oss/design-system/components/button"
 import { PageColumn } from "@zeabur-oss/design-system/components/page-column"
 import { PageHeader } from "@zeabur-oss/design-system/components/page-header"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 const route = getRouteApi("/projects/$project/settings/members")
 
@@ -43,12 +44,12 @@ export function ProjectMembersPage() {
   const { data, isPending, error } = useQuery(membersQuery)
   const [open, setOpen] = useState<Open>()
   return (
-    <PageColumn width="content" gap="lg" className="my-6 md:my-8">
+    <PageColumn className="my-6 md:my-8">
       <div className="flex flex-col gap-2">
         <Link
           to="/projects/$project/settings"
           params={{ project }}
-          className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2 self-start")}
+          className={cn(buttonVariants({ variant: "ghost" }), "-ml-2 self-start")}
         >
           <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" />
           {t("project.entry.settings")}
@@ -84,7 +85,7 @@ function Add({ data, onAdd }: { data: Schemas.MembersView; onAdd: () => void }) 
   if (!data.installed || !data.projectRoles || unreadError(data.items)) return null
   return (
     <GateTip gate={manageGate(data)}>
-      <Button size="sm" onClick={onAdd}>
+      <Button onClick={onAdd}>
         <UserPlusIcon aria-hidden="true" data-icon="inline-start" />
         {t("projectMembers.add")}
       </Button>
@@ -114,9 +115,9 @@ function People({
       <RefusedSome errors={data.errors} />
       <Unusable errors={data.errors} />
       <section aria-label={t("members.title")}>
-        <Sheet>
+        <Card>
           {unread ? (
-            <div className="px-5 py-3">
+            <div className="px-4 py-3">
               <UnreadList error={unread} />
             </div>
           ) : (
@@ -138,7 +139,7 @@ function People({
               </FoldedRows>
             </>
           )}
-        </Sheet>
+        </Card>
       </section>
     </>
   )
@@ -161,7 +162,7 @@ function Tokens({
   return (
     <Section id="project-tokens" title={t("projectMembers.tokens")}>
       {unread ? (
-        <div className="px-5 py-3">
+        <div className="px-4 py-3">
           <UnreadList error={unread} />
         </div>
       ) : (

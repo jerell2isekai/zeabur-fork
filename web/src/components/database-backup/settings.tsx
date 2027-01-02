@@ -152,7 +152,7 @@ export function BackupSettings({
           note={
             on ? (
               <GateTip gate={gate}>
-                <Button variant="ghost" size="sm" onClick={form.turnOff}>
+                <Button variant="ghost" onClick={form.turnOff}>
                   {t("db.backup.turnOff")}
                 </Button>
               </GateTip>
@@ -189,11 +189,7 @@ function Fields({
       </div>
       {keepsEverything(database) ? null : (
         <FormField label={t("db.backup.keep")} errors={errors("keep")}>
-          <NumberInput
-            size="sm"
-            value={target.keepDays}
-            onValue={(keepDays) => set({ keepDays })}
-          />
+          <NumberInput value={target.keepDays} onValue={(keepDays) => set({ keepDays })} />
         </FormField>
       )}
       <S3Fields

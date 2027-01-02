@@ -167,7 +167,6 @@ function ReplicasRow({
       value={replicas}
     >
       <Input
-        size="sm"
         mono
         inputMode="numeric"
         aria-label={t("form.replicas")}
@@ -517,7 +516,7 @@ function Suggestion({
     return <Advice text={text} blocked={t("form.suggestionAbove", t("common.list", limits))} />
   return (
     <Advice text={text}>
-      <Button type="button" size="sm" variant="outline" onClick={() => onUse(next)}>
+      <Button type="button" variant="secondary" onClick={() => onUse(next)}>
         {t("form.useSuggestion")}
       </Button>
     </Advice>
@@ -563,8 +562,7 @@ function StartMeasuring({
       <GateTip gate={gate}>
         <Button
           type="button"
-          size="sm"
-          variant="outline"
+          variant="secondary"
           onClick={() =>
             planner.plan({
               title: t("title.measure", workload.name),

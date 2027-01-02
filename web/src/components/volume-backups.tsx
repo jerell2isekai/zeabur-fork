@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query"
 import { useState, type ReactNode } from "react"
 import ArchiveIcon from "~icons/ph/archive"
 import ArrowSquareOutIcon from "~icons/ph/arrow-square-out"
-import CaretRightIcon from "~icons/ph/caret-right"
 import WarningIcon from "~icons/ph/warning"
 
 import { reading, type Schemas } from "@/api/client"
@@ -42,6 +41,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@zeabur-oss/design-system/components/collapsible"
+import { Section } from "@zeabur-oss/design-system/components/section"
 
 type ProjectBackups = Schemas.ProjectBackups
 type Service = Schemas.Service
@@ -81,13 +81,7 @@ export function VolumeBackups({
   const inProject = rows.filter((r) => r.projectCopy).map((r) => r.target.name)
   return (
     // The service can mount a volume that does not exist: then nothing goes under the title.
-    <section
-      aria-labelledby="storage-backups"
-      className="flex flex-col gap-3 not-has-[li,p]:hidden"
-    >
-      <h2 id="storage-backups" className="flex items-baseline gap-1.5 text-sm font-medium">
-        {t("backups.title")}
-      </h2>
+    <Section id="storage-backups" title={t("backups.title")} className="not-has-[li,p]:hidden">
       <div className="flex flex-col gap-3">
         <RestoreRows>
           {claims.map((c) => (
@@ -132,7 +126,7 @@ export function VolumeBackups({
           </p>
         ) : null}
       </div>
-    </section>
+    </Section>
   )
 }
 
@@ -231,8 +225,7 @@ function ScheduleActions({
       {schedule.error ? null : (
         <GateTip gate={gate}>
           <Button
-            variant="outline"
-            size="xs"
+            variant="secondary"
             onClick={() =>
               ask(zeabur.planVolumeBackupNow(project, claim), {
                 title: t("backups.volume.planNow", claim),
@@ -248,7 +241,6 @@ function ScheduleActions({
         <GateTip gate={gate}>
           <Button
             variant="ghost"
-            size="xs"
             onClick={() =>
               ask(zeabur.planStopVolumeBackups(project, claim), {
                 title: t("backups.volume.planStop", claim),
@@ -286,7 +278,7 @@ function SetUpBackups({
   return (
     <>
       <GateTip gate={gate}>
-        <Button variant="outline" size="xs" onClick={() => setOpen(true)}>
+        <Button variant="secondary" onClick={() => setOpen(true)}>
           <ArchiveIcon aria-hidden="true" data-icon="inline-start" />
           {t("backups.volume.set")}
         </Button>
@@ -343,7 +335,7 @@ export function ScheduleDrawer({
   }
   const count = (key: "keepLast" | "keepDays" | "keepWeekly", label: string) => (
     <FormField label={label} errors={key === "keepDays" ? errors("keep") : []}>
-      <NumberInput size="sm" value={target[key]} onValue={(value) => set({ [key]: value })} />
+      <NumberInput value={target[key]} onValue={(value) => set({ [key]: value })} />
     </FormField>
   )
   return (
@@ -424,10 +416,7 @@ function ScheduleSettings({ schedule, from }: { schedule: Schemas.BackupSchedule
   const t = useT()
   return (
     <Collapsible className="ml-3">
-      <CollapsibleTrigger variant="disclosure">
-        <CaretRightIcon aria-hidden="true" />
-        {t("backups.settings")}
-      </CollapsibleTrigger>
+      <CollapsibleTrigger variant="disclosure">{t("backups.settings")}</CollapsibleTrigger>
       <CollapsibleContent>
         <ul className="flex flex-col gap-1 py-1.5 type-meta">
           <li className="flex gap-4">

@@ -16,7 +16,7 @@ export function DeployLayout({ aside, children }: { aside: ReactNode; children: 
 }
 
 export const FieldCard = ({ children }: { children: ReactNode }) => (
-  <div className="flex min-w-0 flex-col gap-5 rounded-xl border border-v2-border bg-card p-5">
+  <div className="flex min-w-0 flex-col gap-5 rounded-lg border border-border bg-card p-4">
     {children}
   </div>
 )
@@ -38,17 +38,17 @@ export function WillBeCreated({
   return (
     <section
       aria-labelledby="will-be-created"
-      className="overflow-hidden rounded-xl border border-v2-border bg-card"
+      className="overflow-hidden rounded-lg border border-border bg-card"
     >
       <h2
         id="will-be-created"
-        className="border-b border-v2-border bg-v2-surface-hover px-5 py-2.5 type-body font-medium text-secondary"
+        className="border-b border-border bg-hover px-4 py-2.5 type-body font-medium text-secondary"
       >
         {t("deploy.willBeCreated")}
       </h2>
-      <ul className="divide-y divide-v2-border">
+      <ul className="divide-y divide-rule">
         {items.map((item) => (
-          <li key={item.name} className="flex flex-col gap-0.5 px-5 py-3">
+          <li key={item.name} className="flex flex-col gap-0.5 px-4 py-3">
             <span className="text-sm font-medium wrap-anywhere text-main" translate="no">
               {item.name}
             </span>
@@ -57,7 +57,7 @@ export function WillBeCreated({
         ))}
       </ul>
       {notes.map((note) => (
-        <p key={note} className="border-t border-v2-border px-5 py-3 type-body text-secondary">
+        <p key={note} className="border-t border-border px-4 py-3 type-body text-secondary">
           {note}
         </p>
       ))}

@@ -8,8 +8,6 @@ import { accountQuery } from "@/api/members"
 import { publicAddressesQuery } from "@/api/queries/settings"
 import { Command, Segmented } from "@/components/bits"
 import { DocsLink } from "@/components/docs-link"
-import { GroupRow } from "@/components/group"
-import { SettingsGroup } from "@/components/setting-rows"
 import { localeName, locales, useI18n, useT } from "@/i18n"
 import { docsMarkdownUrl } from "@/lib/docs"
 import { timeZoneChoice } from "@/lib/stores"
@@ -18,6 +16,8 @@ import { setTheme, useTheme, type ThemeChoice } from "@/theme"
 import { Select } from "@zeabur-oss/design-system/components/select"
 import { PageHeader } from "@zeabur-oss/design-system/components/page-header"
 import { PageColumn } from "@zeabur-oss/design-system/components/page-column"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Section } from "@/components/section"
 
 /** The person's own page: who they are, what they can open, how to reach the cluster from a
  * terminal, and their preferences. The cluster's own settings are under Cluster. */
@@ -25,7 +25,7 @@ export function SettingsPage() {
   const t = useT()
   const account = useQuery(accountQuery)
   return (
-    <PageColumn width="content" gap="md" className="my-6 md:my-8">
+    <PageColumn className="my-6 md:my-8">
       <PageHeader title={t("settings.title")} />
       <AccountPanels />
       {account.data?.manageSignInUrl ? <Terminal /> : null}
@@ -47,50 +47,61 @@ function Preferences() {
   ]
   const browserZone = new Intl.DateTimeFormat().resolvedOptions().timeZone
   return (
-    <SettingsGroup title={t("settings.preferences")}>
-      <GroupRow
+    <Section title={t("settings.preferences")}>
+      <ListRow
+        as="div"
         title={<label htmlFor={languageId}>{t("settings.language")}</label>}
-        sub={t("settings.languageHint")}
-      >
-        <Select
-          id={languageId}
-          value={locale}
-          onValueChange={setLocale}
-          items={locales.map((value) => ({
-            value,
-            label: localeName(value),
-            lang: value,
-          }))}
-        />
-      </GroupRow>
-      <GroupRow title={t("settings.theme")}>
-        <Segmented
-          label={t("settings.theme")}
-          value={theme}
-          onChange={setTheme}
-          options={themes.map(([value, ThemeIcon]) => ({
-            value,
-            label: (
-              <>
-                <ThemeIcon aria-hidden="true" />
-                {t(`theme.${value}`)}
-              </>
-            ),
-          }))}
-        />
-      </GroupRow>
-      <GroupRow title={t("settings.timeZone")} sub={t("settings.timeZoneHint", browserZone)}>
-        <Segmented
-          label={t("settings.timeZone")}
-          value={zone}
-          onChange={timeZoneChoice.set}
-          options={[
-            { value: "browser", label: t("settings.timeZoneDevice") },
-            { value: "utc", label: "UTC" },
-          ]}
-        />
-      </GroupRow>
-    </SettingsGroup>
+        description={t("settings.languageHint")}
+        actions={
+          <Select
+            id={languageId}
+            value={locale}
+            onValueChange={setLocale}
+            items={locales.map((value) => ({
+              value,
+              label: localeName(value),
+              lang: value,
+            }))}
+          />
+        }
+      />
+      <ListRow
+        as="div"
+        title={t("settings.theme")}
+        actions={
+          <Segmented
+            label={t("settings.theme")}
+            value={theme}
+            onChange={setTheme}
+            options={themes.map(([value, ThemeIcon]) => ({
+              value,
+              label: (
+                <>
+                  <ThemeIcon aria-hidden="true" />
+                  {t(`theme.${value}`)}
+                </>
+              ),
+            }))}
+          />
+        }
+      />
+      <ListRow
+        as="div"
+        title={t("settings.timeZone")}
+        description={t("settings.timeZoneHint", browserZone)}
+        actions={
+          <Segmented
+            label={t("settings.timeZone")}
+            value={zone}
+            onChange={timeZoneChoice.set}
+            options={[
+              { value: "browser", label: t("settings.timeZoneDevice") },
+              { value: "utc", label: "UTC" },
+            ]}
+          />
+        }
+      />
+    </Section>
   )
 }
 
@@ -107,7 +118,7 @@ function Terminal() {
     apiServer ?? undefined,
   )
   return (
-    <SettingsGroup title={t("settings.terminal")}>
+    <Section title={t("settings.terminal")}>
       <div className="flex flex-col gap-3 p-4">
         <p className="text-sm text-muted-foreground">{t("settings.terminalLead")}</p>
         <Command text={prompt} />
@@ -119,6 +130,6 @@ function Terminal() {
         ) : null}
         <DocsLink page="deploy/from-outside">{t("settings.terminalSteps")}</DocsLink>
       </div>
-    </SettingsGroup>
+    </Section>
   )
 }

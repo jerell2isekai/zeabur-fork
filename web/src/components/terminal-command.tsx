@@ -22,7 +22,7 @@ export function TerminalCommandDialog() {
   if (!asked) return null
   return (
     <Dialog open onOpenChange={(open) => (open ? undefined : terminalCommand.set(null))}>
-      <DialogContent variant="compact">
+      <DialogContent>
         <DialogHeader closeLabel={t("common.close")}>
           <DialogTitle>{t("ownTerminal.title", asked.place)}</DialogTitle>
           <DialogDescription>{t(`ownTerminal.why.${asked.why}`)}</DialogDescription>
@@ -43,10 +43,8 @@ export function TerminalCommandDialog() {
           </div>
         </DialogBody>
         <DialogFooter>
-          <DialogClose render={<Button variant="outline" size="sm" />}>
-            {t("common.close")}
-          </DialogClose>
-          <Button size="sm" onClick={() => void copy(asked.command)}>
+          <DialogClose render={<Button variant="secondary" />}>{t("common.close")}</DialogClose>
+          <Button onClick={() => void copy(asked.command)}>
             {copied ? t("common.copied") : t("ownTerminal.copy")}
           </Button>
         </DialogFooter>

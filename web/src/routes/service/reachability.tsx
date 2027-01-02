@@ -6,9 +6,9 @@ import CaretUpDownIcon from "~icons/ph/caret-up-down"
 import type { Schemas } from "@/api/client"
 import { networkPresetsQuery } from "@/api/queries/networking"
 import { queryClient } from "@/api/query-client"
+import { TitleAction } from "@/components/title-action"
 import { FilterField } from "@/components/filter-field"
 import { StatusPill } from "@/components/status"
-import { Group, GroupAction, GroupRow } from "@/components/group"
 import { Button } from "@zeabur-oss/design-system/components/button"
 import { Drawer } from "@zeabur-oss/design-system/components/drawer"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@zeabur-oss/design-system/components/menu"
@@ -30,6 +30,8 @@ import {
   type PeerGroup,
 } from "@/model/reach"
 import type { Health, Service } from "@/model/service"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Section } from "@/components/section"
 
 type Access = Schemas.NetworkPolicyAccess
 
@@ -40,7 +42,7 @@ const health: Record<Access, Health> = { allowed: "ok", limited: "warn", blocked
 function AccessPill({ access, children }: { access: Access; children?: ReactNode }) {
   const t = useT()
   return (
-    <StatusPill health={health[access]} size="sm">
+    <StatusPill health={health[access]}>
       {t(`reach.${access}`)}
       {children}
     </StatusPill>
@@ -154,23 +156,19 @@ export function Reachability({
 
   return (
     <div className="flex min-w-0 flex-col gap-3">
-      <Group
+      <Section
         id="net-rules"
         title={t("reach.title")}
         count={rules.length > 0 ? t("reach.rulesApply", rules.length) : undefined}
         action={
           !gate.open ? (
             <GateTip gate={gate}>
-              <GroupAction>
-                {t("reach.addPolicy")}
-                <CaretRightIcon aria-hidden="true" className="size-3.5" />
-              </GroupAction>
+              <TitleAction more>{t("reach.addPolicy")}</TitleAction>
             </GateTip>
           ) : (
             <Menu>
-              <MenuTrigger render={<GroupAction data-testid="reach-add" />}>
+              <MenuTrigger render={<TitleAction more data-testid="reach-add" />}>
                 {t("reach.addPolicy")}
-                <CaretRightIcon aria-hidden="true" className="size-3.5" />
               </MenuTrigger>
               <MenuContent className="w-72">
                 <MenuItem onClick={() => void choose("isolate")}>{t("reach.isolate")}</MenuItem>
@@ -188,8 +186,8 @@ export function Reachability({
       >
         {summary.open ? (
           <>
-            <GroupRow title={t("reach.in")} sub={t("reach.anyIn")} />
-            <GroupRow title={t("reach.out")} sub={t("reach.anyOut")} />
+            <ListRow as="div" title={t("reach.in")} description={t("reach.anyIn")} />
+            <ListRow as="div" title={t("reach.out")} description={t("reach.anyOut")} />
           </>
         ) : (
           <div className="px-4 py-1.5 text-sm">
@@ -272,7 +270,7 @@ export function Reachability({
             </div>
           </div>
         )}
-      </Group>
+      </Section>
       {summary.open ? null : <p className="text-xs text-secondary">{t("reach.cni")}</p>}
       {egress.drawer}
       {problem ? <p className="type-meta text-fail">{problem}</p> : null}
@@ -317,12 +315,11 @@ function ReachDrawer({
     <Drawer
       open={drawer !== undefined}
       onOpenChange={(next) => (next ? undefined : onClose())}
-      size="md"
       closeLabel={t("common.close")}
       title={view?.title}
     >
       {view?.kind === "rules" ? (
-        <ul className="flex flex-col divide-y divide-v2-border">
+        <ul className="flex flex-col divide-y divide-rule">
           {rules.map((policy) => (
             <li key={policy} className="truncate py-2.5">
               <RuleLink project={project} name={policy} />
@@ -411,8 +408,7 @@ function EgressLimit({
       </span>
       <GateTip gate={gate}>
         <Button
-          variant="outline"
-          size="xs"
+          variant="secondary"
           disabled={managed}
           aria-label={t("ip.editOut", name)}
           onClick={onEdit}
@@ -497,7 +493,7 @@ function GroupButton({
       type="button"
       aria-expanded={expanded}
       onClick={onClick}
-      className="-mx-2 flex min-w-0 items-center gap-2 rounded-md px-2 py-1 text-left hover:bg-v2-surface-hover aria-expanded:bg-v2-surface-hover"
+      className="-mx-2 flex min-w-0 items-center gap-2 rounded-md px-2 py-1 text-left hover:bg-hover aria-expanded:bg-hover"
     >
       <AccessPill access={group.access}>
         <span className="tabular-nums">{group.peers.length}</span>
@@ -545,9 +541,9 @@ function GroupTable({
     <div className="mb-2 flex flex-col gap-2">
       {project && shared ? <SharedRules project={project} via={shared} /> : null}
       <FilterField value={query} onChange={setQuery} label={t("reach.filter")} />
-      <div className="max-h-90 overflow-y-auto rounded-lg border border-v2-border">
+      <div className="max-h-90 overflow-y-auto rounded-lg border border-border">
         <table className="w-full text-sm" aria-label={t(`reach.${group.access}`)}>
-          <thead className="sticky top-0 z-raised border-b border-v2-border bg-card">
+          <thead className="sticky top-0 z-raised border-b border-border bg-card">
             <tr>
               <th className="px-3 py-1.5 text-left type-meta font-medium text-muted-foreground">
                 <button
@@ -572,7 +568,7 @@ function GroupTable({
               ) : null}
             </tr>
           </thead>
-          <tbody className="divide-y divide-v2-border">
+          <tbody className="divide-y divide-rule">
             {sorted.map((peer) => (
               <tr key={peer.id}>
                 <td className="max-w-0 truncate px-3 py-1.5 font-mono text-xs" translate="no">
@@ -586,7 +582,7 @@ function GroupTable({
                 {onAllow && peer.canAllow ? (
                   <td className="w-px px-3 py-1 text-right">
                     <GateTip gate={gate}>
-                      <Button variant="ghost" size="xs" onClick={() => onAllow(peer)}>
+                      <Button variant="ghost" onClick={() => onAllow(peer)}>
                         {t("reach.allow")}
                       </Button>
                     </GateTip>
@@ -627,7 +623,7 @@ function PeerList({
     <div className="flex flex-col gap-3">
       {project && shared ? <SharedRules project={project} via={shared} /> : null}
       <FilterField value={query} onChange={setQuery} label={t("reach.filter")} wide />
-      <ul className="flex flex-col divide-y divide-v2-border">
+      <ul className="flex flex-col divide-y divide-rule">
         {shown.map((peer) => (
           <li key={peer.id} className="flex min-h-10 items-center gap-2 py-1">
             <span className="flex min-w-0 flex-1 flex-col">
@@ -644,7 +640,7 @@ function PeerList({
             </span>
             {onAllow && peer.canAllow ? (
               <GateTip gate={gate}>
-                <Button variant="outline" size="xs" onClick={() => onAllow(peer)}>
+                <Button variant="secondary" onClick={() => onAllow(peer)}>
                   {t("reach.allow")}
                 </Button>
               </GateTip>

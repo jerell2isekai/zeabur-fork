@@ -198,26 +198,24 @@ function TextFields({
         <figcaption className="text-sm font-medium text-main">
           {t("domainPages.preview")}
         </figcaption>
-        <div className="flex min-h-44 flex-col items-center justify-center gap-2 rounded-lg border border-main px-6 py-8 text-center">
+        <div className="flex min-h-44 flex-col items-center justify-center gap-2 rounded-lg border border-border px-6 py-8 text-center">
           <p className="type-title wrap-anywhere text-main">{text.heading}</p>
           <p className="text-sm wrap-anywhere text-secondary">{text.line}</p>
         </div>
       </figure>
       <FormField label={t("domainPages.heading")}>
         <Input
-          size="sm"
           value={text.heading}
           onChange={(event) => onChange({ ...text, heading: event.target.value })}
         />
       </FormField>
       <FormField label={t("domainPages.line")} hint={t("domainPages.pagesHint")}>
         <Input
-          size="sm"
           value={text.line}
           onChange={(event) => onChange({ ...text, line: event.target.value })}
         />
       </FormField>
-      <Button variant="ghost" size="sm" className="-ml-3 self-start" onClick={onHtml}>
+      <Button variant="ghost" className="-ml-3 self-start" onClick={onHtml}>
         {t("domainPages.asHtml")}
       </Button>
     </>
@@ -267,7 +265,6 @@ function HtmlFields({
       </FormField>
       <Button
         variant="ghost"
-        size="sm"
         className="-ml-3 self-start"
         data-testid="page-as-text"
         onClick={onSimple}

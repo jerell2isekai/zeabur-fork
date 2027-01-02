@@ -15,7 +15,7 @@ import type { Gate } from "@/components/gate"
 import { LoadingRows } from "@/components/page"
 import { usePlanner } from "@/components/plan/planner"
 import { Problem } from "@/components/problem"
-import { FoldedRows } from "@/components/section"
+import { FoldedRows, Section } from "@/components/section"
 import { Schedule } from "@/components/schedule"
 import { StatusDot } from "@/components/status"
 import { useI18n, useT, type Translate } from "@/i18n"
@@ -23,7 +23,6 @@ import { capitalized, formatDay, formatDayTime, formatDuration } from "@/lib/for
 import { podLogsLink } from "@/lib/place"
 import { cn } from "@/lib/utils"
 import type { Service } from "@/model/service"
-import { Group } from "@/components/group"
 import { Badge } from "@zeabur-oss/design-system/components/badge"
 import { Tooltip } from "@zeabur-oss/design-system/components/tooltip"
 
@@ -38,7 +37,7 @@ export function TaskWhen({ schedule }: { schedule: Schemas.TaskSchedule }) {
   return (
     <span className="flex flex-wrap items-center gap-x-2">
       <Schedule cron={zoned(schedule.cron, schedule.timeZone)} />
-      {schedule.suspended ? <Badge variant="secondary">{t("tasks.paused")}</Badge> : null}
+      {schedule.suspended ? <Badge variant="neutral">{t("tasks.paused")}</Badge> : null}
     </span>
   )
 }
@@ -181,7 +180,7 @@ export function TaskRuns({ project, service }: { project: string; service: Servi
   const t = useT()
   const runs = useQuery(taskRunsQuery(project, service.name))
   return (
-    <Group id="runs" title={t("tasks.runs")}>
+    <Section id="runs" title={t("tasks.runs")}>
       {runs.isPending ? (
         <div className="px-4 py-3">
           <LoadingRows label={t("common.loading")} rows={2} />
@@ -196,7 +195,7 @@ export function TaskRuns({ project, service }: { project: string; service: Servi
           <KeptRuns service={service} runs={runs.data.runs} />
         </>
       )}
-    </Group>
+    </Section>
   )
 }
 
@@ -324,7 +323,7 @@ function RunRow({
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="flex min-w-0 items-center gap-2 type-body">
           <span className="font-medium">{t(`tasks.run.${run.status}`)}</span>
-          {run.manual ? <Badge variant="secondary">{t("tasks.manual")}</Badge> : null}
+          {run.manual ? <Badge variant="neutral">{t("tasks.manual")}</Badge> : null}
         </span>
         <span className="truncate type-meta text-muted-foreground" translate="no">
           {run.name}

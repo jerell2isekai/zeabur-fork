@@ -1,9 +1,9 @@
-import type { ReactElement, ReactNode } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
+import type { ComponentProps, ReactElement, ReactNode } from "react"
 import CheckIcon from "~icons/ph/check"
 import CopyIcon from "~icons/ph/copy"
 import InfoIcon from "~icons/ph/info"
 
+import { TitleAction } from "@/components/title-action"
 import { GateTip } from "@/components/gate"
 import type { Gate } from "@/components/gate"
 import { Button } from "@zeabur-oss/design-system/components/button"
@@ -13,40 +13,6 @@ import { useI18n, useT } from "@/i18n"
 import { formatAgo, formatTime } from "@/lib/format"
 import { useCopied } from "@/lib/copy"
 import { cn } from "@/lib/utils"
-
-export function Panel({
-  title,
-  action,
-  children,
-  className,
-  bodyClassName,
-  id,
-}: {
-  title: ReactNode
-  action?: ReactNode
-  children: ReactNode
-  className?: string
-  bodyClassName?: string
-  id?: string
-}) {
-  return (
-    <section
-      aria-labelledby={id}
-      className={cn(
-        "flex min-w-0 flex-col overflow-hidden rounded-xl border border-v2-border bg-card",
-        className,
-      )}
-    >
-      <header className="flex min-h-12 flex-wrap items-center gap-2 border-b border-v2-border px-5 py-2">
-        <h2 id={id} className="max-w-full shrink-0 truncate text-sm font-medium">
-          {title}
-        </h2>
-        <div className="ml-auto flex flex-wrap items-center gap-1.5">{action}</div>
-      </header>
-      <div className={cn("flex-1 px-5 py-4", bodyClassName)}>{children}</div>
-    </section>
-  )
-}
 
 export function Ago({ iso, className }: { iso?: string | null; className?: string }) {
   const { locale } = useI18n()
@@ -77,8 +43,8 @@ export function CopyButton({
   const text = async () => (typeof value === "string" ? value : await value())
   return (
     <Button
-      variant="muted"
-      size="icon-xs"
+      variant="ghost"
+      icon
       className={className}
       onClick={(event) => {
         event.stopPropagation()
@@ -185,17 +151,13 @@ export function Segmented<T extends string>({
     <ToggleGroup
       aria-label={label}
       value={[value]}
-      onValueChange={(next) => {
-        // Pressing the chosen segment again would clear the group; a switch keeps its choice.
-        const choice = options.find((option) => option.value === next[0])
-        if (choice) onChange(choice.value)
+      onValueChange={([next]) => {
+        if (next) onChange(next)
       }}
-      variant="segmented"
-      spacing={0}
       className="shrink-0"
     >
       {options.map((option) => (
-        <ToggleGroupItem key={option.value} value={option.value} size="sm" className="h-6.5">
+        <ToggleGroupItem key={option.value} value={option.value}>
           {option.label}
         </ToggleGroupItem>
       ))}
@@ -245,16 +207,22 @@ export function CommandText({ text, className }: { text: string; className?: str
   )
 }
 
-/** A small link-like button to the rest of something, such as another tab. */
-export function More({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+/** A command in running text, or under a field. */
+export function LinkButton({ className, ...props }: ComponentProps<"button">) {
   return (
     <button
       type="button"
-      onClick={onClick}
-      className="flex shrink-0 items-center gap-0.5 rounded text-xs font-medium whitespace-nowrap text-secondary hover:text-main"
-    >
+      className={cn("text-sm text-brand underline-offset-4 hover:underline", className)}
+      {...props}
+    />
+  )
+}
+
+/** A small link-like button to the rest of something, such as another tab. */
+export function More({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+  return (
+    <TitleAction more onClick={onClick}>
       {children}
-      <CaretRightIcon className="size-3.5" aria-hidden="true" />
-    </button>
+    </TitleAction>
   )
 }

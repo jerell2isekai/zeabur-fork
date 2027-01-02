@@ -1,11 +1,11 @@
 import EyeIcon from "~icons/ph/eye"
 import EyeSlashIcon from "~icons/ph/eye-slash"
 
+import { TitleAction } from "@/components/title-action"
 import { GateTip } from "@/components/gate"
 import { useT } from "@/i18n"
 import { useVariables } from "@/routes/service/variable-context"
-import { Group } from "@/routes/service/variable-groups"
-import { Button } from "@zeabur-oss/design-system/components/button"
+import { Section } from "@/components/section"
 import { Textarea } from "@zeabur-oss/design-system/components/textarea"
 
 /** The variables as `.env` text: the service's own to edit, the others to read. */
@@ -15,12 +15,11 @@ export function VariableText({ others }: { others: string }) {
   const lines = editor.text.split("\n").length
   return (
     <>
-      <Group title={t("vars.envGroup")}>
+      <Section title={t("vars.envGroup")}>
         <div className="flex flex-col gap-2 p-4">
           <Textarea
             ref={editor.textRef}
             mono
-            size="sm"
             aria-label={t("vars.dotenv")}
             aria-invalid={editor.blocked !== undefined}
             // The text of several containers does not say whose a line is.
@@ -43,13 +42,13 @@ export function VariableText({ others }: { others: string }) {
               </p>
             ))}
         </div>
-      </Group>
+      </Section>
       {others ? (
-        <Group title={t("vars.elsewhere")} action={<ShowSecrets />}>
+        <Section title={t("vars.elsewhere")} action={<ShowSecrets />}>
           <pre className="overflow-x-auto p-4 type-mono text-main" translate="no">
             {others}
           </pre>
-        </Group>
+        </Section>
       ) : null}
     </>
   )
@@ -63,20 +62,17 @@ function ShowSecrets() {
   const label = t(secrets.anyShown ? "vars.hideAll" : "vars.revealAll")
   return (
     <GateTip gate={readSecrets}>
-      <Button
-        variant="ghost"
-        size="xs"
-        className="-my-1"
+      <TitleAction
         disabled={secrets.pending}
         onClick={secrets.anyShown ? secrets.hideAll : secrets.showAll}
       >
         {secrets.anyShown ? (
-          <EyeSlashIcon aria-hidden="true" data-icon="inline-start" />
+          <EyeSlashIcon aria-hidden="true" className="size-3.5" />
         ) : (
-          <EyeIcon aria-hidden="true" data-icon="inline-start" />
+          <EyeIcon aria-hidden="true" className="size-3.5" />
         )}
         {label}
-      </Button>
+      </TitleAction>
     </GateTip>
   )
 }

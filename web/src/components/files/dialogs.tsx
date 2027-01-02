@@ -117,12 +117,11 @@ export function DeleteDialog({
       onClose={() => (busy ? undefined : onClose())}
       actions={
         <>
-          <Button variant="ghost" size="sm" disabled={busy} onClick={onClose}>
+          <Button variant="ghost" disabled={busy} onClick={onClose}>
             {t("plan.cancel")}
           </Button>
           <Button
             variant="destructive"
-            size="sm"
             disabled={busy || !counted.ready}
             onClick={() => void run()}
           >
@@ -151,14 +150,14 @@ export function TakenDialog({ question: { names, folder, answer } }: { question:
       onClose={() => answer(undefined)}
       actions={
         <>
-          <Button variant="ghost" size="sm" onClick={() => answer("skip")}>
+          <Button variant="ghost" onClick={() => answer("skip")}>
             {t("files.skip")}
           </Button>
-          <Button variant="secondary" size="sm" onClick={() => answer("both")}>
+          <Button variant="secondary" onClick={() => answer("both")}>
             {t("files.keepBoth")}
           </Button>
           {folder ? null : (
-            <Button variant="destructive" size="sm" onClick={() => answer("replace")}>
+            <Button variant="destructive" onClick={() => answer("replace")}>
               {t("files.replace")}
             </Button>
           )}
@@ -220,7 +219,7 @@ export function PreviewDialog({
           <DialogDescription>{t("files.about", about)}</DialogDescription>
         </DialogHeader>
         <DialogBody>
-          <div className="h-80 overflow-auto rounded-md border border-main bg-muted/30">
+          <div className="h-80 overflow-auto rounded-md border border-border bg-muted/30">
             {shows ? (
               <Contents name={entry.name} body={body}>
                 {(text) => (
@@ -240,16 +239,13 @@ export function PreviewDialog({
           {href ? (
             <Button
               variant="ghost"
-              size="sm"
               render={<a href={href} download={entry.name} aria-label={t("files.download")} />}
             >
               <DownloadIcon aria-hidden="true" />
               {t("files.download")}
             </Button>
           ) : null}
-          <Button size="sm" onClick={onOpen}>
-            {t("files.open")}
-          </Button>
+          <Button onClick={onOpen}>{t("files.open")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

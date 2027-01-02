@@ -41,7 +41,7 @@ import {
   serviceNameProblem,
   suggestedHost,
 } from "@/model/image-service"
-import { Card, CardRow, SectionLabel } from "@zeabur-oss/design-system/components/card"
+import { Card, CardRow } from "@zeabur-oss/design-system/components/card"
 import { Label } from "@zeabur-oss/design-system/components/label"
 import { Switch } from "@zeabur-oss/design-system/components/switch"
 import { providerState, type ProviderState } from "@/lib/status"
@@ -396,15 +396,15 @@ function Services({
   const allManaged = choices.managed.size === offered
   return (
     <div className="flex flex-col gap-2">
-      <SectionLabel className="mb-1">
+      <h3 className="type-body font-medium text-secondary">
         {t("add.composeServices", conversion.services.length)}
-      </SectionLabel>
+      </h3>
       {offered > 1 ? (
         <Toggle checked={allManaged} onChange={onAll}>
           {t("add.composeManagedAll", offered)}
         </Toggle>
       ) : null}
-      <Card variant="list">
+      <Card>
         {conversion.services.map((service) => (
           <ServiceRow
             key={service.name}
@@ -456,7 +456,6 @@ function ServiceRow({
   const runs = image !== "" && !managed
   return (
     <CardRow
-      align="start"
       label={
         <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
           <span className="type-mono" translate="no">
@@ -542,7 +541,7 @@ function Toggle({
   const id = useId()
   return (
     <span className="flex items-center gap-2">
-      <Switch id={id} size="sm" checked={checked} onCheckedChange={onChange} />
+      <Switch id={id} checked={checked} onCheckedChange={onChange} />
       <Label htmlFor={id}>{children}</Label>
     </span>
   )
@@ -567,7 +566,6 @@ function PublicDomain({
       </Toggle>
       {host === undefined ? null : (
         <TrimmedInput
-          size="sm"
           mono
           inputMode="url"
           aria-label={t("deploy.public")}

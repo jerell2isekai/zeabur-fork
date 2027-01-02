@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { useEffect, useRef, type ReactNode } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
 
 import { isUnread, shownData, type Schemas } from "@/api/client"
 import { s3DestinationsQuery } from "@/api/queries/backups"
@@ -115,7 +114,6 @@ function DestinationSelect({
       hint={found?.canUseKeys.denied ? t("s3d.denied", found.namespace) : copied}
     >
       <Select
-        size="sm"
         disabled={!usable && value === undefined}
         value={value ?? MANUAL}
         onValueChange={onValueChange}
@@ -189,10 +187,7 @@ export function S3Fields(props: S3FieldsProps) {
       />
       {known ? (
         <Collapsible>
-          <CollapsibleTrigger variant="disclosure">
-            <CaretRightIcon aria-hidden="true" />
-            {t("s3d.details")}
-          </CollapsibleTrigger>
+          <CollapsibleTrigger variant="disclosure">{t("s3d.details")}</CollapsibleTrigger>
           <CollapsibleContent>
             <div className="flex flex-col gap-4 pt-3">
               <LocationFields {...props} />
@@ -218,7 +213,6 @@ function LocationFields({
   const t = useT()
   const text = (key: Field, value: string) => (
     <Input
-      size="sm"
       mono
       value={target[key]}
       placeholder={value}
@@ -273,7 +267,6 @@ function KeyFields({
       </FormField>
       <FormField label={t("db.backup.secretKey")}>
         <Input
-          size="sm"
           mono
           type="password"
           value={target.secretKey}
@@ -302,7 +295,6 @@ export function BackupTimeField({
     <>
       <FormField label={t("db.backup.frequency")}>
         <Select
-          size="sm"
           value={value.weekly ? "weekly" : "daily"}
           onValueChange={(often) => set({ weekly: often === "weekly" })}
           items={[
@@ -314,7 +306,6 @@ export function BackupTimeField({
       {value.weekly ? (
         <FormField label={t("imageUpdates.day")}>
           <Select
-            size="sm"
             value={String(local.day)}
             onValueChange={(day) => set({ day: Number(day) })}
             items={[0, 1, 2, 3, 4, 5, 6].map((d) => ({
@@ -329,7 +320,6 @@ export function BackupTimeField({
         hint={t("backupTime.hint", zone, utcWords(t, value), clocksChange())}
       >
         <Input
-          size="sm"
           type="time"
           required
           value={clock(local.minute)}

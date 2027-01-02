@@ -174,7 +174,6 @@ function ProjectField({ choices, row, set }: Restoring) {
   return (
     <FormField label={t("clusterBackups.restoreFrom")}>
       <Select
-        size="sm"
         className="w-full"
         translate="no"
         value={row?.project ?? ""}
@@ -247,7 +246,6 @@ function PointField({
   return (
     <FormField label={t("restore.when")} errors={gone ? [t("clusterBackups.form.backupGone")] : []}>
       <Select
-        size="sm"
         className="w-full"
         value={backup}
         onValueChange={onPick}
@@ -286,7 +284,7 @@ function NotBack({ row, point }: { row: ProjectRow; point: Schemas.ProjectRestor
       {notes.map((note) => (
         <div
           key={note.title}
-          className="flex flex-col gap-1 rounded-md border border-main px-3 py-2.5 type-body"
+          className="flex flex-col gap-1 rounded-md border border-border px-3 py-2.5 type-body"
         >
           <span className="flex items-center gap-2 font-medium text-main">
             <StatusDot health="warn" />

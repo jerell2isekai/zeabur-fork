@@ -13,7 +13,7 @@ export function FilesFrame({
   children: ReactNode
 }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-main bg-card">
+    <div className="overflow-hidden rounded-lg border border-border bg-card">
       {toolbar}
       <div className="flex h-144">
         {sidebar}
@@ -26,4 +26,4 @@ export function FilesFrame({
   )
 }
 
-export const toolbarRow = "flex flex-wrap items-center gap-2 border-b border-main p-2"
+export const toolbarRow = "flex flex-wrap items-center gap-2 border-b border-border p-2"

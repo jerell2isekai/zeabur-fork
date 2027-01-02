@@ -44,7 +44,11 @@ export function ServerActions({
   const close = () => setOpen(undefined)
   return (
     <div className={cn("relative flex shrink-0 items-center", onPage && "gap-2")}>
-      <ServerTerminal server={node.name} compact={compact} variant={onPage ? "outline" : "ghost"} />
+      <ServerTerminal
+        server={node.name}
+        compact={compact}
+        variant={onPage ? "secondary" : "ghost"}
+      />
       {onPage ? <MaintainButton node={node} onOpen={setOpen} /> : null}
       <NodeMenu
         node={node}
@@ -69,7 +73,7 @@ function ServerYaml({ server, onClose }: { server: string; onClose: () => void }
       title={t("node.yamlOf", server)}
       onClose={onClose}
       footer={
-        <Button variant="outline" size="sm" onClick={onClose}>
+        <Button variant="secondary" onClick={onClose}>
           {t("common.close")}
         </Button>
       }

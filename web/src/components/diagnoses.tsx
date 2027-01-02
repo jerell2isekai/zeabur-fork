@@ -223,7 +223,6 @@ export function DiagnosisDrawer({
     <Drawer
       open
       onOpenChange={(open) => (open ? undefined : onClose())}
-      size="md"
       title={known ? t("failure.title") : write(about.d.cause)}
       closeLabel={t("common.close")}
     >
@@ -334,7 +333,7 @@ function CopyDiagnosis({
   ...look
 }: { d: Diagnosis; service: Service; project: string } & Pick<
   ComponentProps<typeof CopyText>,
-  "primary" | "size"
+  "primary"
 >) {
   const t = useT()
   const write = useSentence()
@@ -374,7 +373,7 @@ export function NextFix({
   if (d.portFix != null || route?.fix != null)
     return <PlannedFix d={d} project={project} service={service} route={route} look={nextStep} />
   if (fixLead(t, originOf(d).fixer))
-    return <CopyDiagnosis d={d} service={service} project={project} primary size="default" />
+    return <CopyDiagnosis d={d} service={service} project={project} primary />
   const action = diagnosisAction(d, logs)
   if (action.tab === "logs") return toLogs
   return (
@@ -459,14 +458,14 @@ function LogsAndTerminal({
       {logs ? (
         <Link
           {...serviceLink(project, service, { tab: "logs", pod })}
-          className={buttonVariants({ variant: "ghost", size: "sm" })}
+          className={buttonVariants({ variant: "ghost" })}
         >
           <FileTextIcon aria-hidden="true" data-icon="inline-start" />
           {t("tab.logs")}
         </Link>
       ) : null}
       {runs ? (
-        <Button variant="ghost" size="sm" onClick={() => open.service(project, service, pod)}>
+        <Button variant="ghost" onClick={() => open.service(project, service, pod)}>
           <TerminalWindowIcon aria-hidden="true" data-icon="inline-start" />
           {t("tab.terminal")}
         </Button>

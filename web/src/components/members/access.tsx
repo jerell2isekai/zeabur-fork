@@ -7,7 +7,6 @@ import { projectNamesQuery } from "@/api/queries/projects"
 import { FilterField } from "@/components/filter-field"
 import { useProjectMention } from "@/components/members/member-plan"
 import { Problem } from "@/components/problem"
-import { Sheet } from "@/components/section"
 import { useT } from "@/i18n"
 import {
   accessGains,
@@ -23,12 +22,13 @@ import {
   type ProjectRole,
 } from "@/model/members"
 import { projectTitle } from "@/model/project"
-import { Button } from "@zeabur-oss/design-system/components/button"
 import { Checkbox } from "@zeabur-oss/design-system/components/checkbox"
 import { Label } from "@zeabur-oss/design-system/components/label"
 import { RadioGroup, RadioOption } from "@zeabur-oss/design-system/components/radio"
 import { Select } from "@zeabur-oss/design-system/components/select"
 import { Skeleton } from "@zeabur-oss/design-system/components/skeleton"
+import { Card } from "@zeabur-oss/design-system/components/card"
+import { LinkButton } from "@/components/bits"
 
 export type Chosen = ReadonlyMap<string, ProjectRole>
 
@@ -182,7 +182,7 @@ export function ProjectPicker({
   const [query, setQuery] = useState("")
   const [first] = useState(() => new Set(chosen.keys()))
   const [others, setOthers] = useState(false)
-  if (projects.isPending) return <Skeleton variant="card" className="h-24" />
+  if (projects.isPending) return <Skeleton className="h-24" />
   if (isUnread(projects)) return <Problem error={projects.error} />
   const names = grantableProjects(projects.data.items, held, others)
   const title = (name: string) =>
@@ -216,7 +216,7 @@ export function ProjectPicker({
           ) : null}
           <ul
             aria-label={t("roles.projects")}
-            className="max-h-96 divide-y divide-v2-border overflow-y-auto rounded-xl border border-v2-border bg-card"
+            className="max-h-96 divide-y divide-rule overflow-y-auto rounded-lg border border-border bg-card"
           >
             {shown.length === 0 ? (
               <li className="px-4 py-3 text-secondary">{t("roles.noMatch")}</li>
@@ -227,7 +227,6 @@ export function ProjectPicker({
                     <ProjectLabel name={name} title={title(name)} />
                   </span>
                   <Select
-                    size="sm"
                     className="w-28 shrink-0"
                     items={[{ value: NO_ACCESS, label: t("roles.noAccess") }, ...roles]}
                     value={chosen.get(name) ?? NO_ACCESS}
@@ -255,9 +254,9 @@ function ShowOthers({ hidden, onShow }: { hidden: number; onShow: () => void }) 
   const t = useT()
   if (hidden === 0) return null
   return (
-    <Button variant="link" size="xs" className="self-start" onClick={onShow}>
+    <LinkButton className="self-start" onClick={onShow}>
       {t("roles.showOthers", hidden)}
-    </Button>
+    </LinkButton>
   )
 }
 
@@ -339,8 +338,8 @@ export function ProjectRoles({ projects }: { projects: readonly ProjectGrant[] }
   const t = useT()
   const title = useProjectTitle()
   return (
-    <Sheet>
-      <ul className="divide-y divide-v2-border">
+    <Card>
+      <ul className="divide-y divide-rule">
         {projects.map(({ project, role }) => (
           <li key={project} className="flex min-h-11 items-center gap-3 px-4 py-1.5">
             <span className="flex min-w-0 flex-1">
@@ -350,6 +349,6 @@ export function ProjectRoles({ projects }: { projects: readonly ProjectGrant[] }
           </li>
         ))}
       </ul>
-    </Sheet>
+    </Card>
   )
 }

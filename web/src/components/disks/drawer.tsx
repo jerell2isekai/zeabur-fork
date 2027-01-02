@@ -43,7 +43,7 @@ export function DiskView({ onClose, ...shown }: Shown & { onClose: () => void })
       onClose={onClose}
       footer={
         <div className="flex justify-end">
-          <Button variant="ghost" size="sm" onClick={onClose}>
+          <Button variant="ghost" onClick={onClose}>
             {t("common.close")}
           </Button>
         </div>
@@ -113,22 +113,17 @@ export function DiskEdit({
               <Kept disk={disk} />
             </Advanced>
             {onUnmount || onDelete ? (
-              <div className="flex flex-col gap-3 border-t border-v2-border pt-4 type-body">
+              <div className="flex flex-col gap-3 border-t border-border pt-4 type-body">
                 {onUnmount ? (
                   <Leave hint={t("storage.unmountHint")}>
-                    <Button type="button" variant="outline" size="sm" onClick={onUnmount}>
+                    <Button type="button" variant="secondary" onClick={onUnmount}>
                       {t("storage.unmount")}
                     </Button>
                   </Leave>
                 ) : null}
                 {onDelete ? (
                   <Leave hint={deleteHint(t, disk.storageClass?.reclaimPolicy)}>
-                    <Button
-                      type="button"
-                      variant="secondary-destructive"
-                      size="sm"
-                      onClick={onDelete}
-                    >
+                    <Button type="button" variant="secondary-destructive" onClick={onDelete}>
                       {t("disk.delete")}
                     </Button>
                   </Leave>

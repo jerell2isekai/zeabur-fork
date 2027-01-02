@@ -23,7 +23,7 @@ export function ServerSettings({ node, servers }: { node: NodeView; servers: Nod
   const labels = Object.entries(node.labels).map(([key, value]) => labelText(key, value))
   return (
     <Section id="server-settings" title={t("server.settings")}>
-      <Card variant="list">
+      <Card>
         <SettingRow label={t("reserve.who")} hint={<Who node={node} />}>
           {change ? (
             <SettingButton

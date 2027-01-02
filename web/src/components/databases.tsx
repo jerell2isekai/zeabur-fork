@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
 import { databasesQuery } from "@/api/queries/databases"
-import { StatusPill } from "@/components/status"
+import { StatusText } from "@/components/status"
 import { useT } from "@/i18n"
 import { Tooltip } from "@zeabur-oss/design-system/components/tooltip"
 import { engineVersion } from "@/model/database-parts"
@@ -13,11 +13,11 @@ export function DatabaseState({ database }: { database: DatabaseSummary }) {
   const t = useT()
   const word = t(dbWord(database.status))
   return (
-    <StatusPill health={database.status.health} size="sm">
+    <StatusText health={database.status.health}>
       {database.status.word === "ready" || database.members <= 1
         ? word
         : `${word}${t("common.sep")}${t("db.membersReady", database.ready, database.members)}`}
-    </StatusPill>
+    </StatusText>
   )
 }
 

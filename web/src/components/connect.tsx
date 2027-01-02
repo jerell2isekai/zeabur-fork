@@ -124,7 +124,6 @@ function EngineOption({
     return (
       <FormField label={t("connect.bucket")}>
         <Select
-          size="sm"
           value={bucketOf(database, choice) ?? ""}
           translate="no"
           onValueChange={(bucket) => onChange({ ...choice, bucket })}
@@ -176,7 +175,7 @@ function ConnectFields({
           ) : (
             <ul
               aria-labelledby={`${id}-services`}
-              className="max-h-56 divide-y divide-main overflow-y-auto rounded-lg border border-main"
+              className="max-h-56 divide-y divide-rule overflow-y-auto rounded-lg border border-border"
             >
               {targets.map((s) => {
                 const key = keyOf(s)
@@ -283,7 +282,6 @@ export function ConnectionVariables({
         }
       >
         <TrimmedInput
-          size="sm"
           mono
           value={name}
           autoComplete="off"
@@ -417,7 +415,6 @@ function DatabaseField({
       ) : (
         <FormField label={t("connect.database")}>
           <Select
-            size="sm"
             value={database ? storeKey(database) : ""}
             translate="no"
             onValueChange={(key) => {

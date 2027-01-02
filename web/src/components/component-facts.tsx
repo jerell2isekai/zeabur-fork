@@ -2,12 +2,14 @@
 import type { Schemas } from "@/api/client"
 import { Permissions } from "@/components/component-notices"
 import { DocsLink } from "@/components/docs-link"
-import { Entry, Fact, Facts, Sheet } from "@/components/section"
+import { Entry } from "@/components/section"
 import { useT } from "@/i18n"
 import { useQuantityFormat } from "@/lib/quantity"
 import { type ComponentEntry, notHere } from "@/model/component-list"
 import { valueIn } from "@/model/component-settings"
 import { updateOf } from "@/model/component-state"
+import { Card } from "@zeabur-oss/design-system/components/card"
+import { Facts, Fact } from "@zeabur-oss/design-system/components/facts"
 
 const sources = {
   k3s: "cluster.sourceK3s",
@@ -31,7 +33,7 @@ export function ComponentFacts({
   const { component, installed } = entry
   const installation = installed?.installation
   return (
-    <Sheet>
+    <Card>
       <Facts>
         {installation ? <InstallationFacts installation={installation} /> : null}
         {component.memory ? (
@@ -56,7 +58,7 @@ export function ComponentFacts({
           }),
         )}
         {warnings.some((w) => w.type === "privileged" && w.component === component.id) ? null : (
-          <Fact label={t("components.detail.permissions")} tall>
+          <Fact label={t("components.detail.permissions")}>
             <Permissions component={component} />
           </Fact>
         )}
@@ -70,7 +72,7 @@ export function ComponentFacts({
         ) : null}
         {installation ? <Evidence entry={entry} /> : null}
       </Facts>
-    </Sheet>
+    </Card>
   )
 }
 
@@ -160,7 +162,7 @@ export function ManagedElsewhere({ installation }: { installation: Schemas.Insta
       ? t("components.notOurs")
       : t("components.byHelm", managedBy ?? t(sources[source]))
   return (
-    <Sheet>
+    <Card>
       <Entry
         health="idle"
         title={title}
@@ -178,6 +180,6 @@ export function ManagedElsewhere({ installation }: { installation: Schemas.Insta
             : t("components.helmNext")}
         </p>
       </Entry>
-    </Sheet>
+    </Card>
   )
 }

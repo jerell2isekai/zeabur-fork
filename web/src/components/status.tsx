@@ -56,44 +56,52 @@ function useStatusFacts() {
 
 export function StatusPill({
   health,
-  size = "md",
   dot = true,
   className,
   children,
 }: {
   health: Health
-  size?: "sm" | "md"
   dot?: boolean
   className?: string
   children: ReactNode
 }) {
   return (
-    <Badge variant={health} size={size === "md" ? "lg" : "sm"} className={className}>
+    <Badge variant={health} className={className}>
       {dot ? <StatusDot health={health} /> : null}
       {children}
     </Badge>
   )
 }
 
+/** The state in a table's row: a dot and its word. */
+export function StatusText({ health, children }: { health: Health; children: ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-2 type-body text-main">
+      <StatusDot health={health} />
+      <span>{children}</span>
+    </span>
+  )
+}
+
 export function ServiceStatus({
   status,
-  size = "md",
   counts = false,
   swap = false,
+  inTable = false,
   className,
 }: {
   status: Status
-  size?: "sm" | "md"
   counts?: boolean
   /** Fades in a new word or count; for one service's own status, not rows that poll. */
   swap?: boolean
+  inTable?: boolean
   className?: string
 }) {
   const word = useStatusWord()
   const facts = useStatusFacts()(status.reason, status.pod)
   const count = `${status.ready}/${status.desired}`
   return (
-    <FactsPill health={status.health} size={size} facts={facts} className={className}>
+    <FactsPill health={status.health} facts={facts} inTable={inTable} className={className}>
       {swap ? <SwapText>{word(status)}</SwapText> : word(status)}
       {counts && status.desired !== undefined && status.ready !== undefined ? (
         <span className="opacity-70">
@@ -106,24 +114,29 @@ export function ServiceStatus({
 
 function FactsPill({
   health,
-  size,
-  dot,
   facts,
+  inTable,
   className,
   children,
 }: {
   health: Health
-  size?: "sm" | "md"
-  dot?: boolean
   facts?: string
+  inTable: boolean
   className?: string
   children: ReactNode
 }) {
   const t = useT()
-  const pill = (
-    <StatusPill health={health} size={size} dot={dot} className={className}>
+  const words = (
+    <>
       {children}
       {facts ? <span className="sr-only">{`${t("common.sep")}${facts}`}</span> : null}
+    </>
+  )
+  const pill = inTable ? (
+    <StatusText health={health}>{words}</StatusText>
+  ) : (
+    <StatusPill health={health} className={className}>
+      {words}
     </StatusPill>
   )
   if (!facts) return pill

@@ -164,7 +164,9 @@ test("unread runs are missing from the choice and recent activity", async ({ pag
     }
   })
   await page.goto(url)
-  await expect(page.locator("#recent")).toContainText("list buildruns.builder.zeabur.com")
+  await expect(page.getByRole("region", { name: "Recent history" })).toContainText(
+    "list buildruns.builder.zeabur.com",
+  )
   await (await openMore(page)).getByRole("menuitem", { name: "Build again" }).click()
   const dialog = page.getByRole("dialog")
   await expect(dialog).toContainText("list buildruns.builder.zeabur.com")
@@ -204,7 +206,9 @@ test("a release keeps its commit when the source changes", async ({ page }) => {
     }),
   )
   await page.goto(url)
-  await expect(page.locator("#recent")).toContainText("Deployed abcdef0")
+  await expect(page.getByRole("region", { name: "Recent history" })).toContainText(
+    "Deployed abcdef0",
+  )
   await page.goto(url + "?tab=deployments")
   await expect(page.getByRole("region", { name: "Deployments" })).toContainText("abcdef0")
 })

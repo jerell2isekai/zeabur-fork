@@ -21,7 +21,6 @@ import { useLinkShown, useNewLink } from "@/components/members/link"
 import { MemberPlan, useMemberPlan } from "@/components/members/member-plan"
 import { ReviewFooter } from "@/components/plan/plan-drawer"
 import { Problem } from "@/components/problem"
-import { Sheet } from "@/components/section"
 import { useT } from "@/i18n"
 import {
   accessChanged,
@@ -34,6 +33,7 @@ import {
   type Member,
 } from "@/model/members"
 import { Button } from "@zeabur-oss/design-system/components/button"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 const open: Gate = { open: true }
 
@@ -129,10 +129,10 @@ function Remove({
   const [asking, setAsking] = useState(false)
   const name = memberName(member)
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-v2-border pt-4 text-sm">
+    <div className="flex items-center justify-between gap-3 border-t border-border pt-4 text-sm">
       <p className="text-secondary">{t("remove.stays")}</p>
       <GateTip gate={manage}>
-        <Button size="sm" variant="secondary-destructive" onClick={() => setAsking(true)}>
+        <Button variant="secondary-destructive" onClick={() => setAsking(true)}>
           {t("members.remove")}
         </Button>
       </GateTip>
@@ -222,7 +222,7 @@ function SignIn({
       {member.disabled ? (
         <p className="type-body text-secondary">{t("members.disabledHint")}</p>
       ) : null}
-      <Sheet>
+      <Card>
         <SignInWays member={member} />
         {ways === 0 && links.length === 0 ? <SignInRow title={t("members.notSetUp")} /> : null}
         {links.map((invitation) => (
@@ -238,7 +238,7 @@ function SignIn({
         {member.you || (ways === 0 && member.sessions === 0) ? null : (
           <Reset member={member} ready={ready} manage={manage} onLink={onLink} />
         )}
-      </Sheet>
+      </Card>
       <LinksUnavailable links={setupLinks} />
       <LastSignIn member={member} />
     </section>
@@ -297,8 +297,7 @@ function NewLink({
     >
       <GateTip gate={member.you ? open : manage}>
         <Button
-          size="sm"
-          variant="outline"
+          variant="secondary"
           disabled={!ready}
           loading={create.isPending}
           onClick={() => create.mutate(member.username)}
@@ -335,12 +334,7 @@ function Reset({
   return (
     <SignInRow title={t("members.lost")} about={t("members.lostHint")}>
       <GateTip gate={manage}>
-        <Button
-          size="sm"
-          variant="secondary-destructive"
-          disabled={!ready}
-          onClick={() => setAsking(true)}
-        >
+        <Button variant="secondary-destructive" disabled={!ready} onClick={() => setAsking(true)}>
           {t("reset.action")}
         </Button>
       </GateTip>

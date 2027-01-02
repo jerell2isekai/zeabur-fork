@@ -112,8 +112,8 @@ function Facts({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section aria-label={title} className="flex flex-col gap-3">
       <h3 className="type-body font-medium text-main">{title}</h3>
-      <Card variant="list">
-        <div className="divide-y divide-v2-border">{children}</div>
+      <Card>
+        <div className="divide-y divide-rule">{children}</div>
       </Card>
     </section>
   )

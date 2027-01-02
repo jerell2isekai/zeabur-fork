@@ -7,7 +7,6 @@ import { toProblem, isUnread, shownData, type Schemas } from "@/api/client"
 import { clusterDisksQuery } from "@/api/queries/storage"
 import { nodesQuery } from "@/api/queries/nodes"
 import { projectsQuery } from "@/api/queries/projects"
-import { GroupRow } from "@/components/group"
 import { LoadingRows } from "@/components/page"
 import { Problem } from "@/components/problem"
 import { UnreadKinds } from "@/components/refused"
@@ -28,6 +27,8 @@ import { ClusterFrame } from "@/routes/cluster/frame"
 import { DiskList } from "@/components/disks/list"
 import { DiskResults } from "@/components/disks/results"
 import type { ClusterDisksSearch } from "@/routes/search"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Section as PageSection } from "@zeabur-oss/design-system/components/section"
 
 /** More projects than this fold. */
 const PROJECTS = 10
@@ -123,12 +124,17 @@ function DiskTable({
   const measurable = disks.filter(({ disk }) => !disk.unlimited).map(({ disk }) => disk.fill)
   const usage = read.usageError ? { error: read.usageError } : { items: [] }
   return (
-    <section aria-labelledby="disk-all" className="flex min-w-0 flex-col gap-3">
-      <DiskFilters
-        servers={servers}
-        withoutPod={podsRead(disks) ? disks.filter(withoutPod).length : undefined}
-        search={search}
-      />
+    <PageSection
+      id="disk-all"
+      title={t("disk.cluster.all")}
+      action={
+        <DiskFilters
+          servers={servers}
+          withoutPod={podsRead(disks) ? disks.filter(withoutPod).length : undefined}
+          search={search}
+        />
+      }
+    >
       <Unread read={read} />
       <DiskResults
         total={disks.length}
@@ -161,7 +167,7 @@ function DiskTable({
           onClose={() => setSelected({ ...selected, open: false })}
         />
       ) : null}
-    </section>
+    </PageSection>
   )
 }
 
@@ -194,7 +200,8 @@ function ByProject() {
         <Section id="disk-projects" title={t("disk.cluster.byProject")}>
           <FoldedRows items={projects} limit={PROJECTS} keyOf={(project) => project.name}>
             {(project) => (
-              <GroupRow
+              <ListRow
+                as="div"
                 title={
                   <Link
                     to="/projects/$project/data"

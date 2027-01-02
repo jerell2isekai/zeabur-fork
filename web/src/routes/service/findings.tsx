@@ -119,7 +119,7 @@ function NoChecks() {
   const t = useT()
   return (
     <EmptyPage icon={ShieldCheckIcon} title={t("findings.absent")}>
-      <Link to="/cluster/security" className={buttonVariants({ variant: "outline", size: "sm" })}>
+      <Link to="/cluster/security" className={buttonVariants({ variant: "secondary" })}>
         {t("findings.install")}
       </Link>
     </EmptyPage>
@@ -230,7 +230,7 @@ function Behaviors({ alerts, full }: { alerts: Alert[]; full?: boolean }) {
             health={behaviorHealth(alert.severity)}
             title={<Behavior rule={alert.rule} />}
             action={
-              <Button variant="outline" size="sm" onClick={() => setOpened(alert)}>
+              <Button variant="secondary" onClick={() => setOpened(alert)}>
                 {t("components.view")}
               </Button>
             }
@@ -254,7 +254,7 @@ function Behaviors({ alerts, full }: { alerts: Alert[]; full?: boolean }) {
 }
 
 const Note = ({ children }: { children: ReactNode }) => (
-  <p className="px-5 py-3 type-meta text-secondary">{children}</p>
+  <p className="px-4 py-3 type-meta text-secondary">{children}</p>
 )
 
 /** `several`: more than one container of the service has a finding, so each row names its own. */
@@ -300,9 +300,8 @@ function Vulnerabilities({
   return (
     <Section id="vulnerabilities" title={t("vuln.label")}>
       {choice ? (
-        <div className="px-5 py-3">
+        <div className="px-4 py-3">
           <ToggleGroup
-            variant="segmented"
             aria-label={t("vuln.label")}
             value={[all ? "all" : "fixable"]}
             onValueChange={([next]) => setAll(next === "all")}

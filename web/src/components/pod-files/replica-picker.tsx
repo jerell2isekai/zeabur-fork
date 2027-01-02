@@ -36,7 +36,6 @@ export function ReplicaPicker({
             render={
               <Button
                 variant="ghost"
-                size="sm"
                 className="@2xl:justify-start"
                 aria-label={pod ? `${t("files.replica")} ${pod.name}` : undefined}
                 title={pod?.name}
@@ -89,7 +88,6 @@ function ContainerSelect({
   const t = useT()
   return (
     <Select
-      size="sm"
       value={container ?? ""}
       items={[
         ...(container ? [] : [{ value: "", label: t("files.chooseContainer") }]),

@@ -8,7 +8,6 @@ import { Ago } from "@/components/bits"
 import { FormField } from "@/components/form-field"
 import type { Gate } from "@/components/gate"
 import { DestinationPicker } from "@/components/s3-fields"
-import { Fact, Facts, Sheet } from "@/components/section"
 import { StatusPill } from "@/components/status"
 import { useT } from "@/i18n"
 import {
@@ -23,6 +22,8 @@ import { formBox, useCheckedForm } from "@/routes/cluster/backup-form"
 import { CaField } from "@/routes/cluster/s3-destinations"
 import { FormButtons } from "@/routes/cluster/section"
 import { Alert, AlertDescription } from "@zeabur-oss/design-system/components/alert"
+import { Card } from "@zeabur-oss/design-system/components/card"
+import { Facts, Fact } from "@zeabur-oss/design-system/components/facts"
 
 type Request = Schemas.BackupsPlanRequest
 
@@ -36,7 +37,7 @@ export function LocationView({
   const t = useT()
   return (
     <>
-      <Sheet>
+      <Card>
         <Facts>
           <Fact label={t("clusterBackups.bucket")}>
             <span className="min-w-0 truncate type-mono" translate="no">
@@ -64,7 +65,7 @@ export function LocationView({
           <CaFrom name={location.caCertRef} />
           <KeysFrom name={keysFrom} />
         </Facts>
-      </Sheet>
+      </Card>
       <LocationNotes location={location} />
     </>
   )
@@ -73,11 +74,7 @@ export function LocationView({
 export function LocationState({ location }: { location: Schemas.VeleroLocation }) {
   const t = useT()
   const badge = locationBadge(t, location)
-  return (
-    <StatusPill health={badge.health} size="sm">
-      {badge.label}
-    </StatusPill>
-  )
+  return <StatusPill health={badge.health}>{badge.label}</StatusPill>
 }
 
 function CaFrom({ name }: { name?: string | null }) {

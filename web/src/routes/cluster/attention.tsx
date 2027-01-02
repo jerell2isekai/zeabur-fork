@@ -92,7 +92,7 @@ export function componentsBehind(
           }))
         : undefined,
     link: (
-      <Link to="/cluster/components" className={buttonVariants({ variant: "outline", size: "sm" })}>
+      <Link to="/cluster/components" className={buttonVariants({ variant: "secondary" })}>
         {t("settings.components")}
       </Link>
     ),

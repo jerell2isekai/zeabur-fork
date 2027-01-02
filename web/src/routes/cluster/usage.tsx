@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import { useState, type ReactNode } from "react"
 import CaretDownIcon from "~icons/ph/caret-down"
-import CaretRightIcon from "~icons/ph/caret-right"
 
 import { isUnread, shownData } from "@/api/client"
 import { clusterUsageQuery } from "@/api/queries/cluster"
@@ -11,7 +10,7 @@ import { projectQuery } from "@/api/queries/projects"
 import { usageQuery } from "@/api/queries/usage"
 import { Segmented } from "@/components/bits"
 import { LoadingRows } from "@/components/page"
-import { FoldedRows, Sheet } from "@/components/section"
+import { FoldedRows } from "@/components/section"
 import { StatusDot } from "@/components/status"
 import { useT } from "@/i18n"
 import { serviceLink } from "@/lib/place"
@@ -42,6 +41,7 @@ import { Tooltip } from "@zeabur-oss/design-system/components/tooltip"
 import { SegmentedBar } from "@zeabur-oss/design-system/components/segmented-bar"
 import { podsOf } from "@/lib/amount"
 import { providerState, resourceOf, unreadError } from "@/lib/status"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 const ROWS_SHOWN = 8
 const SERVICES_SHOWN = 5
@@ -112,7 +112,7 @@ function Usage({ data, resource }: { data: ClusterUsage; resource: Resource }) {
   const known = data.items.some((i) => i.adopted !== undefined)
   return (
     <div className="@container flex flex-col gap-3">
-      <Sheet>
+      <Card>
         {parts.projects.length > 0 ? (
           <FoldedRows items={parts.projects} limit={ROWS_SHOWN} keyOf={(item) => item.namespace}>
             {(item) => <ProjectRow item={item} scale={scale} />}
@@ -142,7 +142,7 @@ function Usage({ data, resource }: { data: ClusterUsage; resource: Resource }) {
             quiet
           />
         )}
-      </Sheet>
+      </Card>
       <Notes data={data} />
     </div>
   )
@@ -211,7 +211,7 @@ function Row({
       <SegmentedBar value={share} warning={2} severe={2} label={details} />
     )
   return (
-    <div className="grid grid-cols-usage-phone items-center gap-x-3 gap-y-2 px-5 py-3 @2xl:grid-cols-usage">
+    <div className="grid grid-cols-usage-phone items-center gap-x-3 gap-y-2 px-4 py-3 @2xl:grid-cols-usage">
       <div className="flex min-w-0 flex-col">
         {name}
         {note ? <span className="type-meta text-secondary">{note}</span> : null}
@@ -240,7 +240,6 @@ function Row({
 function More({ label }: { label: string }) {
   return (
     <CollapsibleTrigger variant="disclosure" className="hit-area">
-      <CaretRightIcon aria-hidden="true" />
       <span className="sr-only">{label}</span>
     </CollapsibleTrigger>
   )
@@ -268,7 +267,7 @@ function ProjectRow({ item, scale }: { item: NamespaceUsage; scale: Scale }) {
         trigger={<More label={t("clusterUsage.servicesOf", shownName(item))} />}
       />
       <CollapsibleContent>
-        <div className="px-5 pb-3">
+        <div className="px-4 pb-3">
           <Services project={item.namespace} resource={scale.resource} />
         </div>
       </CollapsibleContent>
@@ -302,7 +301,7 @@ function NamespacesRow({
         }
       />
       <CollapsibleContent>
-        <ul aria-label={name} className="mx-5 mb-3 flex flex-col rounded-lg bg-plane px-4 py-1">
+        <ul aria-label={name} className="mx-4 mb-3 flex flex-col rounded-lg bg-plane px-4 py-1">
           {items.map((item) => (
             <li
               key={item.namespace}
@@ -435,7 +434,7 @@ function MoreServices({
   if (count <= SERVICES_SHOWN) return null
   return (
     <div>
-      <Button variant="ghost" size="sm" onClick={onToggle} aria-expanded={all}>
+      <Button variant="ghost" onClick={onToggle} aria-expanded={all}>
         <CaretDownIcon aria-hidden="true" data-icon="inline-start" />
         {all ? t("cluster.fewer") : t("cluster.more", count - SERVICES_SHOWN)}
       </Button>

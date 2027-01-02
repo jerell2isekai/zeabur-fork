@@ -1834,6 +1834,8 @@ export const zhTW: Messages = {
     kept ? "刪除磁碟後，資料仍會保留。" : "刪除磁碟時，資料也會刪除。",
 
   "palette.title": "指令面板",
+  "shell.openFailed": "無法開啟，請重新載入頁面再試一次。",
+  "shell.reload": "重新載入",
   "palette.search": "前往專案、服務、副本或網域",
   "palette.recent": "最近",
   "palette.actions": "動作",

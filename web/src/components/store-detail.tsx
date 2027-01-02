@@ -1,42 +1,32 @@
 // Parts of the pages of what an operator runs: databases and object storage.
 import { type ReactNode } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
 
 import { EventList } from "@/components/events"
 import { useT } from "@/i18n"
 import { isWarning, type Event } from "@/model/service"
-import { Container } from "@zeabur-oss/design-system/components/container"
+import { Section } from "@/components/section"
+import { More } from "@/components/bits"
 
 export function Warnings({ events, onEvents }: { events: Event[]; onEvents: () => void }) {
   const t = useT()
   const warnings = events.filter(isWarning)
   if (warnings.length === 0) return null
   return (
-    <Container
+    <Section
       title={t("overview.warnings")}
-      titleAction={
-        <button
-          type="button"
-          onClick={onEvents}
-          className="flex items-center gap-0.5 rounded text-xs font-medium text-secondary hover:text-main"
-        >
-          {t("common.all")}
-          <CaretRightIcon className="size-3.5" aria-hidden="true" />
-        </button>
-      }
-      variant="list"
+      action={<More onClick={onEvents}>{t("common.all")}</More>}
     >
       <div className="px-4">
         <EventList events={warnings} limit={3} compact plain />
       </div>
-    </Container>
+    </Section>
   )
 }
 
 /** Rows in a card, labels and values at the summary card's facts' x. */
 export function CardRows({ children }: { children: ReactNode }) {
   return (
-    <dl className="flex flex-col divide-y divide-main rounded-lg border border-main bg-card">
+    <dl className="flex flex-col divide-y divide-rule rounded-lg border border-border bg-card">
       {children}
     </dl>
   )

@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router"
 import ArrowLeftIcon from "~icons/ph/arrow-left"
 import ArrowRightIcon from "~icons/ph/arrow-right"
 
-import { Group } from "@/components/group"
 import { FactValue, OverviewFact } from "@/components/overview-card"
 import { ServiceIcon } from "@/components/service-icon"
 import { StatusDot, useStatusWord } from "@/components/status"
@@ -14,6 +13,7 @@ import { edgesOf, isDomainEdge, neighboursOf, otherEnd, type Edge } from "@/mode
 import { edgeText } from "@/model/evidence"
 import { needsAttention, serviceId, statusOf, type Project, type Service } from "@/model/service"
 import { buttonVariants } from "@zeabur-oss/design-system/components/button"
+import { Section } from "@/components/section"
 
 const SHOWN = 4
 
@@ -156,7 +156,7 @@ export function RelatedServices({
           <Link
             {...serviceLink(project, reader, { tab: "variables" })}
             aria-label={t("connections.variablesOf", reader.name)}
-            className={buttonVariants({ variant: "ghost", size: "sm" })}
+            className={buttonVariants({ variant: "ghost" })}
           >
             {t("connections.variables")}
           </Link>
@@ -165,9 +165,9 @@ export function RelatedServices({
     )
   }
   return (
-    <Group id="related" title={t("connections.title")}>
+    <Section id="related" title={t("connections.title")}>
       {downstream.map((edge) => row(edge, "out"))}
       {upstream.map((edge) => row(edge, "in"))}
-    </Group>
+    </Section>
   )
 }

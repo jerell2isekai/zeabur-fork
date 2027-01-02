@@ -146,19 +146,18 @@ function PlanFooter({
       onReplan={() => void plan.refetch()}
       back={
         onBack ? (
-          <Button variant="outline" size="sm" onClick={onBack}>
+          <Button variant="secondary" onClick={onBack}>
             <CaretLeftIcon aria-hidden="true" data-icon="inline-start" />
             {t("plan.back")}
           </Button>
         ) : (
-          <Button variant="ghost" size="sm" onClick={onClose}>
+          <Button variant="ghost" onClick={onClose}>
             {t("plan.cancel")}
           </Button>
         )
       }
     >
       <Button
-        size="sm"
         variant={destructive ? "destructive" : "default"}
         disabled={!ready || writesShown(plan).length === 0}
         loading={applying}

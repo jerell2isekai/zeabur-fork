@@ -45,7 +45,7 @@ export function DeletionRows({
   )
   if (rows.length + backed.length === 0) return null
   return (
-    <dl className="flex flex-col divide-y divide-main">
+    <dl className="flex flex-col divide-y divide-rule">
       {rows.map(({ row, said }) => (
         <Row key={row} icon={icons[row]} label={t(`deletionRow.${row}`)}>
           {said}
@@ -58,7 +58,7 @@ export function DeletionRows({
           label={t("deletionRow.backup")}
           action={
             first ? (
-              <Button variant="outline" size="xs" onClick={first.onClick}>
+              <Button variant="secondary" onClick={first.onClick}>
                 {first.label}
               </Button>
             ) : null

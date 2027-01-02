@@ -25,7 +25,7 @@ export function RequestHead({ dated }: { dated: boolean }) {
       aria-hidden="true"
       className={cn(
         grid(dated),
-        "sticky top-0 z-1 border-b border-main bg-card py-2 text-xs text-secondary",
+        "sticky top-0 z-1 border-b border-border bg-card py-2 text-xs text-secondary",
       )}
     >
       <span />
@@ -117,7 +117,7 @@ function Details({ id, request }: { id: string; request: ServiceRequest }) {
   return (
     <div
       id={id}
-      className="flex flex-col gap-4 border-t border-main bg-surface-page px-3 py-4 sm:pl-9.5"
+      className="flex flex-col gap-4 border-t border-border bg-surface-page px-3 py-4 sm:pl-9.5"
     >
       <p className="font-mono text-xs break-all text-main select-all" translate="no">
         {request.host}
@@ -148,7 +148,7 @@ function Details({ id, request }: { id: string; request: ServiceRequest }) {
             ...search,
             request: { startedAt, endedAt, status: status ?? undefined, method, path },
           })}
-          className={buttonVariants({ variant: "outline", size: "sm" })}
+          className={buttonVariants({ variant: "secondary" })}
         >
           {t("requests.seeLogs")}
         </Link>

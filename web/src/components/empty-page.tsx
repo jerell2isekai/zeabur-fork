@@ -33,10 +33,10 @@ export function EmptyPage({
       role={role}
       className={cn(
         "flex w-full min-w-0 flex-col items-center justify-center gap-4 px-6 py-12 text-center",
-        framed ? "h-full flex-1" : "rounded-xl border border-v2-border bg-card",
+        framed ? "h-full flex-1" : "rounded-lg border border-border bg-card",
       )}
     >
-      <span className="flex size-10 items-center justify-center rounded-lg border border-v2-border text-secondary">
+      <span className="flex size-10 items-center justify-center rounded-lg border border-border text-secondary">
         <Glyph aria-hidden="true" className="size-5" />
       </span>
       <div className="flex max-w-105 min-w-0 flex-col gap-1.5 text-balance">
@@ -73,7 +73,7 @@ export function NothingFound({
       text={searched ? t("common.searchedFor", searched) : undefined}
       framed={framed}
     >
-      <Button variant="outline" size="sm" onClick={onClear}>
+      <Button variant="secondary" onClick={onClear}>
         {clear ?? t("common.clearSearch")}
       </Button>
     </EmptyPage>

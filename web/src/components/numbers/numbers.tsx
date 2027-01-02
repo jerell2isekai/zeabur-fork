@@ -52,18 +52,18 @@ export function NumbersBlock({
   return (
     <section
       aria-label={t("numbers.title")}
-      className="@container min-w-0 overflow-hidden rounded-lg border border-main bg-card"
+      className="@container min-w-0 overflow-hidden rounded-lg border border-border bg-card"
     >
       <div
         role="region"
         aria-label={t("overview.status")}
         aria-live="polite"
-        className="divide-y divide-main border-b border-main empty:hidden"
+        className="divide-y divide-rule border-b border-border empty:hidden"
       >
         {children}
       </div>
       {places.length === 0 ? null : (
-        <ul className={cn("grid divide-x divide-main", columns[places.length])}>
+        <ul className={cn("grid divide-x divide-rule", columns[places.length])}>
           {places.map((figure, i) => (
             <Place
               // A number never changes its place.
@@ -82,9 +82,9 @@ export function NumbersBlock({
         </ul>
       )}
       {open ? (
-        <div className="px-5 pt-3 pb-3">{open.chart}</div>
+        <div className="px-4 pt-3 pb-3">{open.chart}</div>
       ) : room ? (
-        <div className="px-5 pt-3 pb-3">
+        <div className="px-4 pt-3 pb-3">
           <ChartRoom />
         </div>
       ) : null}
@@ -117,8 +117,8 @@ function Place({
   return (
     <li
       className={cn(
-        "relative flex min-w-0 flex-col items-start px-3 py-3 @md:px-5 @md:py-3.5",
-        lined && !open && "border-b border-main",
+        "relative flex min-w-0 flex-col items-start px-4 py-3 @md:py-3.5",
+        lined && !open && "border-b border-border",
         marked && "before:absolute before:inset-x-0 before:top-0 before:h-0.5",
         failing ? "before:bg-fail" : "before:bg-progress",
       )}
@@ -158,7 +158,7 @@ const Select = ({
     aria-pressed={open}
     aria-label={label}
     onClick={onSelect}
-    className={cn("absolute inset-0 focus-inset", !open && "hover:bg-v2-surface-hover")}
+    className={cn("absolute inset-0 focus-inset", !open && "hover:bg-hover")}
   />
 )
 
@@ -224,7 +224,7 @@ export function NoticeRow({
   children: ReactNode
 }) {
   return (
-    <div className="flex min-w-0 items-center justify-between gap-4 px-5 py-2.5">
+    <div className="flex min-w-0 items-center justify-between gap-4 px-4 py-2.5">
       <div className="relative min-w-0 pl-4 text-sm text-main">
         <span className="absolute top-0 left-0 flex h-5 items-center">{dot}</span>
         <span className="font-medium break-words">{children}</span>

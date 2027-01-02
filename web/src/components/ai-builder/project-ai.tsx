@@ -60,8 +60,7 @@ export function SetUpAi({
     <>
       <Button
         type="button"
-        size="sm"
-        variant={primary ? "default" : "outline"}
+        variant={primary ? "default" : "secondary"}
         onClick={() => setOpen(true)}
       >
         {children}
@@ -87,7 +86,7 @@ export function AiOff({ project, ai }: { project: string; ai: ProjectAi }) {
   const off = useAiOff(project, ai)
   if (!off) return null
   return (
-    <Card variant="list">
+    <Card>
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 type-body">
         <p className="min-w-0 text-secondary">{off}</p>
         {ai.settings ? (

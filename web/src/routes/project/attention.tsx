@@ -208,7 +208,7 @@ function Attention({ className, ...props }: Props & Checked & Backups) {
           <SuspectRow key={suspect.key} project={project} suspect={suspect} services={services} />
         ))}
       </Rows>
-      <ul className="divide-y divide-v2-border empty:hidden">
+      <ul className="divide-y divide-rule empty:hidden">
         {broken.map((row) => (
           <GapRow key={row.rule} row={row} project={project} editable={editable} health="warn" />
         ))}
@@ -251,7 +251,7 @@ function Rows({
   const shown = all || problems.length <= limit + 1 ? problems : problems.slice(0, limit)
   return (
     <>
-      <ul className="divide-y divide-v2-border empty:hidden">
+      <ul className="divide-y divide-rule empty:hidden">
         {children}
         {shown.map((problem) =>
           problem.project ? (
@@ -273,7 +273,7 @@ function Rows({
               to="/projects/$project/data"
               params={{ project }}
               search={{ tab: "backups" }}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
+              className={buttonVariants({ variant: "secondary" })}
             >
               {t("project.viewBackups")}
             </Link>
@@ -282,7 +282,7 @@ function Rows({
       </ul>
       {shown.length < problems.length || all ? (
         <div className="px-2 py-1.5">
-          <Button variant="ghost" size="xs" onClick={() => setAll(!all)}>
+          <Button variant="ghost" onClick={() => setAll(!all)}>
             {all ? t("services.showFewer") : t("services.showAll", problems.length)}
           </Button>
         </div>
@@ -304,7 +304,7 @@ function Suggestions({ project, rows }: { project: string; rows: SuggestionRow[]
       <Link
         to="/projects/$project/suggestions"
         params={{ project }}
-        className={buttonVariants({ variant: "ghost", size: "sm" })}
+        className={buttonVariants({ variant: "ghost" })}
       >
         {t("project.viewSuggestions")}
       </Link>

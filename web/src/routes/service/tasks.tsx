@@ -173,7 +173,6 @@ function ScheduleTaskDrawer({
           errors={shown(problems.schedule)}
         >
           <Input
-            size="sm"
             mono
             value={schedule}
             autoComplete="off"
@@ -182,7 +181,6 @@ function ScheduleTaskDrawer({
         </FormField>
         <FormField label={t("tasks.zone")} hint={t("tasks.zoneHint")}>
           <Input
-            size="sm"
             mono
             value={zone}
             placeholder="Etc/UTC"
@@ -191,7 +189,7 @@ function ScheduleTaskDrawer({
           />
         </FormField>
         <FormField label={t("tasks.name")} errors={shown(problems.name)}>
-          <TrimmedInput size="sm" mono value={name} autoComplete="off" onValue={setName} />
+          <TrimmedInput mono value={name} autoComplete="off" onValue={setName} />
         </FormField>
         <ContainerField containers={containers} value={container} onChange={setContainer} />
         <RunFields
@@ -373,7 +371,6 @@ function ScheduleFields({
         errors={shown(problems.schedule)}
       >
         <Input
-          size="sm"
           mono
           value={values.schedule}
           autoComplete="off"
@@ -382,7 +379,6 @@ function ScheduleFields({
       </FormField>
       <FormField label={t("tasks.zone")} hint={t("tasks.zoneHint")}>
         <Input
-          size="sm"
           mono
           value={values.zone}
           placeholder="Etc/UTC"
@@ -423,7 +419,6 @@ function RunFields({
   const keep = (key: "keepSucceeded" | "keepFailed") => (
     <FormField label={t(`tasks.${key}`)} errors={shown(problems[key])}>
       <TrimmedInput
-        size="sm"
         inputMode="numeric"
         value={values[key]}
         onValue={(value) => onChange(key, value)}
@@ -434,7 +429,6 @@ function RunFields({
     <>
       <FormField label={t("tasks.overlap")}>
         <Select
-          size="sm"
           value={values.concurrency}
           onValueChange={(value) => onChange("concurrency", value)}
           items={(["forbid", "allow", "replace"] as const).map((value) => ({

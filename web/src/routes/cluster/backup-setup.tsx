@@ -26,7 +26,7 @@ export function TurnOn({
   const time = form.time && localWords(t, form.time, utc ? 0 : browserOffset())
   return (
     <Card>
-      <section aria-label={t("clusterBackups.setup.title")} className="flex flex-col gap-5 p-5">
+      <section aria-label={t("clusterBackups.setup.title")} className="flex flex-col gap-5 p-4">
         <div className="flex flex-col gap-1">
           <h2 className="type-heading text-main">{t("clusterBackups.setup.title")}</h2>
           <p className="type-body text-secondary">{t("clusterBackups.setup.body")}</p>
@@ -37,12 +37,12 @@ export function TurnOn({
           gate={gate}
           onReview={onTurnOn}
           footer={
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-main pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
               <span className="type-body text-secondary">
                 {t("clusterBackups.setup.installs", time ?? "", form.keepDays)}
               </span>
               <GateTip gate={gate}>
-                <Button type="submit" size="sm" disabled={!velero}>
+                <Button type="submit" disabled={!velero}>
                   {t("clusterBackups.setup.title")}
                 </Button>
               </GateTip>

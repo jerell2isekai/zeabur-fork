@@ -151,7 +151,7 @@ export function StorageRows({ project, service }: { project: string; service: Se
         />
       ))}
       {volumes.missing && unmeasured ? (
-        <div className="px-5 py-3">
+        <div className="px-4 py-3">
           <VolumeUseMissing reason={volumes.missing} />
         </div>
       ) : null}
@@ -308,7 +308,7 @@ function DiskRow(props: DiskRowProps) {
       }
     >
       {row.removed ? (
-        <Button variant="ghost" size="sm" onClick={onUndo}>
+        <Button variant="ghost" onClick={onUndo}>
           {t("vars.undo")}
         </Button>
       ) : (
@@ -358,9 +358,7 @@ function DiskLines({ row, mount, disk }: { row: VolumeRow; mount: Mount; disk: D
       <DraftLine row={row} />
       <span>{t("disk.about", about)}</span>
       {mount.status && mount.status !== "Bound" ? (
-        <StatusPill health="warn" size="sm">
-          {phaseWord(mount.status, t)}
-        </StatusPill>
+        <StatusPill health="warn">{phaseWord(mount.status, t)}</StatusPill>
       ) : null}
       {missing ? <span className="text-warn-strong">{missing}</span> : null}
       {note ? (

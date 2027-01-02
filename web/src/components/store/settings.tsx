@@ -7,6 +7,7 @@ import { useState } from "react"
 
 import { volumesQuery } from "@/api/queries/storage"
 import { AmountInput } from "@/components/amount-input"
+import { LinkButton } from "@/components/bits"
 import { placeWords, useRoom } from "@/components/disks/words"
 import { FormField } from "@/components/form-field"
 import { GateNote, type Gate } from "@/components/gate"
@@ -19,7 +20,6 @@ import {
   SettingDrawer,
   SettingRow,
   SettingRows,
-  SettingsGroup,
   useReadOnly,
 } from "@/components/setting-rows"
 import { kindWord, useGrowth, useStorage } from "@/components/storage-class"
@@ -32,6 +32,7 @@ import { ownedDisk } from "@/model/project-disks"
 import type { StorageClass } from "@/model/storage"
 import { Button } from "@zeabur-oss/design-system/components/button"
 import { DraftBar } from "@zeabur-oss/design-system/components/draft-bar"
+import { Section } from "@/components/section"
 
 /** Several settings edited together: none is edited once all are back to what they were. */
 export function useEdits<Values extends object>(now: Values) {
@@ -99,7 +100,7 @@ export function DiskGroup({
   const reason = fixed ?? (growth.fixed ? growth.description : undefined)
   const lines = [t("disk.about", said), reason, note].filter(Boolean)
   return (
-    <SettingsGroup title={t("disk.title")}>
+    <Section title={t("disk.title")}>
       <SettingRows id="storage">
         <SettingRow
           label={t("disk.fact.room")}
@@ -134,7 +135,7 @@ export function DiskGroup({
           onClose={() => setOpen(false)}
         />
       ) : null}
-    </SettingsGroup>
+    </Section>
   )
 }
 
@@ -209,7 +210,7 @@ export function NameAndDeletion({
   const readOnly = useReadOnly()
   const deletes = remove !== undefined && !readOnly
   return (
-    <SettingsGroup title={t(deletes ? "settings.group.nameAndDelete" : "settings.group.name")}>
+    <Section title={t(deletes ? "settings.group.nameAndDelete" : "settings.group.name")}>
       <SettingRows id="display-name">
         <NameRow renaming={renaming} value={name} onChange={onName} />
       </SettingRows>
@@ -221,12 +222,12 @@ export function NameAndDeletion({
       {children}
       {deletes ? (
         <SettingRow label={remove.label} hint={remove.hint}>
-          <Button variant="secondary-destructive" size="sm" onClick={remove.onDelete}>
+          <Button variant="secondary-destructive" onClick={remove.onDelete}>
             {remove.label}
           </Button>
         </SettingRow>
       ) : null}
-    </SettingsGroup>
+    </Section>
   )
 }
 
@@ -265,19 +266,19 @@ export function EditBar({
             {alone ? null : t("common.list", said)}
             <span className="block whitespace-normal">
               {effect}{" "}
-              <Button variant="link" size="xs" onClick={() => onApply(true)}>
+              <LinkButton className="text-xs" onClick={() => onApply(true)}>
                 {t("refused.details")}
-              </Button>
+              </LinkButton>
             </span>
           </>
         }
         blocked={blocked}
         actions={
           <>
-            <Button variant="ghost" size="sm" onClick={onDiscard}>
+            <Button variant="ghost" onClick={onDiscard}>
               {t("draft.discard")}
             </Button>
-            <Button size="sm" onClick={() => onApply()} disabled={blocked !== undefined}>
+            <Button onClick={() => onApply()} disabled={blocked !== undefined}>
               {t("plan.apply")}
             </Button>
           </>

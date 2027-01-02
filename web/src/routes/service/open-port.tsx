@@ -44,7 +44,6 @@ function ExternalPortField({
       errors={invalid ? [t("add.problem.port.invalid")] : []}
     >
       <Input
-        size="sm"
         mono
         inputMode="numeric"
         autoComplete="off"
@@ -122,13 +121,7 @@ export default function OpenPortDrawer({
         ) : (
           <>
             <FormField label={t("ports.port")}>
-              <Select
-                size="sm"
-                translate="no"
-                value={chosen}
-                onValueChange={setChosen}
-                items={choices}
-              />
+              <Select translate="no" value={chosen} onValueChange={setChosen} items={choices} />
             </FormField>
             <ExternalPortField
               value={externalText}

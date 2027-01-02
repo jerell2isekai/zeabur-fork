@@ -90,13 +90,13 @@ export function KindsPage() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <PageColumn gap="sm" className="mt-4 mb-4 md:mt-6">
+      <PageColumn className="mt-6 mb-4">
         <Back link={{ to: "/projects/$project/objects", params: { project } }}>
           {t("objects.back")}
         </Back>
         <PageHeader title={t("objects.all")} actions={<CreateObject project={project} />} />
       </PageColumn>
-      <PageColumn gap="sm" className="mb-8 min-h-0 flex-1">
+      <PageColumn className="mb-8 min-h-0 flex-1">
         {base.isPending ? (
           <LoadingRows label={t("common.loading")} rows={8} />
         ) : isUnread(base) ? (
@@ -227,7 +227,7 @@ function ObjectList({
       ) : (
         <div
           ref={scroller}
-          className="min-h-96 flex-1 overflow-y-auto rounded-xl border border-v2-border bg-card"
+          className="min-h-96 flex-1 overflow-y-auto rounded-lg border border-border bg-card"
           role="list"
           aria-label={t("project.entry.objects")}
         >
@@ -346,7 +346,7 @@ function ObjectToolbar({
         ) : null}
         <Button
           variant="ghost"
-          size="icon-sm"
+          icon
           onClick={onRefresh}
           disabled={refreshing}
           aria-busy={refreshing}

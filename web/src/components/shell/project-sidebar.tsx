@@ -191,7 +191,7 @@ function AboutProject({ project }: { project: string }) {
   return (
     <>
       {outside && !outside.system ? (
-        <Badge variant="outline">{t("projects.notAdded")}</Badge>
+        <Badge variant="neutral">{t("projects.notAdded")}</Badge>
       ) : null}
       {description ? (
         <p className="truncate text-xs text-tertiary" title={description}>
@@ -427,7 +427,7 @@ function GroupMenu({ group, children }: { group: ListedGroup; children: React.Re
       <Button
         className="absolute top-1 right-1"
         variant="ghost"
-        size="icon-xs"
+        icon
         aria-haspopup="menu"
         aria-label={t("notify.more", group.name ?? t("project.ungrouped"))}
         onClick={menu.button}

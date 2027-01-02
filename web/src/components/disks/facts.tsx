@@ -35,7 +35,7 @@ export function DiskFacts({
   const { room, health, detail, note } = useRoom()(disk)
   const replicas = disk.claims.length
   return (
-    <dl className="divide-y divide-v2-border border-y border-v2-border type-body">
+    <dl className="divide-y divide-rule border-y border-border type-body">
       <Fact label={t("disk.fact.room")}>
         <span className="flex items-baseline gap-2">
           <StatusDot health={health} className="shrink-0" />

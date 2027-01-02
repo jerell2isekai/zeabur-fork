@@ -240,7 +240,6 @@ function OwnDomains({
       <div>
         <Button
           type="button"
-          size="sm"
           variant="ghost"
           onClick={() => setRows((list) => [...list, newRow()])}
         >
@@ -315,11 +314,7 @@ function NumberedDomain({ index }: { index: number }) {
   return (
     <span className="flex items-center gap-2">
       {t("domains.suffix", index + 1)}
-      {index === 0 ? (
-        <Badge size="sm" variant="outline">
-          {t("domains.default")}
-        </Badge>
-      ) : null}
+      {index === 0 ? <Badge variant="neutral">{t("domains.default")}</Badge> : null}
     </span>
   )
 }

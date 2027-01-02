@@ -10,7 +10,7 @@ import { projectsUsageQuery } from "@/api/queries/projects"
 import { OpenComponentButton } from "@/components/component-installs"
 import { NothingFound } from "@/components/empty-page"
 import { FilterField } from "@/components/filter-field"
-import { ColumnNames, Sheet } from "@/components/section"
+import { ColumnNames } from "@/components/section"
 import { ProjectGlyph } from "@/components/shell/project-glyph"
 import { StatusDot } from "@/components/status"
 import { useI18n, useT, type Translate } from "@/i18n"
@@ -42,8 +42,9 @@ import {
 } from "@zeabur-oss/design-system/components/segmented-bar"
 import { Select } from "@zeabur-oss/design-system/components/select"
 import { Skeleton } from "@zeabur-oss/design-system/components/skeleton"
-import { Tabs, TabsList, TabsTrigger } from "@zeabur-oss/design-system/components/tabs"
 import { Tooltip } from "@zeabur-oss/design-system/components/tooltip"
+import { Card } from "@zeabur-oss/design-system/components/card"
+import { Segmented } from "@/components/bits"
 
 type ProjectItem = Schemas.ProjectSummary
 type Resource = "cpu" | "memory"
@@ -133,7 +134,7 @@ function Address({ domain }: { domain: Schemas.ProjectDomain }) {
 export function Tile({ project }: { project: ProjectItem }) {
   const [first = ""] = projectTitle(project, project.name)
   return (
-    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-v2-border bg-v2-surface-hover text-sm font-medium text-main">
+    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-hover text-sm font-medium text-main">
       {project.icon ? (
         <ProjectGlyph icon={project.icon} className="text-main" />
       ) : (
@@ -156,7 +157,7 @@ function Identity({ project }: { project: ProjectItem }) {
         <Link
           to="/projects/$project"
           params={{ project: project.name }}
-          className="truncate text-sm font-medium text-main outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring"
+          className="truncate text-sm font-medium text-main outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring"
           translate="no"
         >
           {projectTitle(project, project.name)}
@@ -285,7 +286,7 @@ function UseFact({
 function ProjectCard({ project, usage }: { project: ProjectItem; usage?: Usage }) {
   const t = useT()
   return (
-    <div className="relative flex h-full min-w-0 flex-col justify-between gap-5 rounded-xl border border-v2-border bg-card p-4 transition-colors hover:border-foreground/25">
+    <div className="relative flex h-full min-w-0 flex-col justify-between gap-5 rounded-lg border border-border bg-card p-4 transition-colors hover:border-foreground/25">
       <Identity project={project} />
       <dl className="flex flex-col gap-2.5 type-body">
         <Fact label={t("projects.state")}>
@@ -343,7 +344,7 @@ function ProjectRow({ project, usage }: { project: ProjectItem; usage?: Usage })
   return (
     <li
       className={cn(
-        "relative grid grid-cols-project-phone items-center gap-x-2 gap-y-2 px-4 py-3 type-body hover:bg-v2-surface-hover @2xl:gap-x-6",
+        "relative grid grid-cols-project-phone items-center gap-x-2 gap-y-2 px-4 py-3 type-body hover:bg-hover @2xl:gap-x-6",
         usage ? "@2xl:grid-cols-project" : "@2xl:grid-cols-project-plain",
       )}
     >
@@ -384,7 +385,7 @@ function ProjectRows({
 }) {
   const t = useT()
   return (
-    <Sheet>
+    <Card>
       <ColumnNames
         className={cn(
           "hidden px-4 @2xl:grid",
@@ -401,12 +402,12 @@ function ProjectRows({
         ) : null}
         <span className="text-right">{t("projects.lastChange")}</span>
       </ColumnNames>
-      <ul aria-label={label} className="divide-y divide-v2-border">
+      <ul aria-label={label} className="divide-y divide-rule">
         {projects.map((project) => (
           <ProjectRow key={project.name} project={project} usage={usage} />
         ))}
       </ul>
-    </Sheet>
+    </Card>
   )
 }
 
@@ -414,16 +415,31 @@ function ProjectViewSwitch() {
   const t = useT()
   const list = projectsAsList.useValue()
   return (
-    <Tabs value={list ? "list" : "grid"} onValueChange={(v) => projectsAsList.set(v === "list")}>
-      <TabsList aria-label={t("projects.view")}>
-        <TabsTrigger value="grid" aria-label={t("projects.viewGrid")}>
-          <SquaresFourIcon aria-hidden="true" />
-        </TabsTrigger>
-        <TabsTrigger value="list" aria-label={t("projects.viewList")}>
-          <ListBulletsIcon aria-hidden="true" />
-        </TabsTrigger>
-      </TabsList>
-    </Tabs>
+    <Segmented
+      label={t("projects.view")}
+      value={list ? "list" : "grid"}
+      onChange={(next) => projectsAsList.set(next === "list")}
+      options={[
+        {
+          value: "grid",
+          label: (
+            <>
+              <SquaresFourIcon aria-hidden="true" />
+              <span className="sr-only">{t("projects.viewGrid")}</span>
+            </>
+          ),
+        },
+        {
+          value: "list",
+          label: (
+            <>
+              <ListBulletsIcon aria-hidden="true" />
+              <span className="sr-only">{t("projects.viewList")}</span>
+            </>
+          ),
+        },
+      ]}
+    />
   )
 }
 

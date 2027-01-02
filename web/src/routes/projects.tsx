@@ -47,7 +47,7 @@ export function ProjectsPage() {
   const adopted = items.filter((p) => p.adopted)
 
   return (
-    <PageColumn gap="lg" className="mt-6 mb-12 md:mt-8">
+    <PageColumn className="mt-6 mb-12 md:mt-8">
       <PageHeader
         title={t("projects.title")}
         actions={
@@ -57,7 +57,7 @@ export function ProjectsPage() {
         }
       />
       {projects.isPending ? (
-        <Skeleton variant="card" className="h-50" />
+        <Skeleton className="h-50" />
       ) : isUnread(projects) ? (
         isStatus(projects.error, 403) ? (
           <EmptyPage

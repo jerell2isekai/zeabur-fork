@@ -48,13 +48,13 @@ export function BlockAttacks({ installed }: { installed: boolean | undefined }) 
   return (
     <Section id="crowdsec" title={t("crowdsec.title")}>
       {isUnread(read) ? (
-        <div className="px-5 py-4">
+        <div className="px-4 py-4">
           <Problem error={read.error} />
         </div>
       ) : read.data ? (
         <State state={read.data} />
       ) : (
-        <div className="px-5 py-4">
+        <div className="px-4 py-4">
           <LoadingRows label={t("common.loading")} rows={2} />
         </div>
       )}
@@ -72,7 +72,7 @@ function State({ state }: { state: Schemas.CrowdSec }) {
       {standing === "works" ? null : <StandingRow standing={standing} state={state} />}
       {state.decisions ? <Decisions {...state.decisions} canRead={canRead} /> : null}
       {canRead && lines > 0 ? (
-        <p className="px-5 py-3 type-meta text-secondary">
+        <p className="px-4 py-3 type-meta text-secondary">
           {t("crowdsec.visits", new Intl.NumberFormat(locale).format(lines))}
         </p>
       ) : null}
@@ -109,7 +109,7 @@ function StandingRow({
       title={t(`crowdsec.${standing}`)}
       action={
         waiting.includes(standing) || standing === "notUnderstood" ? null : (
-          <Button variant="outline" size="sm" onClick={() => open("crowdsec")}>
+          <Button variant="secondary" onClick={() => open("crowdsec")}>
             {t("crowdsec.open")}
           </Button>
         )
@@ -131,9 +131,8 @@ function Decisions({ blocked, attacks, more, canRead }: Schemas.Decisions & { ca
   const [latest, setLatest] = useState(false)
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
         <ToggleGroup
-          variant="segmented"
           aria-label={t("crowdsec.title")}
           value={[latest ? "latest" : "blocked"]}
           onValueChange={([next]) => setLatest(next === "latest")}
@@ -187,7 +186,7 @@ function Blocked({
   return (
     <>
       {blocked.length === 0 ? (
-        <EmptyLine className="px-5">{t("crowdsec.none")}</EmptyLine>
+        <EmptyLine className="px-4">{t("crowdsec.none")}</EmptyLine>
       ) : shown.length === 0 ? (
         // As tall as its content: it would fill the sheet and push the last row out.
         <div>
@@ -201,7 +200,7 @@ function Blocked({
       ) : (
         <FoldedRows items={shown} limit={FEW} keyOf={({ address }) => address}>
           {({ address, scenarios, until, country: code }) => (
-            <div className="flex min-h-14 items-center gap-3 px-5 py-2.5 type-body">
+            <div className="flex min-h-14 items-center gap-3 px-4 py-2.5 type-body">
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="flex flex-wrap items-baseline gap-x-2">
                   <span className="type-mono break-all text-main" translate="no">
@@ -217,8 +216,7 @@ function Blocked({
                 </span>
               </div>
               <Button
-                variant="outline"
-                size="sm"
+                variant="secondary"
                 aria-label={t("crowdsec.allowTitle", address)}
                 onClick={() => setAllowing(address)}
               >
@@ -228,7 +226,7 @@ function Blocked({
           )}
         </FoldedRows>
       )}
-      {more ? <p className="px-5 py-3 type-meta text-secondary">{t("crowdsec.more")}</p> : null}
+      {more ? <p className="px-4 py-3 type-meta text-secondary">{t("crowdsec.more")}</p> : null}
       {allowing ? <Allow address={allowing} onClose={() => setAllowing(undefined)} /> : null}
     </>
   )
@@ -272,7 +270,6 @@ function Allow({ address, onClose }: { address: string; onClose: () => void }) {
           <div className="flex flex-col gap-5">
             <FormField label={t("crowdsec.allowFor")}>
               <Select
-                size="sm"
                 className="w-full"
                 value={time}
                 onValueChange={setTime}
@@ -281,7 +278,6 @@ function Allow({ address, onClose }: { address: string; onClose: () => void }) {
             </FormField>
             <FormField label={t("crowdsec.comment")} hint={t("crowdsec.commentHint")}>
               <TrimmedInput
-                size="sm"
                 value={comment}
                 maxLength={60}
                 autoComplete="off"
@@ -292,10 +288,10 @@ function Allow({ address, onClose }: { address: string; onClose: () => void }) {
           </div>
         </DialogBody>
         <DialogFooter>
-          <Button variant="ghost" size="sm" onClick={onClose}>
+          <Button variant="ghost" onClick={onClose}>
             {t("plan.cancel")}
           </Button>
-          <Button size="sm" loading={allow.isPending} onClick={() => allow.mutate()}>
+          <Button loading={allow.isPending} onClick={() => allow.mutate()}>
             {t("crowdsec.unblock")}
           </Button>
         </DialogFooter>
@@ -309,14 +305,14 @@ function Attacks({ attacks, canRead }: { attacks: Schemas.SeenAttack[]; canRead:
   const reasonText = useReason()
   if (attacks.length === 0) {
     const none = canRead ? "crowdsec.noAttacks" : "crowdsec.notReading"
-    return <EmptyLine className="px-5">{t(none)}</EmptyLine>
+    return <EmptyLine className="px-4">{t(none)}</EmptyLine>
   }
   return (
-    <ul className="divide-y divide-v2-border">
+    <ul className="divide-y divide-rule">
       {attacks.map(({ address, scenario, at }, index) => (
         // CrowdSec reports the same address and scenario more than once.
         // oxlint-disable-next-line react/no-array-index-key -- the list only changes whole
-        <li key={index} className="flex min-h-14 items-center gap-3 px-5 py-2.5 type-body">
+        <li key={index} className="flex min-h-14 items-center gap-3 px-4 py-2.5 type-body">
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="type-mono break-all text-main" translate="no">
               {address}

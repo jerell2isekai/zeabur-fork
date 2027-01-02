@@ -94,12 +94,7 @@ function ImagePortOffer({
       </span>
       {ports.map((p) => (
         <Managed key={p} tool={managed} gate={gate}>
-          <Button
-            variant="outline"
-            size="xs"
-            disabled={managed !== undefined}
-            onClick={() => onPick(p)}
-          >
+          <Button variant="secondary" disabled={managed !== undefined} onClick={() => onPick(p)}>
             {t("net.addImagePort", p)}
           </Button>
         </Managed>
@@ -152,7 +147,6 @@ function PrivateAddressFields({
         <div className="flex flex-wrap items-end gap-2">
           <FormField label={t("net.privatePort")} className="w-28">
             <TrimmedInput
-              size="sm"
               mono
               inputMode="numeric"
               placeholder="8080"
@@ -161,7 +155,7 @@ function PrivateAddressFields({
             />
           </FormField>
           <Managed tool={managed} gate={gate}>
-            <Button type="submit" size="xs" disabled={!valid || managed !== undefined}>
+            <Button type="submit" disabled={!valid || managed !== undefined}>
               {t("net.addPrivate")}
             </Button>
           </Managed>

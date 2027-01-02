@@ -1,6 +1,6 @@
 // The fields of the form that says who can use a server.
 import type { Schemas } from "@/api/client"
-import { FoldedNames, FoldedRows, Sheet } from "@/components/section"
+import { FoldedNames, FoldedRows } from "@/components/section"
 import { useT, type Translate } from "@/i18n"
 import { kindName } from "@/i18n/kind-name"
 import {
@@ -29,6 +29,7 @@ import {
   ComboboxList,
 } from "@zeabur-oss/design-system/components/combobox"
 import { RadioGroup, RadioOption } from "@zeabur-oss/design-system/components/radio"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 type Service = Schemas.ReservationService
 interface FormProps {
@@ -148,7 +149,6 @@ export function Services({ services, form, onChange }: FormProps & { services: S
             <Button
               type="button"
               variant="ghost"
-              size="xs"
               disabled={ticked === choosable.length}
               onClick={() => onChange(allowAll(services, form, true))}
             >
@@ -157,7 +157,6 @@ export function Services({ services, form, onChange }: FormProps & { services: S
             <Button
               type="button"
               variant="ghost"
-              size="xs"
               disabled={ticked === 0}
               onClick={() => onChange(allowAll(services, form, false))}
             >
@@ -169,7 +168,7 @@ export function Services({ services, form, onChange }: FormProps & { services: S
       {more.length > 0 ? (
         <AddService services={more} onAdd={(s) => onChange(add(form, s.workload))} />
       ) : null}
-      <Sheet>
+      <Card>
         {rows.length > 0 ? (
           <FoldedRows
             items={rows}
@@ -185,9 +184,9 @@ export function Services({ services, form, onChange }: FormProps & { services: S
             )}
           </FoldedRows>
         ) : (
-          <p className="px-5 py-4 type-body text-secondary">{t("reserve.services.none")}</p>
+          <p className="px-4 py-4 type-body text-secondary">{t("reserve.services.none")}</p>
         )}
-      </Sheet>
+      </Card>
     </section>
   )
 }
@@ -220,7 +219,7 @@ function ServiceRow({
   const id = `reserve-${workloadKey(workload)}`
   const fixed = fixedText(t, service)
   return (
-    <div className="flex items-start gap-3 px-5 py-3">
+    <div className="flex items-start gap-3 px-4 py-3">
       <span className="flex h-5 items-center">
         <Checkbox
           id={id}
@@ -260,7 +259,6 @@ function AddService({
       itemToStringLabel={({ workload: w }: Service) => `${w.name} ${w.namespace}`}
     >
       <ComboboxInput
-        size="sm"
         aria-label={t("reserve.add")}
         placeholder={t("reserve.add")}
         spellCheck={false}

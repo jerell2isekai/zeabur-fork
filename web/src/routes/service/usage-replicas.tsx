@@ -49,7 +49,7 @@ export function ReplicaTable({
           </th>
         </tr>
       </thead>
-      <tbody className="divide-y">
+      <tbody className="divide-y divide-rule">
         {rows.map(({ row, notes }) => (
           <tr key={row.pod.name}>
             <td
@@ -110,7 +110,7 @@ function Cell({
         {text ?? <span className="text-muted-foreground">—</span>}
       </span>
       <span className="min-w-0 flex-1 max-sm:hidden">
-        <UsageBar used={value} request={request} limit={limit} label={label} size="sm" />
+        <UsageBar used={value} request={request} limit={limit} label={label} />
       </span>
     </span>
   )

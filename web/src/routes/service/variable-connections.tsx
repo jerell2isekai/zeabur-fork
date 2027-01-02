@@ -14,15 +14,15 @@ export function ConnectButton({ gate, onClick }: { gate: Gate; onClick: () => vo
   return (
     <>
       <GateTip gate={gate} className="max-sm:hidden">
-        <Button variant="outline" size="sm" className="max-sm:hidden" onClick={onClick}>
+        <Button variant="secondary" className="max-sm:hidden" onClick={onClick}>
           <PlugsConnectedIcon aria-hidden="true" data-icon="inline-start" />
           {t("connect.addToService")}
         </Button>
       </GateTip>
       <GateTip gate={gate} className="sm:hidden">
         <Button
-          variant="outline"
-          size="icon-sm"
+          variant="secondary"
+          icon
           className="sm:hidden"
           aria-label={t("connect.addToService")}
           onClick={onClick}

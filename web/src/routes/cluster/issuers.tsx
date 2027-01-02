@@ -5,7 +5,6 @@ import { Link } from "@tanstack/react-router"
 import type { Schemas } from "@/api/client"
 import { clusterIssuersQuery } from "@/api/queries/settings"
 import { DocsLink } from "@/components/docs-link"
-import { GroupRow } from "@/components/group"
 import { FormDrawer } from "@/components/plan/plan-drawer"
 import { Unusable } from "@/components/refused"
 import { StatusDot } from "@/components/status"
@@ -16,6 +15,7 @@ import { SettingLine, useUnread } from "@/routes/cluster/setting-row"
 import { Badge } from "@zeabur-oss/design-system/components/badge"
 import { Button, buttonVariants } from "@zeabur-oss/design-system/components/button"
 import { Card } from "@zeabur-oss/design-system/components/card"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
 
 type Data = Schemas.ClusterIssuers
 type Issuer = Schemas.IssuerView
@@ -48,10 +48,7 @@ export function Certificates() {
         now={t("clusterSettings.https.notInstalled")}
         health="warn"
       >
-        <Link
-          to="/cluster/components"
-          className={buttonVariants({ size: "sm", variant: "outline" })}
-        >
+        <Link to="/cluster/components" className={buttonVariants({ variant: "secondary" })}>
           {t("issuers.install")}
         </Link>
       </SettingLine>
@@ -82,14 +79,14 @@ function Issuers({ data, onClose }: { data: Data; onClose: () => void }) {
       title={t("clusterSettings.https")}
       onClose={onClose}
       footer={
-        <Button size="sm" variant="outline" onClick={onClose}>
+        <Button variant="secondary" onClick={onClose}>
           {t("common.close")}
         </Button>
       }
     >
       <div className="flex flex-col gap-4">
         {data.issuers.length > 0 ? (
-          <Card variant="list">
+          <Card>
             {data.issuers.map((issuer) => (
               <IssuerRow key={issuer.name} issuer={issuer} usual={issuer.name === data.default} />
             ))}
@@ -115,24 +112,17 @@ function IssuerRow({ issuer, usual }: { issuer: Issuer; usual: boolean }) {
   const solvers = issuer.solvers.map(solverLabel).join(", ")
   const signs = issuer.wildcards ? t("issuers.wildcards") : t("issuers.noWildcard")
   return (
-    <GroupRow
-      lead={<StatusDot health={issuer.health} />}
+    <ListRow
+      as="div"
+      leading={<StatusDot health={issuer.health} />}
       title={
         <span className="flex flex-wrap items-center gap-2">
           <span translate="no">{issuer.name}</span>
-          {usual ? (
-            <Badge size="sm" variant="outline">
-              {t("issuers.default")}
-            </Badge>
-          ) : null}
-          {issuer.staging ? (
-            <Badge size="sm" variant="warn">
-              {t("issuers.staging")}
-            </Badge>
-          ) : null}
+          {usual ? <Badge variant="neutral">{t("issuers.default")}</Badge> : null}
+          {issuer.staging ? <Badge variant="warn">{t("issuers.staging")}</Badge> : null}
         </span>
       }
-      sub={
+      description={
         <span className="wrap-anywhere">
           {solvers ? `${signs}${t("common.sep")}${solvers}` : signs}
           {issuer.health !== "ok" && ready?.message ? (

@@ -140,7 +140,6 @@ function NextSteps({
       {created.length > 0 ? (
         <Button
           variant="ghost"
-          size="sm"
           onClick={() => {
             onClose()
             fallback.open(project, {
@@ -154,7 +153,6 @@ function NextSteps({
       ) : null}
       {next === "review" ? (
         <Button
-          size="sm"
           onClick={() => {
             onClose()
             reviewAgain(confirmed, ending)
@@ -163,13 +161,9 @@ function NextSteps({
           {t("plan.replan")}
         </Button>
       ) : next === "send" ? (
-        <Button size="sm" onClick={() => goOn(ending)}>
-          {t("effects.apply")}
-        </Button>
+        <Button onClick={() => goOn(ending)}>{t("effects.apply")}</Button>
       ) : skippable ? (
-        <Button size="sm" onClick={() => goOn(skipping(ending))}>
-          {t("effects.others")}
-        </Button>
+        <Button onClick={() => goOn(skipping(ending))}>{t("effects.others")}</Button>
       ) : null}
     </>
   )

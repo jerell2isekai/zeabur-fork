@@ -105,7 +105,6 @@ function SecretChoice({ template, input, value, fresh, secrets, problem, onChang
       errors={fresh ? [] : secretNameErrors(problem, t)}
     >
       <Select
-        size="sm"
         className="w-full"
         value={fresh ? NEW : value}
         onValueChange={(choice) =>
@@ -147,7 +146,6 @@ function SecretKeyField({
       errors={empty ? [t("add.templateInputEmpty")] : []}
     >
       <Input
-        size="sm"
         type={name === "username" ? "text" : "password"}
         autoComplete={name === "username" ? "off" : "new-password"}
         value={value}
@@ -176,14 +174,7 @@ export function SecretNameField({
       label={t("deploy.secretName", inputWords(input, locale).label)}
       errors={secretNameErrors(problem, t)}
     >
-      <TrimmedInput
-        size="sm"
-        mono
-        value={value}
-        autoComplete="off"
-        spellCheck={false}
-        onValue={onChange}
-      />
+      <TrimmedInput mono value={value} autoComplete="off" spellCheck={false} onValue={onChange} />
     </FormField>
   )
 }

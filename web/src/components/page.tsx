@@ -36,7 +36,7 @@ function Missing({ title, back }: { title: string; back: ReactNode }) {
   )
 }
 
-const back = buttonVariants({ variant: "outline" })
+const back = buttonVariants({ variant: "secondary" })
 
 export function MissingProject({ project }: { project: string }) {
   const t = useT()
@@ -69,9 +69,5 @@ export function MissingIn({ project, title }: { project: string; title: string }
 
 /** The page's column, for what shows before a page has its data: loading, an error, not found. */
 export function Column({ children }: { children: ReactNode }) {
-  return (
-    <PageColumn width="content" className="my-6 md:my-8">
-      {children}
-    </PageColumn>
-  )
+  return <PageColumn className="my-6 md:my-8">{children}</PageColumn>
 }

@@ -5,7 +5,6 @@ import { Link } from "@tanstack/react-router"
 import { reading, isStatus, type Schemas } from "@/api/client"
 import { clusterBackupsQuery } from "@/api/queries/backups"
 import { lastOf } from "@/components/backups"
-import { GroupRow } from "@/components/group"
 import { StatusDot } from "@/components/status"
 import { useI18n, useT, type Translate } from "@/i18n"
 import { formatDayTime } from "@/lib/format"
@@ -14,7 +13,8 @@ import type { DatabaseRow, DiskRow } from "@/model/project-backups"
 import type { Health } from "@/model/service"
 import { buttonVariants } from "@zeabur-oss/design-system/components/button"
 import { Card } from "@zeabur-oss/design-system/components/card"
-import { SectionHeader } from "@zeabur-oss/design-system/components/section-header"
+import { Section } from "@zeabur-oss/design-system/components/section"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
 
 type Data = Schemas.ProjectBackups
 
@@ -31,14 +31,17 @@ export function WholeProject({
   const own = data?.coverage.find((c) => c.target.kind === "namespace" && c.target.name === project)
   const { title, health, sub } = useWhole(own, rows)
   return (
-    <section className="flex flex-col gap-3">
-      <SectionHeader title={t("dataBackups.whole")} />
-      <Card variant="list">
-        <GroupRow lead={<StatusDot health={health} className="shrink-0" />} title={title} sub={sub}>
-          <WholeAction restorable={!!own?.restorableTo} />
-        </GroupRow>
+    <Section title={t("dataBackups.whole")}>
+      <Card>
+        <ListRow
+          as="div"
+          leading={<StatusDot health={health} className="shrink-0" />}
+          title={title}
+          description={sub}
+          actions={<WholeAction restorable={!!own?.restorableTo} />}
+        />
       </Card>
-    </section>
+    </Section>
   )
 }
 
@@ -104,7 +107,7 @@ function WholeAction({ restorable }: { restorable: boolean }) {
   if (!may)
     return <span className="max-w-64 type-meta text-secondary">{t("dataBackups.askAdmin")}</span>
   return (
-    <Link to="/cluster/backups" className={buttonVariants({ variant: "outline", size: "sm" })}>
+    <Link to="/cluster/backups" className={buttonVariants({ variant: "secondary" })}>
       {t(restorable ? "dataBackups.restoreProject" : "clusterBackups.project.open")}
     </Link>
   )

@@ -234,7 +234,7 @@ export function VariablesTab(props: TabProps) {
   const long = isLongList(count + groups.objects.length)
   return (
     <VariablesContext value={variables}>
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-6">
         <Toolbar />
         <RefusedKinds errors={refused} line />
         <RestartAlert planner={planner} />
@@ -294,7 +294,7 @@ function Toolbar() {
         <OptionsMenu />
         {mayConnect ? <ConnectButton gate={change} onClick={() => setConnecting(true)} /> : null}
         <ManagedTip tool={tool} gate={change}>
-          <Button size="sm" disabled={tool !== undefined} onClick={() => editor.view("add")}>
+          <Button disabled={tool !== undefined} onClick={() => editor.view("add")}>
             <PlusIcon aria-hidden="true" data-icon="inline-start" />
             {t("vars.add")}
           </Button>
@@ -317,9 +317,7 @@ function OptionsMenu() {
   return (
     <>
       <Menu>
-        <MenuTrigger
-          render={<Button variant="outline" size="icon-sm" aria-label={t("vars.options")} />}
-        >
+        <MenuTrigger render={<Button variant="secondary" icon aria-label={t("vars.options")} />}>
           <DotsThreeIcon aria-hidden="true" />
         </MenuTrigger>
         <MenuContent align="end">
@@ -406,14 +404,13 @@ function RestartAlert({ planner }: { planner: ReturnType<typeof usePlanner> }) {
             {t("env.pendingRestartDetail", pending.pod)}
           </span>
           <ManagedTip tool={tool} gate={change}>
-            <Button variant="outline" size="sm" disabled={tool !== undefined} onClick={restart}>
+            <Button variant="secondary" disabled={tool !== undefined} onClick={restart}>
               {title}
             </Button>
           </ManagedTip>
           {restarts && !service.configReload?.auto ? (
             <Button
               variant="ghost"
-              size="sm"
               render={<Link {...serviceLink(project, service, { tab: "compute" })} />}
             >
               {t("env.restartByItself")}

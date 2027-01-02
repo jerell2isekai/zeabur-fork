@@ -67,7 +67,7 @@ export function ContextMenu() {
                 {who}
               </span>
             }
-            avatar={<Avatar size="xs" shape="circle" className="size-6" name={name} />}
+            avatar={<Avatar shape="circle" className="size-6" name={name} />}
           />
         }
         aria-label={t("shell.context", place, who)}

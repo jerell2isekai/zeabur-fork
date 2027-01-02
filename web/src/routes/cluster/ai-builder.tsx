@@ -8,9 +8,7 @@ import { aiBuilderQuery } from "@/api/ai-builder"
 import type { Schemas } from "@/api/client"
 import { AiBuilderForm } from "@/components/ai-builder/form"
 import { RemoveAiBuilder } from "@/components/ai-builder/removal"
-import { GroupRow } from "@/components/group"
 import { useProjectTitle } from "@/components/members/access"
-import { SettingsGroup } from "@/components/setting-rows"
 import { StatusDot } from "@/components/status"
 import { useI18n, useT, type Locale, type Translate } from "@/i18n"
 import { formatAgo } from "@/lib/format"
@@ -18,6 +16,8 @@ import { ownSignIn, providerName, refusedKeys, type AiSettings } from "@/model/a
 import { Anchor, SettingLine, useUnread } from "@/routes/cluster/setting-row"
 import { Button } from "@zeabur-oss/design-system/components/button"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@zeabur-oss/design-system/components/menu"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Section } from "@/components/section"
 
 /** `builder`: the cluster has Zeabur Builder, which a refused read does not tell. */
 export function AiBuilderSettings({ builder }: { builder: boolean }) {
@@ -29,9 +29,9 @@ export function AiBuilderSettings({ builder }: { builder: boolean }) {
   if (data ? data.installed === false : !(unread && builder)) return null
   return (
     <Anchor id="ai-builder">
-      <SettingsGroup title={t("aiBuilder.title")}>
+      <Section title={t("aiBuilder.title")}>
         {!data || unread ? <SettingLine title="AI" now={unread} /> : <Row settings={data} />}
-      </SettingsGroup>
+      </Section>
     </Anchor>
   )
 }
@@ -130,38 +130,39 @@ function Row({ settings }: { settings: AiSettings }) {
   const { title, now, health, button } = say(t, locale, settings, project)
   const { edit, remove } = buttons(settings)
   return (
-    <GroupRow
+    <ListRow
+      as="div"
       title={title}
-      sub={<span className="wrap-anywhere">{now}</span>}
-      lead={health ? <StatusDot health={health} /> : undefined}
-    >
-      {edit ? (
-        <Button
-          variant="outline"
-          size="sm"
-          aria-label={button ? undefined : t("projectSettings.editOf", title)}
-          onClick={() => setOpen("form")}
-        >
-          {button ?? t("projectSettings.edit")}
-        </Button>
-      ) : null}
-      {remove ? (
-        <Menu>
-          <MenuTrigger
-            render={<Button variant="ghost" size="icon-sm" aria-label={t("service.more")} />}
-          >
-            <DotsThreeIcon aria-hidden="true" />
-          </MenuTrigger>
-          <MenuContent align="end">
-            <MenuItem onClick={() => setOpen("remove")}>
-              <TrashIcon aria-hidden="true" />
-              {t("aiBuilder.remove")}
-            </MenuItem>
-          </MenuContent>
-        </Menu>
-      ) : null}
-      {open === "form" ? <AiBuilderForm settings={settings} onClose={close} /> : null}
-      {open === "remove" ? <RemoveAiBuilder settings={settings} onClose={close} /> : null}
-    </GroupRow>
+      description={<span className="wrap-anywhere">{now}</span>}
+      leading={health ? <StatusDot health={health} /> : undefined}
+      actions={
+        <>
+          {edit ? (
+            <Button
+              variant="secondary"
+              aria-label={button ? undefined : t("projectSettings.editOf", title)}
+              onClick={() => setOpen("form")}
+            >
+              {button ?? t("projectSettings.edit")}
+            </Button>
+          ) : null}
+          {remove ? (
+            <Menu>
+              <MenuTrigger render={<Button variant="ghost" icon aria-label={t("service.more")} />}>
+                <DotsThreeIcon aria-hidden="true" />
+              </MenuTrigger>
+              <MenuContent align="end">
+                <MenuItem onClick={() => setOpen("remove")}>
+                  <TrashIcon aria-hidden="true" />
+                  {t("aiBuilder.remove")}
+                </MenuItem>
+              </MenuContent>
+            </Menu>
+          ) : null}
+          {open === "form" ? <AiBuilderForm settings={settings} onClose={close} /> : null}
+          {open === "remove" ? <RemoveAiBuilder settings={settings} onClose={close} /> : null}
+        </>
+      }
+    />
   )
 }

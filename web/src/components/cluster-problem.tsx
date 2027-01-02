@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router"
 import type { ReactNode } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
 
 import type { Schemas } from "@/api/client"
 import { Ago } from "@/components/bits"
@@ -91,7 +90,7 @@ function Place({
   const servers = on !== "server" && !(disks && also.length === 0)
   if (diagnosis.remedy === "seeComponents")
     return (
-      <Link to="/cluster/components" className={buttonVariants({ variant: "outline", size: "sm" })}>
+      <Link to="/cluster/components" className={buttonVariants({ variant: "secondary" })}>
         {t("settings.components")}
       </Link>
     )
@@ -119,7 +118,7 @@ function DisksLink({ names }: { names: readonly string[] }) {
     <Link
       to="/cluster/disks"
       search={{ server }}
-      className={buttonVariants({ variant: "outline", size: "sm" })}
+      className={buttonVariants({ variant: "secondary" })}
     >
       {server === undefined ? t("data.disks") : t("disk.cluster.view", server)}
     </Link>
@@ -130,7 +129,7 @@ function DisksLink({ names }: { names: readonly string[] }) {
 export function ServersLink({ names }: { names: readonly string[] }) {
   const t = useT()
   const [name] = names
-  const className = buttonVariants({ variant: "outline", size: "sm" })
+  const className = buttonVariants({ variant: "secondary" })
   return name !== undefined && names.length === 1 ? (
     <Link to="/cluster/servers/$server" params={{ server: name }} className={className}>
       {t("node.view", name)}
@@ -193,10 +192,7 @@ function Members({
 }) {
   return (
     <Collapsible>
-      <CollapsibleTrigger variant="disclosure">
-        <CaretRightIcon aria-hidden="true" />
-        {label}
-      </CollapsibleTrigger>
+      <CollapsibleTrigger variant="disclosure">{label}</CollapsibleTrigger>
       <CollapsibleContent>
         <ul className="mt-1 flex max-h-60 flex-col overflow-y-auto type-meta">
           {items.map((item) => (

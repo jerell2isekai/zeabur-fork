@@ -8,11 +8,13 @@ export function DocsLink({
   page,
   anchor,
   product,
+  className = "inline-flex items-center gap-1 self-start type-meta text-muted-foreground hover:text-foreground",
   children,
 }: {
   page: string
   anchor?: string
   product?: "zeabur" | "builder"
+  className?: string
   children: ReactNode
 }) {
   const { locale } = useI18n()
@@ -21,7 +23,7 @@ export function DocsLink({
       href={docsUrl(locale, page, anchor, product)}
       target="_blank"
       rel="noreferrer noopener"
-      className="inline-flex items-center gap-1 self-start type-meta text-muted-foreground hover:text-foreground"
+      className={className}
     >
       {children}
       <ArrowSquareOutIcon className="size-3" aria-hidden="true" />

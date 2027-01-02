@@ -246,7 +246,7 @@ function StepTitle({ step, finished }: { step: BuildStep; finished: boolean }) {
   return (
     <div
       className={cn(
-        "flex min-w-0 items-center gap-2 border-t border-main px-4 pt-2 pb-1 first:border-t-0",
+        "flex min-w-0 items-center gap-2 border-t border-border px-4 pt-2 pb-1 first:border-t-0",
         failed && "bg-fail-soft/40",
       )}
     >
@@ -348,7 +348,7 @@ function PhaseLog({ phase, finished }: { phase: BuildPhase; finished: boolean })
         following.current = el.scrollHeight - el.clientHeight - el.scrollTop < 2
       }}
       ref={frame}
-      className="max-h-120 min-w-0 overflow-auto rounded-xl border border-main bg-card text-xs leading-5"
+      className="max-h-120 min-w-0 overflow-auto rounded-lg border border-border bg-card text-xs leading-5"
     >
       {rows.map((row, i) => (
         // Rows only grow at the end while a run goes on.
@@ -437,7 +437,10 @@ function PhaseRow({
   return (
     <li className="relative flex min-w-0 gap-3 pb-4 last:pb-0">
       {last ? null : (
-        <span aria-hidden="true" className="absolute top-6 bottom-1 left-2 border-l border-main" />
+        <span
+          aria-hidden="true"
+          className="absolute top-6 bottom-1 left-2 border-l border-border"
+        />
       )}
       <span className="mt-0.5 flex w-4 shrink-0 justify-center">
         <PhaseIcon state={phase.state} />
@@ -466,7 +469,7 @@ function PhaseList({
   build: Build
   finished: boolean
 }) {
-  if (detail.isPending) return <Skeleton variant="card" className="h-24 w-full" />
+  if (detail.isPending) return <Skeleton className="h-24 w-full" />
   if (isUnread(detail)) return <Problem error={detail.error} />
   const { phases } = detail.data
   return (
@@ -516,7 +519,6 @@ export function RunPhases({
       ) : null}
       <Button
         variant="ghost"
-        size="xs"
         className="-mt-1 -ml-2 self-start"
         aria-expanded={open}
         onClick={() => setOpen(!open)}

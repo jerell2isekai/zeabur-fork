@@ -104,7 +104,7 @@ function RemovedLine({
         </>
       }
       actions={
-        <Button variant="ghost" size="xs" onClick={() => editor.undo(container, name)}>
+        <Button variant="ghost" onClick={() => editor.undo(container, name)}>
           <ArrowCounterClockwiseIcon aria-hidden="true" data-icon="inline-start" />
           {t("vars.undo")}
         </Button>
@@ -219,8 +219,7 @@ function RowValue({ row, known }: { row: EnvRow; known?: string }) {
       {targets.map((target) => (
         <Button
           key={target.name}
-          variant="muted"
-          size="xs"
+          variant="ghost"
           className="-mx-2 shrink-0"
           render={<Link {...serviceLink(project, target)} />}
         >
@@ -242,8 +241,8 @@ function RowActions({ row, known }: { row: EnvRow; known?: string }) {
     <>
       <GateTip gate={change}>
         <Button
-          variant="muted"
-          size="icon-xs"
+          variant="ghost"
+          icon
           aria-label={editLabel}
           title={kept ? t("vars.editThere") : editLabel}
           onClick={edit}
@@ -253,8 +252,8 @@ function RowActions({ row, known }: { row: EnvRow; known?: string }) {
       </GateTip>
       <GateTip gate={change}>
         <Button
-          variant="muted"
-          size="icon-xs"
+          variant="ghost"
+          icon
           aria-label={removeLabel}
           title={removeLabel}
           onClick={() => editor.remove(row)}
@@ -271,7 +270,7 @@ function MoreButton({ name }: { name: string }) {
   const t = useT()
   return (
     <MenuTrigger
-      render={<Button variant="muted" size="icon-xs" aria-label={t("connect.actionsFor", name)} />}
+      render={<Button variant="ghost" icon aria-label={t("connect.actionsFor", name)} />}
     >
       <DotsThreeIcon aria-hidden="true" />
     </MenuTrigger>

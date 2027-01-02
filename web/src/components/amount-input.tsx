@@ -30,7 +30,6 @@ export function AmountInput({
   }, [value, dimension, exact])
   return (
     <Input
-      size="sm"
       mono
       autoComplete="off"
       spellCheck={false}

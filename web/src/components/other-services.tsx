@@ -7,14 +7,15 @@ import type { Schemas } from "@/api/client"
 import { NothingFound } from "@/components/empty-page"
 import { FilterField } from "@/components/filter-field"
 import { Amount, Tile, useProjectsUsage, type Usage } from "@/components/project-card"
-import { ColumnNames, Sheet } from "@/components/section"
+import { ColumnNames } from "@/components/section"
 import { useT } from "@/i18n"
 import { cn } from "@/lib/utils"
 import { otherNamespaces } from "@/model/project"
 import { Button } from "@zeabur-oss/design-system/components/button"
 import { Label } from "@zeabur-oss/design-system/components/label"
-import { SectionHeader } from "@zeabur-oss/design-system/components/section-header"
+import { Section } from "@zeabur-oss/design-system/components/section"
 import { Switch } from "@zeabur-oss/design-system/components/switch"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 /** Above this many namespaces the list gets a filter and a bound. */
 const FILTER_AT = 10
@@ -28,24 +29,23 @@ export function OtherServices({ items }: { items: readonly Schemas.ProjectSummar
   const others = otherNamespaces(items, system)
   if (otherNamespaces(items, true).length === 0) return null
   return (
-    <section id="other-services" aria-labelledby="projects-other" className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <SectionHeader
-          id="projects-other"
-          title={t("projects.other")}
-          description={t("projects.otherAbout")}
-        />
-        <span className="flex items-center gap-2">
+    <Section
+      id="other-services"
+      title={t("projects.other")}
+      note={t("projects.otherAbout")}
+      action={
+        <>
           <Switch id={switchId} checked={system} onCheckedChange={setSystem} />
           <Label htmlFor={switchId}>{t("projects.showSystem")}</Label>
-        </span>
-      </div>
+        </>
+      }
+    >
       {others.length === 0 ? (
         <p className="type-body text-secondary">{t("projects.noOther")}</p>
       ) : (
         <Namespaces namespaces={others} />
       )}
-    </section>
+    </Section>
   )
 }
 
@@ -69,7 +69,7 @@ function Namespaces({ namespaces }: { namespaces: Schemas.ProjectSummary[] }) {
           onClear={() => setQuery("")}
         />
       ) : (
-        <Sheet>
+        <Card>
           <ColumnNames className={cn("grid gap-x-2 px-4 @2xl:gap-x-6", columns(usage))}>
             <span>{t("projects.columnName")}</span>
             {usage ? (
@@ -80,16 +80,16 @@ function Namespaces({ namespaces }: { namespaces: Schemas.ProjectSummary[] }) {
             ) : null}
             <span />
           </ColumnNames>
-          <ul aria-label={t("projects.other")} className="divide-y divide-v2-border">
+          <ul aria-label={t("projects.other")} className="divide-y divide-rule">
             {shown.map((p) => (
               <Row key={p.name} namespace={p} usage={usage} />
             ))}
           </ul>
-        </Sheet>
+        </Card>
       )}
       {matching.length > SHOWN ? (
         <div>
-          <Button variant="ghost" size="sm" onClick={() => setAll(!all)} aria-expanded={all}>
+          <Button variant="ghost" onClick={() => setAll(!all)} aria-expanded={all}>
             <CaretDownIcon aria-hidden="true" data-icon="inline-start" />
             {all ? t("cluster.fewer") : t("cluster.more", matching.length - SHOWN)}
           </Button>
@@ -110,7 +110,7 @@ function Row({ namespace, usage }: { namespace: Schemas.ProjectSummary; usage?: 
         to="/projects/$project"
         params={{ project: namespace.name }}
         className={cn(
-          "grid min-h-13 items-center gap-x-2 px-4 py-2 type-body focus-inset hover:bg-v2-surface-hover @2xl:gap-x-6",
+          "grid min-h-13 items-center gap-x-2 px-4 py-2 type-body focus-inset hover:bg-hover @2xl:gap-x-6",
           columns(usage),
         )}
       >

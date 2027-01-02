@@ -91,7 +91,7 @@ export function SettingsButton() {
 
   return (
     <>
-      <Button variant="muted" size="sm" onClick={() => show(true)}>
+      <Button variant="ghost" onClick={() => show(true)}>
         <GearSixIcon aria-hidden="true" />
         {t("desktop.settings.title")}
       </Button>

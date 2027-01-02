@@ -28,7 +28,6 @@ import {
   PopoverTrigger,
 } from "@zeabur-oss/design-system/components/popover"
 import { Select } from "@zeabur-oss/design-system/components/select"
-import { Toggle } from "@zeabur-oss/design-system/components/toggle"
 
 /** Whose logs: a service's replicas, or a database's members. */
 export interface LogSource {
@@ -60,7 +59,7 @@ export function PodPicker({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        render={<Button variant="outline" size="sm" className="max-w-full justify-start" />}
+        render={<Button variant="secondary" className="max-w-full justify-start" />}
         aria-label={t("logs.podOf", pod.name)}
       >
         <StatusDot health={podHealth(pod)} />
@@ -118,7 +117,6 @@ export function ContainerPicker({
   if (names.length < 2 || !chosen) return null
   return (
     <Select
-      size="sm"
       value={chosen}
       onValueChange={onChange}
       aria-label={t("logs.container")}
@@ -131,10 +129,10 @@ export function ContainerPicker({
 export function FollowToggle({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
   const t = useT()
   return (
-    <Toggle variant="outline" size="sm" pressed={on} onPressedChange={onChange}>
+    <Button variant="secondary" aria-pressed={on} onClick={() => onChange(!on)}>
       {on ? <BroadcastFillIcon aria-hidden="true" /> : <BroadcastIcon aria-hidden="true" />}
       {t("logs.follow")}
-    </Toggle>
+    </Button>
   )
 }
 
@@ -171,15 +169,7 @@ export function RunPicker({
   onChange: (run: Run) => void
 }) {
   const t = useT()
-  return (
-    <Select
-      size="sm"
-      value={run}
-      onValueChange={onChange}
-      aria-label={t("logs.run")}
-      items={runs}
-    />
-  )
+  return <Select value={run} onValueChange={onChange} aria-label={t("logs.run")} items={runs} />
 }
 
 export function LogOptionsMenu({
@@ -209,10 +199,7 @@ export function LogOptionsMenu({
         if (open) setSavable(hasLines())
       }}
     >
-      <MenuTrigger
-        render={<Button variant="outline" size="icon-sm" />}
-        aria-label={t("logs.options")}
-      >
+      <MenuTrigger render={<Button variant="secondary" icon />} aria-label={t("logs.options")}>
         <DotsThreeIcon aria-hidden="true" />
       </MenuTrigger>
       <MenuContent>

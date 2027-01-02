@@ -154,6 +154,42 @@ test("a popup pressed before its code arrives opens when it does, by click and b
   await page.unrouteAll()
 })
 
+const dialogsCode = /\/assets\/dialogs-[^/]*\.js$/
+
+test("the phone menu pressed before its code arrives opens when it does", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const { until, release } = api.gate()
+  await page.route(dialogsCode, async (route) => {
+    await until
+    await route.continue()
+  })
+  await page.goto("/")
+  const menu = page.getByRole("dialog", { name: "Menu" })
+  await page.getByRole("button", { name: "Menu" }).click()
+  await expect(menu).toBeHidden()
+  release()
+  await expect(menu).toBeVisible()
+  await page.unrouteAll()
+})
+
+test("search says so when its code cannot load, and the next press tries again", async ({
+  page,
+}) => {
+  await page.route(dialogsCode, (route) => route.abort())
+  await page.goto("/")
+  const palette = page.getByRole("dialog", { name: "Command palette" })
+  const search = page.getByRole("button", { name: "Search" })
+  const failed = page.getByText("Couldn't open this. Reload the page and try again.")
+  await search.click()
+  await expect(failed).toBeVisible()
+  await expect(page.getByRole("button", { name: "Reload page" })).toBeVisible()
+  await expect(palette).toBeHidden()
+
+  await page.unrouteAll()
+  await search.click()
+  await expect(palette).toBeVisible()
+})
+
 for (const scheme of ["light", "dark"] as const) {
   for (const width of [390, 1440, 1960]) {
     test(`saves the waiting states as screenshots at ${width} px, ${scheme}`, async ({ page }) => {

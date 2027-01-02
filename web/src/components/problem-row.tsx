@@ -72,7 +72,7 @@ function ProblemStep({
   return (
     <Link
       {...actionLink(project, service, step)}
-      className={buttonVariants({ variant: "outline", size: "sm" })}
+      className={buttonVariants({ variant: "secondary" })}
     >
       {t(step.label)}
     </Link>

@@ -6,7 +6,6 @@ import WarningIcon from "~icons/ph/warning"
 
 import { historyQuery, usageQuery } from "@/api/queries/usage"
 import { Hint, Segmented } from "@/components/bits"
-import { GroupRow } from "@/components/group"
 import { Refused } from "@/components/refused"
 import { useStorage } from "@/components/storage-class"
 import {
@@ -55,14 +54,10 @@ import { UsageBar } from "@/routes/service/usage-bar"
 import { ReplicaTable } from "@/routes/service/usage-replicas"
 import { Alert, AlertDescription } from "@zeabur-oss/design-system/components/alert"
 import { buttonVariants } from "@zeabur-oss/design-system/components/button"
-import { Container } from "@zeabur-oss/design-system/components/container"
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from "@zeabur-oss/design-system/components/empty"
 import { Skeleton } from "@zeabur-oss/design-system/components/skeleton"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Section } from "@/components/section"
+import { CardBody, Card } from "@zeabur-oss/design-system/components/card"
 
 const route = getRouteApi("/projects/$project/services/$kind/$name")
 
@@ -119,14 +114,14 @@ export function ServiceUsage({ project, service }: { project: string; service: S
   const requests = useRequests(project, service, range, traffic)
   if (past.state === "not-installed" && live.state && live.state !== "installed")
     return (
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-6">
         <MemoryWarning project={project} service={service} rows={live.rows} />
         <NoLive state={live.state} service={service} />
         <Volumes project={project} service={service} />
       </div>
     )
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <MemoryWarning project={project} service={service} rows={live.rows} />
       {shown ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -148,7 +143,7 @@ export function ServiceUsage({ project, service }: { project: string; service: S
           </div>
         </>
       ) : null}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         {metrics.map((metric) => (
           <MetricCard key={metric} metric={metric} service={service} live={live} past={past} />
         ))}
@@ -427,24 +422,26 @@ function Volumes({ project, service }: { project: string; service: Service }) {
   })
   if (filled.length === 0 && !volumes.missing) return null
   return (
-    <Container title={t("storage.title")} aria-label={t("storage.title")}>
-      <div className="flex flex-col gap-3">
-        {filled.length > 0 ? (
-          <ul className="grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-2">
-            {filled.map(({ path, fill, grows }) => (
-              <li key={path} className="flex min-w-0 flex-col gap-1">
-                <span className="truncate font-mono type-body" translate="no" title={path}>
-                  {path}
-                </span>
-                <VolumeUse fill={fill} />
-                <VolumeFullNote fill={fill} grows={grows} />
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        <VolumeUseMissing reason={volumes.missing} />
-      </div>
-    </Container>
+    <Section title={t("storage.title")}>
+      <CardBody>
+        <div className="flex flex-col gap-3">
+          {filled.length > 0 ? (
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-2">
+              {filled.map(({ path, fill, grows }) => (
+                <li key={path} className="flex min-w-0 flex-col gap-1">
+                  <span className="truncate font-mono type-body" translate="no" title={path}>
+                    {path}
+                  </span>
+                  <VolumeUse fill={fill} />
+                  <VolumeFullNote fill={fill} grows={grows} />
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <VolumeUseMissing reason={volumes.missing} />
+        </div>
+      </CardBody>
+    </Section>
   )
 }
 
@@ -457,14 +454,9 @@ function Replicas({ service, live }: { service: Service; live: Live }) {
   if (live.state === "installed") {
     if (live.rows.length < 2 && live.rows.every(({ notes }) => notes.length === 0)) return null
     return (
-      <Container
-        title={t("pod.pods")}
-        aria-label={t("pod.pods")}
-        variant="list"
-        contentClassName="overflow-x-auto"
-      >
+      <Section title={t("pod.pods")}>
         <ReplicaTable service={service} rows={live.rows} requests={requests} limits={limits} />
-      </Container>
+      </Section>
     )
   }
   return <NoLive state={live.state} service={service} />
@@ -484,11 +476,7 @@ function Reserved({ service }: { service: Service }) {
   const t = useT()
   const { requests, limits } = templateAmounts(service)
   return (
-    <Container
-      variant="list"
-      title={t("usage.eachReplica", service.pods.length)}
-      aria-label={t("usage.eachReplica", service.pods.length)}
-    >
+    <Section title={t("usage.eachReplica", service.pods.length)}>
       {metrics.map((metric) => (
         <ReservedRow
           key={metric}
@@ -497,7 +485,7 @@ function Reserved({ service }: { service: Service }) {
           limit={limits[metric]}
         />
       ))}
-    </Container>
+    </Section>
   )
 }
 
@@ -513,13 +501,17 @@ function ReservedRow({
   const t = useT()
   const { value } = useMetricFormat(metric)
   return (
-    <GroupRow title={t(`resources.${metric}`)}>
-      <span className="text-right text-sm text-secondary tabular-nums">
-        {request === undefined ? t("usage.noReserved") : t("usage.reservedWord", value(request))}
-        {t("common.sep")}
-        {limit === undefined ? t("usage.noMax") : t("usage.maxWord", value(limit))}
-      </span>
-    </GroupRow>
+    <ListRow
+      as="div"
+      title={t(`resources.${metric}`)}
+      actions={
+        <span className="text-right text-sm text-secondary tabular-nums">
+          {request === undefined ? t("usage.noReserved") : t("usage.reservedWord", value(request))}
+          {t("common.sep")}
+          {limit === undefined ? t("usage.noMax") : t("usage.maxWord", value(limit))}
+        </span>
+      }
+    />
   )
 }
 
@@ -536,17 +528,21 @@ function LiveMissing({ state }: { state: Unmeasured }) {
     )
   const missing = state === "not-installed"
   return (
-    <Empty variant="outline" size="inline" className="max-sm:flex-col max-sm:items-start">
-      <EmptyHeader>
-        <EmptyTitle>{t(`usage.why.${state}`)}</EmptyTitle>
-        <EmptyDescription>
-          {t(missing ? "usage.whatMetricsServer" : "usage.stillRuns")}
-        </EmptyDescription>
-      </EmptyHeader>
-      <ComponentAction id="metrics-server" ask={t(missing ? "usage.askInstall" : "usage.askLook")}>
-        {t(missing ? "usage.installMetricsServer" : "usage.viewComponent")}
-      </ComponentAction>
-    </Empty>
+    <Card>
+      <ListRow
+        as="div"
+        title={t(`usage.why.${state}`)}
+        description={t(missing ? "usage.whatMetricsServer" : "usage.stillRuns")}
+        actions={
+          <ComponentAction
+            id="metrics-server"
+            ask={t(missing ? "usage.askInstall" : "usage.askLook")}
+          >
+            {t(missing ? "usage.installMetricsServer" : "usage.viewComponent")}
+          </ComponentAction>
+        }
+      />
+    </Card>
   )
 }
 
@@ -556,9 +552,11 @@ function HistoryMissing({ service, past }: { service: Service; past: Past }) {
   if (past.state === "disabled") return <HistoryOff />
   if (past.state === "loading" || past.state === "installed") return null
   return (
-    <Container title={t("usage.history")} aria-label={t("usage.history")}>
-      <HistoryReason state={past.state} service={service} past={past} />
-    </Container>
+    <Section title={t("usage.history")}>
+      <CardBody>
+        <HistoryReason state={past.state} service={service} past={past} />
+      </CardBody>
+    </Section>
   )
 }
 
@@ -621,7 +619,7 @@ function NoStore({ looked }: { looked?: string }) {
           <Link
             to="/cluster/settings"
             hash="settings-metrics-store"
-            className={buttonVariants({ variant: "ghost", size: "sm" })}
+            className={buttonVariants({ variant: "ghost" })}
           >
             {t("usage.chooseStore")}
           </Link>

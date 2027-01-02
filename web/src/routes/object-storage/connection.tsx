@@ -43,7 +43,7 @@ function Computer({
   return (
     <FromComputer project={project} forward={forward}>
       <Step n={2} title={t("connection.fillS3")}>
-        <div className="rounded-lg border border-main">
+        <div className="rounded-lg border border-border">
           <Credentials
             project={project}
             connection={connection}

@@ -11,7 +11,6 @@ import type { Gate } from "@/components/gate"
 import { BackupTimeField } from "@/components/s3-fields"
 import { Schedule } from "@/components/schedule"
 import { StatusPill } from "@/components/status"
-import { Fact, Facts, Sheet } from "@/components/section"
 import { Problem } from "@/components/problem"
 import { useI18n, useT } from "@/i18n"
 import { type BackupTime, backupTimeOf, newTime } from "@/lib/backup-time"
@@ -30,6 +29,8 @@ import { Checkbox } from "@zeabur-oss/design-system/components/checkbox"
 import { Label } from "@zeabur-oss/design-system/components/label"
 import { RadioGroup, RadioOption } from "@zeabur-oss/design-system/components/radio"
 import { Select } from "@zeabur-oss/design-system/components/select"
+import { Card } from "@zeabur-oss/design-system/components/card"
+import { Facts, Fact } from "@zeabur-oss/design-system/components/facts"
 
 type Data = Schemas.ClusterBackups
 type Request = Schemas.BackupsPlanRequest
@@ -45,12 +46,12 @@ function LastSuccess({ schedule }: { schedule: Schemas.VeleroSchedule }) {
 export function ScheduleRows({ data, schedule }: { data: Data; schedule: Schemas.VeleroSchedule }) {
   const { t, locale } = useI18n()
   return (
-    <Sheet>
+    <Card>
       <Facts>
         <Fact label={t("clusterBackups.runs")}>
           <Schedule cron={schedule.cron} />
           {schedule.paused ? (
-            <StatusPill health="idle" size="sm" dot={false}>
+            <StatusPill health="idle" dot={false}>
               {t("backups.paused")}
             </StatusPill>
           ) : null}
@@ -85,7 +86,7 @@ export function ScheduleRows({ data, schedule }: { data: Data; schedule: Schemas
           {t(schedule.fsBackup ? "clusterBackups.fsOn" : "clusterBackups.fsOff")}
         </Fact>
       </Facts>
-    </Sheet>
+    </Card>
   )
 }
 
@@ -140,7 +141,6 @@ export function ScheduleEditor({
           errors={error("keep")}
         >
           <NumberInput
-            size="sm"
             placeholder={current?.ttl ? formatGoDuration(current.ttl, locale) : undefined}
             value={form.keepDays}
             onValue={(days, text) =>
@@ -171,7 +171,7 @@ export function ScheduleEditor({
         {form.scope === "projects" ? (
           <>
             {isUnread(projects) ? <Problem error={projects.error} /> : null}
-            <ul className="max-h-56 divide-y divide-main overflow-y-auto rounded-lg border border-main">
+            <ul className="max-h-56 divide-y divide-rule overflow-y-auto rounded-lg border border-border">
               {choices.map((name) => (
                 <li key={name} className="flex h-10 min-w-0 items-center gap-2.5 px-3">
                   <Checkbox
@@ -217,7 +217,6 @@ function ScheduleTime({
       {custom ? (
         <FormField label={t("clusterBackups.time")}>
           <Select
-            size="sm"
             className="w-full"
             value={time ? "pick" : "custom"}
             onValueChange={(value) => onChange(value === "pick" ? newTime() : undefined)}

@@ -76,7 +76,7 @@ export function LogView({
 
   return (
     <>
-      <div className="flex flex-col gap-2 border-b border-main px-3 py-2">
+      <div className="flex flex-col gap-2 border-b border-border px-3 py-2">
         <Levels lines={matching} level={level} onLevel={onLevel} />
         <Chart lines={lines} matching={matching} />
       </div>
@@ -92,12 +92,12 @@ export function LogView({
           during={during}
         />
       )}
-      <div className="flex min-h-9 flex-wrap items-center gap-x-3 border-t border-main px-3 py-1 text-xs text-secondary tabular-nums">
+      <div className="flex min-h-9 flex-wrap items-center gap-x-3 border-t border-border px-3 py-1 text-xs text-secondary tabular-nums">
         <span>{t("logs.count", shown.length)}</span>
         {filter.trim() ? <span>{t("logs.of", lines.length)}</span> : null}
         <span className="ml-auto flex items-center gap-1">
           {stick || shown.length === 0 ? null : (
-            <Button variant="outline" size="xs" onClick={() => setStick(true)}>
+            <Button variant="secondary" onClick={() => setStick(true)}>
               <ArrowDownIcon aria-hidden="true" data-icon="inline-start" />
               {t("logs.jump")}
             </Button>

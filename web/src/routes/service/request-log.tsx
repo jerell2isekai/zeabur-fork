@@ -114,8 +114,8 @@ export function RequestLog({
   const why = whyNoRequests(search, service, capabilities)
   const unrecorded = isUnrecorded(log.data, why)
   return (
-    <div className="flex min-h-105 flex-1 flex-col overflow-hidden rounded-xl border border-v2-border bg-card">
-      <div className="flex flex-wrap items-center gap-2 border-b border-main p-3">
+    <div className="flex min-h-105 flex-1 flex-col overflow-hidden rounded-lg border border-border bg-card">
+      <div className="flex flex-wrap items-center gap-2 border-b border-border p-3">
         {picker}
         {instead || unrecorded ? null : <Filters search={search} onSearch={onSearch} />}
       </div>
@@ -168,7 +168,6 @@ function TimePicker({ search, onSearch }: { search: RequestSearch; onSearch: Cha
   }
   return (
     <Select
-      size="sm"
       aria-label={t("requests.time")}
       value={from && to ? "point" : range}
       onValueChange={(value) => {
@@ -184,7 +183,6 @@ function DurationPicker({ search, onSearch }: { search: RequestSearch; onSearch:
   const duration = useDuration()
   return (
     <Select
-      size="sm"
       aria-label={t("usage.latency")}
       value={String(search.slowerThan ?? "any")}
       onValueChange={(value) =>
@@ -272,7 +270,7 @@ function StatusBar({
       </span>
     )
   return (
-    <div className="flex shrink-0 overflow-x-auto border-b border-main px-3 py-2">
+    <div className="flex shrink-0 overflow-x-auto border-b border-border px-3 py-2">
       <Segmented
         label={t("requests.status")}
         value={search.status ?? "all"}
@@ -353,7 +351,7 @@ function Listed({
       )}
     >
       <RequestHead dated={dated} />
-      <ul aria-label={t("usage.requests")} className="divide-y divide-main">
+      <ul aria-label={t("usage.requests")} className="divide-y divide-rule">
         {requests.map((request) => (
           <RequestRow
             key={`${request.startedAt} ${request.clientAddress} ${request.method} ${request.host}${request.path}`}
@@ -363,9 +361,9 @@ function Listed({
         ))}
       </ul>
       {log.truncated ? (
-        <div className="flex justify-center border-t border-main p-3 text-sm text-secondary">
+        <div className="flex justify-center border-t border-border p-3 text-sm text-secondary">
           {log.limit < MOST ? (
-            <Button variant="outline" size="sm" onClick={() => onMore(log)} disabled={stale}>
+            <Button variant="secondary" onClick={() => onMore(log)} disabled={stale}>
               {t("requests.earlier")}
             </Button>
           ) : (
@@ -389,12 +387,12 @@ function Footer({
   const t = useT()
   const count = listItems(log?.requests)?.length
   return (
-    <div className="flex min-h-9 shrink-0 flex-wrap items-center gap-x-3 border-t border-main px-3 py-1 text-xs text-secondary tabular-nums">
+    <div className="flex min-h-9 shrink-0 flex-wrap items-center gap-x-3 border-t border-border px-3 py-1 text-xs text-secondary tabular-nums">
       {count === undefined ? null : (
         <span>{t(log?.truncated ? "requests.latest" : "requests.count", count)}</span>
       )}
       <span>{t("requests.onlyDomains")}</span>
-      <Button variant="ghost" size="xs" className="ml-auto" onClick={onRefresh} disabled={busy}>
+      <Button variant="ghost" className="ml-auto" onClick={onRefresh} disabled={busy}>
         <ArrowClockwiseIcon aria-hidden="true" data-icon="inline-start" />
         {t("logs.refresh")}
       </Button>
@@ -439,7 +437,7 @@ function NoRequests({
         >
           <Link
             {...serviceLink(project, service, { tab: "networking" })}
-            className={buttonVariants({ variant: "outline", size: "sm" })}
+            className={buttonVariants({ variant: "secondary" })}
           >
             {t("usage.setDomain")}
           </Link>
@@ -525,7 +523,7 @@ function Unread({
         </span>
       }
     >
-      <Button variant="outline" size="sm" onClick={onRetry}>
+      <Button variant="secondary" onClick={onRetry}>
         {t("logs.refresh")}
       </Button>
     </EmptyPage>

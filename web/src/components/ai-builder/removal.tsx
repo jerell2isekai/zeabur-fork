@@ -4,11 +4,11 @@ import type { ReactNode } from "react"
 import { aiRemovalPlanQuery, refreshAiBuilder, type AiPlan } from "@/api/ai-builder"
 import { applySetting } from "@/api/queries/settings"
 import { PlanDiffs, PlanFrame } from "@/components/cluster-plan"
-import { GroupRow } from "@/components/group"
 import { useProjectTitle } from "@/components/members/access"
 import { useT } from "@/i18n"
 import { providerName, type AiSettings } from "@/model/ai-builder"
 import { Card } from "@zeabur-oss/design-system/components/card"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
 
 export function RemoveAiBuilder({
   settings,
@@ -74,30 +74,36 @@ function Consequences({ plan, settings }: { plan: AiPlan; settings: AiSettings }
       </div>
       <Part title={t("aiBuilder.remove.deleted")}>
         {settings.exists ? (
-          <GroupRow
+          <ListRow
+            as="div"
             title={t(
               "aiBuilder.remove.settings",
               provider ? providerName(provider) : t("aiBuilder.anyProvider"),
             )}
-            sub={keys.length > 0 ? t("aiBuilder.remove.keys", list(keys)) : undefined}
+            description={keys.length > 0 ? t("aiBuilder.remove.keys", list(keys)) : undefined}
           />
         ) : (
-          <GroupRow title={t("aiBuilder.remove.onlyKeys", list(keys))} />
+          <ListRow as="div" title={t("aiBuilder.remove.onlyKeys", list(keys))} />
         )}
       </Part>
       {affected.length > 0 ? (
         <Part title={t("aiBuilder.remove.affected")}>
           {affected.map(([project, names]) => (
-            <GroupRow
+            <ListRow
+              as="div"
               key={project}
               title={t("common.list", names)}
-              sub={t("aiBuilder.remove.where", title(project))}
+              description={t("aiBuilder.remove.where", title(project))}
             />
           ))}
         </Part>
       ) : null}
       <Part title={t("aiBuilder.remove.kept")}>
-        <GroupRow title={t("aiBuilder.remove.running")} sub={t("aiBuilder.remove.runningHint")} />
+        <ListRow
+          as="div"
+          title={t("aiBuilder.remove.running")}
+          description={t("aiBuilder.remove.runningHint")}
+        />
       </Part>
     </div>
   )
@@ -107,7 +113,7 @@ function Part({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section aria-label={title} className="flex flex-col gap-1.5">
       <h3 className="type-body font-medium text-main">{title}</h3>
-      <Card variant="list">{children}</Card>
+      <Card>{children}</Card>
     </section>
   )
 }

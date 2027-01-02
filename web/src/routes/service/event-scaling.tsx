@@ -303,8 +303,7 @@ function ScalingDrawer({
             ))}
             <Button
               type="button"
-              variant="outline"
-              size="sm"
+              variant="secondary"
               className="self-start"
               onClick={() => set({ hours: [...all, all.at(-1) ?? newHours(value.otherwise)] })}
             >
@@ -326,7 +325,6 @@ function ScalingDrawer({
                 }
               >
                 <Input
-                  size="sm"
                   mono
                   inputMode="numeric"
                   value={value.maximum}
@@ -364,7 +362,6 @@ function HoursFields({
   const problems = hoursProblems(hours)
   const time = (key: "from" | "to") => (
     <Input
-      size="sm"
       type="time"
       required
       value={clock(hours[key])}
@@ -375,11 +372,10 @@ function HoursFields({
     />
   )
   return (
-    <fieldset className="flex flex-col gap-4 rounded-lg border border-v2-border p-4">
+    <fieldset className="flex flex-col gap-4 rounded-lg border border-border p-4">
       <div className="flex items-end gap-2">
         <FormField label={t("scaling.days")} className="flex-1">
           <Select
-            size="sm"
             value={hours.days}
             onValueChange={(days) => onChange({ days })}
             items={dayChoices.map((value) => ({ value, label: t(`scaling.days.${value}`) }))}
@@ -388,7 +384,7 @@ function HoursFields({
         <Button
           type="button"
           variant="ghost"
-          size="icon-sm"
+          icon
           aria-label={t("scaling.removeHours", hoursWords(t, hours, ownZone))}
           onClick={onRemove}
         >
@@ -434,7 +430,6 @@ function HoursReplicas({
       errors={problems.replicas ? [t("scaling.badReplicas")] : []}
     >
       <Input
-        size="sm"
         mono
         inputMode="numeric"
         value={hours.replicas}

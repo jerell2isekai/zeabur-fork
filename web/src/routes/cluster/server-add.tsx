@@ -7,10 +7,11 @@ import PlusIcon from "~icons/ph/plus"
 
 import type { Schemas } from "@/api/client"
 import { clusterQuery } from "@/api/queries/cluster"
+import { TitleAction } from "@/components/title-action"
 import { Command, Segmented } from "@/components/bits"
 import { FormField, TrimmedInput } from "@/components/form-field"
 import { FormDrawer } from "@/components/plan/plan-drawer"
-import { Entry, Sheet } from "@/components/section"
+import { Entry } from "@/components/section"
 import { StatusDot } from "@/components/status"
 import { docsPrefix, useI18n, useT, type Locale } from "@/i18n"
 import { memoryOf, millicoresOf } from "@/lib/amount"
@@ -30,22 +31,36 @@ import { managesCluster } from "@/routes/cluster/server-parts"
 import { OutLink } from "@/components/zeabur-version"
 import { Button, buttonVariants } from "@zeabur-oss/design-system/components/button"
 import { RadioGroup, RadioOption } from "@zeabur-oss/design-system/components/radio"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 type NodeView = Schemas.NodeView
 
 const zeatendUrl = (locale: Locale, page: string) =>
   `https://oss.zeabur.com${docsPrefix(locale)}/docs/zeatend/${page}`
 
-/** The button and its drawer, for a page that has the servers of the cluster. */
-export function AddServer({ nodes }: { nodes: readonly NodeView[] }) {
+/** The action and its drawer, for a page that has the servers of the cluster. */
+export function AddServer({
+  nodes,
+  inTitle = false,
+}: {
+  nodes: readonly NodeView[]
+  inTitle?: boolean
+}) {
   const t = useT()
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
-        <PlusIcon aria-hidden="true" data-icon="inline-start" />
-        {t("addServer.title")}
-      </Button>
+      {inTitle ? (
+        <TitleAction onClick={() => setOpen(true)}>
+          <PlusIcon aria-hidden="true" className="size-3.5" />
+          {t("addServer.title")}
+        </TitleAction>
+      ) : (
+        <Button variant="secondary" onClick={() => setOpen(true)}>
+          <PlusIcon aria-hidden="true" data-icon="inline-start" />
+          {t("addServer.title")}
+        </Button>
+      )}
       {open ? <AddServerDrawer nodes={nodes} onClose={() => setOpen(false)} /> : null}
     </>
   )
@@ -66,7 +81,7 @@ function AddServerDrawer({ nodes, onClose }: { nodes: readonly NodeView[]; onClo
       footer={
         <div className="flex w-full items-center justify-between gap-3">
           <Arrival name={joined?.name} ready={ready} />
-          <Button size="sm" variant={ready ? "default" : "ghost"} onClick={onClose}>
+          <Button variant={ready ? "default" : "ghost"} onClick={onClose}>
             {t(ready ? "addServer.done" : "common.close")}
           </Button>
         </div>
@@ -114,7 +129,7 @@ function Line({
   children: ReactNode
 }) {
   return (
-    <div className="flex min-w-0 flex-col gap-x-6 gap-y-3 px-5 py-4 sm:flex-row sm:items-center">
+    <div className="flex min-w-0 flex-col gap-x-6 gap-y-3 px-4 py-4 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 type-body">
         <p className="text-sm font-medium text-main">{title}</p>
         {children}
@@ -225,7 +240,7 @@ function Prepare({
   const ports = joinPorts(distribution, role)
   return (
     <Part title={t("addServer.prepare")}>
-      <Sheet>
+      <Card>
         <Line title={t("addServer.near")}>
           <p className="text-pretty text-secondary">{t("addServer.near.why")}</p>
         </Line>
@@ -241,7 +256,7 @@ function Prepare({
             <li>{t("addServer.ports.overlay", ports.overlay)}</li>
           </ul>
         </Line>
-      </Sheet>
+      </Card>
     </Part>
   )
 }
@@ -320,7 +335,7 @@ function Role({
         />
       </RadioGroup>
       {role === "server" && needsEtcd ? (
-        <Sheet>
+        <Card>
           <Entry
             health="warn"
             title={t("addServer.etcd")}
@@ -334,7 +349,7 @@ function Role({
           >
             <p className="text-pretty text-secondary">{t("addServer.etcd.why")}</p>
           </Entry>
-        </Sheet>
+        </Card>
       ) : null}
     </Part>
   )
@@ -383,7 +398,7 @@ function Joined({ node, byHand }: { node: NodeView; byHand: boolean }) {
   const memory = memoryOf(node.capacity)
   return (
     <div className="flex flex-col gap-6">
-      <Sheet>
+      <Card>
         <Entry
           health="ok"
           title={t("addServer.joined", node.name)}
@@ -391,7 +406,7 @@ function Joined({ node, byHand }: { node: NodeView; byHand: boolean }) {
             <Link
               to="/cluster/servers/$server"
               params={{ server: node.name }}
-              className={buttonVariants({ variant: "outline", size: "sm" })}
+              className={buttonVariants({ variant: "secondary" })}
             >
               {t("node.view", node.name)}
             </Link>
@@ -401,9 +416,9 @@ function Joined({ node, byHand }: { node: NodeView; byHand: boolean }) {
             <p className="text-secondary">{t("addServer.size", cores(cpu), size(memory))}</p>
           ) : null}
         </Entry>
-      </Sheet>
+      </Card>
       <Part title={t("addServer.after")}>
-        <Sheet>
+        <Card>
           {byHand && !managesCluster(node) ? (
             <Line title={t("addServer.revoke")}>
               <p className="text-pretty text-secondary">{t("addServer.revoke.how")}</p>
@@ -415,7 +430,7 @@ function Joined({ node, byHand }: { node: NodeView; byHand: boolean }) {
           <Line title={t("addServer.loss")}>
             <p className="text-pretty text-secondary">{t("addServer.loss.how")}</p>
           </Line>
-        </Sheet>
+        </Card>
       </Part>
     </div>
   )

@@ -79,7 +79,7 @@ export function ProjectMap({
   const presence = usePresence(Boolean(selected && open))
 
   return (
-    <div data-map-row className="relative flex min-h-140 flex-1 border-t border-main">
+    <div data-map-row className="relative flex min-h-140 flex-1 border-t border-border">
       <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
         <Graph project={project} data={data} selected={selected} onOpen={onSelect} />
       </div>
@@ -421,7 +421,7 @@ function Graph({
 
         {hovered ? (
           <div
-            className="pointer-events-none absolute top-(--y) left-(--x) z-10 -translate-x-1/2 -translate-y-tooltip rounded-lg border border-border-popover bg-popover px-2 py-1 type-micro font-medium whitespace-nowrap text-popover-foreground shadow-xs"
+            className="pointer-events-none absolute top-(--y) left-(--x) z-10 -translate-x-1/2 -translate-y-tooltip rounded-lg border border-border bg-popover px-2 py-1 type-micro font-medium whitespace-nowrap text-popover-foreground shadow-xs"
             style={{ "--x": px(hovered.mid.x), "--y": px(hovered.mid.y) }}
           >
             <span className="mr-1.5 opacity-60">
@@ -608,7 +608,7 @@ function CardBadges({ service }: { service: Service }) {
   if (!first && !scheduled) return null
   return (
     <span className="flex min-w-0 gap-1">
-      {scheduled ? <Badge variant="secondary">{t("lane.scheduled")}</Badge> : null}
+      {scheduled ? <Badge variant="neutral">{t("lane.scheduled")}</Badge> : null}
       {first ? (
         <Badge variant={first.severity}>{t(`origin.${originOf(first).origin}`)}</Badge>
       ) : null}

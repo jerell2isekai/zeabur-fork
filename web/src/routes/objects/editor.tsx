@@ -109,7 +109,7 @@ export function ObjectEditor(asked: Asked) {
     wanted.current = undefined
   }
   return (
-    <PageColumn gap="sm" className="my-3 min-h-0 flex-1 md:my-6">
+    <PageColumn className="my-3 min-h-0 flex-1 md:my-6">
       <Title project={project} known={known} />
       {placement ? <RefusedSome errors={placement.errors} /> : null}
       <div className="flex min-h-0 flex-1 flex-col overflow-clip rounded-lg border bg-card has-[.cm-focused]:border-ring sm:flex-row">
@@ -213,12 +213,7 @@ function DiscardOne({ edits, objectKey }: { edits: ObjectEdits; objectKey: strin
   const edit = edits.edits[objectKey]
   if (!edit || edits.list.length === 1) return null
   return (
-    <Button
-      variant="outline"
-      size="sm"
-      className="self-start"
-      onClick={() => edits.drop(objectKey)}
-    >
+    <Button variant="secondary" className="self-start" onClick={() => edits.drop(objectKey)}>
       {t("objects.discardOne")}
     </Button>
   )
@@ -392,7 +387,7 @@ function Yaml({
         editable={editable}
         unchecked={editable && schema.isError}
       />
-      <Suspense fallback={<Skeleton variant="card" className="min-h-0 flex-1" />}>
+      <Suspense fallback={<Skeleton className="min-h-0 flex-1" />}>
         <YamlEditor
           key={`${objectKey} ${edits.generation} ${editable} ${base}`}
           initial={edit?.text ?? base}

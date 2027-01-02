@@ -116,7 +116,6 @@ export function StorageClassField({
   return (
     <FormField label={fieldLabel} hint={hint} errors={errors}>
       <Select
-        size="sm"
         className="w-full"
         value={chosen?.name ?? ""}
         disabled={disabled || (chosen !== undefined && classes.length < 2)}

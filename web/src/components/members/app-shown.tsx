@@ -49,13 +49,7 @@ export function useAppShown(
         </dl>
       </div>
     ),
-    footer: secret ? (
-      footer
-    ) : (
-      <Button size="sm" onClick={onDone}>
-        {t("link.done")}
-      </Button>
-    ),
+    footer: secret ? footer : <Button onClick={onDone}>{t("link.done")}</Button>,
   }
 }
 

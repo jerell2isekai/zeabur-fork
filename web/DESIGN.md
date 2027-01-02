@@ -6,10 +6,11 @@ preview them in its Storybook). Build from its components and their variants rat
 look-alikes; `src/styles/app.css` imports it and adds only this interface's layout tokens.
 
 - **Tokens**: zGray surfaces and text (`text-main`, `text-secondary`, `text-tertiary`,
-  `bg-surface-page`, `border-main`, `*-v2-*`), Zeabur OSS violet for actions and the current place,
+  `bg-surface-page`, `border-border`, `divide-rule`), Zeabur OSS violet for actions and the current place,
   orange-red for danger, and shadcn/ui's theme variables mapped onto them, light and dark.
 - **Status**: `ok`, `progress`, `warn`, `fail`, `idle`, each with `-soft` (pill fill) and
-  `-strong` (pill text). A pill (Badge, dot and one word) where there is room, a bare dot in
+  `-strong` (pill text). A pill (Badge, dot and one word) where there is room, a dot
+  with its word and no fill in tables (`StatusText`), a bare dot in
   dense places with its word in a tooltip.
 - **Type**: Geist and Geist Mono, self-hosted; the `type-*` roles (`type-title`, `type-heading`,
   `type-body`, `type-meta`, `type-label`, `type-micro`, `type-nano`, `type-figure`); `type-mono`
@@ -20,17 +21,19 @@ look-alikes; `src/styles/app.css` imports it and adds only this interface's layo
 - **Replicas** are said in words first, "2/3" (ready out of desired).
 - **Bars** are `Meter` (a value on a track, a request as a mark) or `MeterStack` (parts of a
   whole); no bar of its own.
-- **Tabs** of a page are a `PageTabsList` (`components/page-tabs.tsx`): words on the page, the chosen
-  one underlined. A switch inside a page is the segmented `TabsList`. A service's tabs each have an icon (none on a phone, where the tabs also tighten so short labels fit; a row
+- **Tabs** of a page are a `TabsList`: words on the page, the chosen one underlined. A switch inside
+  a page is a `Segmented`. A service's tabs each have an icon (none on a phone, where the tabs also tighten so short labels fit; a row
   that still overflows scrolls with its far edge faded), no counts. Vertical tabs are sidebar rows; a long page's parts are a
   `SectionNav` beside it.
-- **Sections** (`components/section.tsx`) are how a page is divided: a `Section` is a title on
-  the page, with its count and one action at the right, over one white `Sheet`. A sheet never
-  holds another. Its rows are `Facts` (label, value, action) or `Entry` (a state's dot, a title,
-  what to do). A long list folds with `FoldedRows`. Where the title belongs in a grey header, with
-  the link to the full list at its right, use `Group`.
-- **Rows with an outcome** (a backup, a restore, a cause) are `ListRow` in a
-  `Container variant="list"`: a dot, a title, one line, its buttons at the end.
+- **Sections** are how a page is divided: a title on the page, above its card, always in
+  `type-heading`. It is the design system's `Section`, with its count beside the title and its action
+  at the right. When it holds one white `Card`, as most do, use `Section` from
+  `components/section.tsx`. A card never holds another card.
+- **An action beside a title** is quiet text that ends at the card's edge: `TitleAction`, or
+  `TitleLink` for a page (`components/title-action.tsx`). It is never a framed button. An
+  action that adds something starts with a plus, and one that opens something else ends with a caret.
+- **Rows** of a card are `ListRow` (a name, one line, its buttons at the end), `Facts` (label, value,
+  action) or `Entry` (a state's dot, a title, what to do). A long list folds with `FoldedRows`.
 - **Facts on an overview** are one line each, label beside value (above it on a phone in English).
   A value that leads somewhere is a `LineButton`, any other a `FactValue`.
 - **Needs attention** is the only section that says something is wrong. It comes first, worst
@@ -38,10 +41,12 @@ look-alikes; `src/styles/app.css` imports it and adds only this interface's layo
   a quiet button. The rest of the page shows a state, not advice.
 - **Explain**: a word a first-time reader may not know has a dotted underline and opens one
   sentence. Use it for the term's first place on a page.
-- **Columns**: a service's page in `max-w-content`; Home, Projects and the project's lists in
-  `max-w-6xl`; project settings in `max-w-4xl`; the project's map takes the whole pane.
+- **Width**: every page is one `PageColumn` of the default width, so titles, tabs and content share
+  their edges and do not move from page to page. Only the project's map takes the whole pane.
+- **Spacing**: 24 px under the tabs, 24 px between two sections, 12 px between a title and its card,
+  16 px at the sides of a row. Every card corner is `rounded-lg`.
 - **Pages** start with `PageHeader`. An overview puts its key figures under it in a `StatGroup`;
-  lists are tables in a bordered card with Table `ruled`; where one does not fit a phone, it
+  lists are tables in a `Card`; where one does not fit a phone, it
   becomes rows with the same facts. A name, a namespace or an object
   truncates rather than wrapping, with the whole of it in `title`.
 - **An empty page**, tab or list is an `EmptyPage` (`components/empty-page.tsx`): an icon in a small
@@ -72,8 +77,7 @@ the design system's components by their import (`componentImports` in `.oxlintrc
 - **Variant over restyle** (`no-restyle`, layout allowed): a page may place and size a component
   (`flex`, `w-24`, `mt-2`, `relative`) but not change its colour, type, spacing or shape. A
   treatment used more than once becomes a variant or size in the design system in shadcn/ui's
-  style (cva): Badge's status tones, Table `ruled`, Card `list`, Tabs `page`, ToggleGroup
-  `segmented`, PopoverTrigger `ghost`/`plain`, Skeleton `card`. A one-off goes on a wrapper
+  style (cva): Badge's status tones, CollapsibleTrigger `row`, PopoverTrigger `ghost`/`plain`, Skeleton `card`. A one-off goes on a wrapper
   element.
 - **Tokens, not arbitrary values** (`no-arbitrary-values`, `no-raw-colors`, `no-unknown-classes`):
   the `type-*` roles (plus `type-nano` 10/14 for counts, axes and key hints), the spacing scale
@@ -422,7 +426,8 @@ for an object a tool manages or the person may not change. A database or object 
 with `storeTitle`; its Kubernetes name stays in links and plans.
 
 **Service drafts** collect Networking, Variables and Settings in a sticky `DraftBar`. Its buttons
-stay at the end of the text at every width; details, progress and logs are links in the sentence.
+are at the end of the text, and below it on a phone; details, progress and logs are links in the
+sentence.
 Apply gets one plan and uses its writes unchanged, and opens the dialog when the server asks for a
 reason the bar does not say. Scratch space (`emptyDir`) that is emptied is named in the bar and
 does not ask. While the page is open the bar reports refusals, replacement progress from the

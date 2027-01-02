@@ -16,9 +16,7 @@ export const LogsTab = lazy(() =>
 )
 
 export const frame = (child: ReactNode) => (
-  <Suspense fallback={<Skeleton variant="card" className="min-h-96 w-full flex-1" />}>
-    {child}
-  </Suspense>
+  <Suspense fallback={<Skeleton className="min-h-96 w-full flex-1" />}>{child}</Suspense>
 )
 
 export type Source = "app" | "requests" | "events"

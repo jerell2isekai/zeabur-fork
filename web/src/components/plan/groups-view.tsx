@@ -1,5 +1,4 @@
 import { useState, type ReactNode } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
 import MagnifyingGlassIcon from "~icons/ph/magnifying-glass"
 
 import {
@@ -14,9 +13,9 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@zeabur-oss/design-system/components/collapsible"
-import { TableContainer } from "@zeabur-oss/design-system/components/table"
 import { useT, type Translate } from "@/i18n"
 import { cn } from "@/lib/utils"
+import { Card } from "@zeabur-oss/design-system/components/card"
 
 /** From this many rows a filter box is offered. */
 const FILTER_FROM = 12
@@ -99,7 +98,6 @@ export function PlanGroups({
               }
             >
               <CollapsibleTrigger variant="disclosure">
-                <CaretRightIcon aria-hidden="true" />
                 <span className="font-medium text-main">{group.title}</span>
                 <span className="ml-1 text-muted-foreground tabular-nums">{group.meta}</span>
               </CollapsibleTrigger>
@@ -119,7 +117,7 @@ export function PlanGroups({
 function RowsTable({ head, rows, joiner }: { head: string[]; rows: Row[]; joiner?: ReactNode }) {
   const columns = head.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"
   return (
-    <TableContainer>
+    <Card>
       <div role="table" className="max-h-80 overflow-y-auto text-sm">
         <div
           role="row"
@@ -165,7 +163,7 @@ function RowsTable({ head, rows, joiner }: { head: string[]; rows: Row[]; joiner
           })}
         </div>
       </div>
-    </TableContainer>
+    </Card>
   )
 }
 

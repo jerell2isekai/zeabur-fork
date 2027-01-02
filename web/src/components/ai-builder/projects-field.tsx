@@ -51,7 +51,6 @@ export function ProjectsField({
         <p className="type-body text-secondary">{t("roles.noProjects")}</p>
       ) : (
         <Card
-          variant="list"
           role="group"
           aria-label={t("aiBuilder.projects")}
           className="max-h-96 overflow-y-auto"

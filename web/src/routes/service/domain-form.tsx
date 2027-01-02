@@ -150,15 +150,10 @@ export function HostDialog({
                       onClick={() => review(form.state.values.host, true)}
                     />
                   ) : null}
-                  <Button type="button" variant="ghost" size="sm" onClick={onCancel}>
+                  <Button type="button" variant="ghost" onClick={onCancel}>
                     {t("edit.cancel")}
                   </Button>
-                  <Button
-                    type="submit"
-                    size="sm"
-                    disabled={!canSubmit}
-                    loading={publish?.deploying}
-                  >
+                  <Button type="submit" disabled={!canSubmit} loading={publish?.deploying}>
                     {t(publish ? "net.makePublic" : "draft.add")}
                   </Button>
                 </>

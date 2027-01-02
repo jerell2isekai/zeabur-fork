@@ -33,7 +33,7 @@ import {
   type AiForm,
   type AiSettings,
 } from "@/model/ai-builder"
-import { Button, buttonVariants } from "@zeabur-oss/design-system/components/button"
+import { Button } from "@zeabur-oss/design-system/components/button"
 import { Card, CardRow } from "@zeabur-oss/design-system/components/card"
 import { Input } from "@zeabur-oss/design-system/components/input"
 import { Select } from "@zeabur-oss/design-system/components/select"
@@ -148,15 +148,10 @@ function reviewStep({
     body: <PlanDiffs writes={plan.writes} describe={<PlanLines plan={plan} request={request} />} />,
     footer: (
       <div className="flex items-center justify-end gap-2">
-        <Button variant="ghost" size="sm" disabled={saving} onClick={onBack}>
+        <Button variant="ghost" disabled={saving} onClick={onBack}>
           {t("plan.back")}
         </Button>
-        <Button
-          size="sm"
-          loading={saving}
-          disabled={plan.writes.length === 0}
-          onClick={() => onSave(review)}
-        >
+        <Button loading={saving} disabled={plan.writes.length === 0} onClick={() => onSave(review)}>
           {t("projectSettings.save")}
         </Button>
       </div>
@@ -258,9 +253,9 @@ function SignIn({ name, onUseKey }: { name: string; onUseKey: () => void }) {
   return (
     <div role="group" aria-label={t("aiBuilder.signIn")} className="flex flex-col gap-1.5">
       <span className="type-body font-medium text-main">{t("aiBuilder.signIn")}</span>
-      <Card variant="list">
+      <Card>
         <CardRow label={name} description={t("aiBuilder.identityHint")}>
-          <Button type="button" variant="outline" size="sm" onClick={onUseKey}>
+          <Button type="button" variant="secondary" onClick={onUseKey}>
             {t("aiBuilder.useKey")}
           </Button>
         </CardRow>
@@ -353,7 +348,7 @@ function External({ href, children }: { href: string; children: ReactNode }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={buttonVariants({ variant: "link", size: "xs" })}
+      className="inline-flex items-center gap-1.5 text-sm text-brand underline-offset-4 hover:underline"
     >
       {children}
       <ArrowSquareOutIcon aria-hidden="true" data-icon="inline-end" />

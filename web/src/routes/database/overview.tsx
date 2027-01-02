@@ -70,7 +70,7 @@ export function DatabaseOverview({
     : undefined
   return (
     <div className="@container">
-      <div className="flex flex-col gap-4 @3xl:gap-5">
+      <div className="flex flex-col gap-6">
         <Restored all={all} project={project} database={database} />
         <StoreNumbers
           project={project}
@@ -329,8 +329,7 @@ function RseqNote({ project, database }: { project: string; database: Database }
           <p>{t("db.rseq.missing")}</p>
           <GateTip gate={gate}>
             <Button
-              variant="outline"
-              size="sm"
+              variant="secondary"
               onClick={() =>
                 planner.ask(zeabur.planPerThreadCaches(project, database.engine, database.name), {
                   title: t("db.rseq.plan", database.name),

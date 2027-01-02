@@ -50,9 +50,9 @@ test.describe("with the kubectl terminal", () => {
 
 test("the list of servers stays chosen after a reload", async ({ page }) => {
   await page.goto("/cluster")
-  await page.getByRole("tab", { name: "List" }).click()
+  await page.getByRole("button", { name: "List" }).click()
   await page.reload()
-  await expect(page.getByRole("tab", { name: "List" })).toHaveAttribute("aria-selected", "true")
+  await expect(page.getByRole("button", { name: "List" })).toHaveAttribute("aria-pressed", "true")
   const servers = page.getByRole("list", { name: "Servers" })
   await expect(servers.getByRole("button", { name: "Actions for vps-1" })).toBeVisible()
 })

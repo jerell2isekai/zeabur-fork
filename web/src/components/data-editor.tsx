@@ -7,7 +7,6 @@ import EyeSlashIcon from "~icons/ph/eye-slash"
 import GitBranchIcon from "~icons/ph/git-branch"
 import PlusIcon from "~icons/ph/plus"
 import TrashIcon from "~icons/ph/trash"
-import XIcon from "~icons/ph/x"
 
 import { useDraft } from "@/components/plan/draft"
 import type { Schemas } from "@/api/client"
@@ -22,12 +21,7 @@ import { YamlButton } from "@/components/plan/yaml-button"
 import { Problem } from "@/components/problem"
 import { Badge } from "@zeabur-oss/design-system/components/badge"
 import { Button } from "@zeabur-oss/design-system/components/button"
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogTitle,
-} from "@zeabur-oss/design-system/components/dialog"
+import { Drawer } from "@zeabur-oss/design-system/components/drawer"
 import { Input } from "@zeabur-oss/design-system/components/input"
 import { Textarea } from "@zeabur-oss/design-system/components/textarea"
 import { useT } from "@/i18n"
@@ -99,8 +93,8 @@ function ValueActions({
       <>
         <span className="type-meta text-muted-foreground">{t("data.bytes", bytes.length)}</span>
         <Button
-          variant="muted"
-          size="icon-xs"
+          variant="ghost"
+          icon
           aria-label={t("data.download", name)}
           title={t("data.download", name)}
           onClick={() => download(name, bytes)}
@@ -113,7 +107,7 @@ function ValueActions({
   const label = hidden ? t("data.show", name) : t("data.hide", name)
   return (
     <>
-      <Button variant="muted" size="icon-xs" aria-label={label} title={label} onClick={onToggle}>
+      <Button variant="ghost" icon aria-label={label} title={label} onClick={onToggle}>
         {hidden ? <EyeIcon aria-hidden="true" /> : <EyeSlashIcon aria-hidden="true" />}
       </Button>
       <CopyButton value={current} />
@@ -136,8 +130,8 @@ function RemoveButton({
   const label = removed ? t("edit.undo", name) : t("edit.remove", name)
   return (
     <Button
-      variant="muted"
-      size="icon-xs"
+      variant="ghost"
+      icon
       disabled={locked}
       aria-label={label}
       title={label}
@@ -174,7 +168,6 @@ function ValueInput({
     <FormField label={name} hideLabel>
       {hidden ? (
         <Input
-          size="sm"
           mono
           type="password"
           autoComplete="new-password"
@@ -193,7 +186,6 @@ function ValueInput({
         />
       ) : (
         <Textarea
-          size="sm"
           mono
           rows={Math.min(6, Math.max(1, shown.split("\n").length))}
           value={shown}
@@ -302,7 +294,7 @@ function Readers({ readers }: { readers: readonly { kind: string; name: string }
     <p className="flex flex-wrap items-center gap-1.5 type-meta text-muted-foreground">
       {t("data.readers")}
       {readers.map((w) => (
-        <Badge key={`${w.kind}/${w.name}`} variant="outline" translate="no">
+        <Badge key={`${w.kind}/${w.name}`} variant="neutral" translate="no">
           {w.name}
         </Badge>
       ))}
@@ -331,7 +323,7 @@ function SaveButtons({
       {count === 0 ? (
         <span className="type-meta text-muted-foreground">{t("data.noChanges")}</span>
       ) : null}
-      <Button size="sm" disabled={disabled} onClick={onSave}>
+      <Button disabled={disabled} onClick={onSave}>
         {t(drafting ? "draft.add" : "action.save")}
       </Button>
     </span>
@@ -382,165 +374,153 @@ export function DataEditor({
   const { form, problem, locked } = useDataEdit(data, Boolean(managed) || !gate.open, save)
 
   return (
-    <Dialog open onOpenChange={(open) => (open ? undefined : onClose())}>
-      <DialogContent variant="panel">
-        <div className="flex items-center gap-2 border-b px-6 py-3">
-          <DialogTitle className="flex min-w-0 flex-1 items-baseline">
-            <span className="truncate font-mono" translate="no">
-              {name}
-            </span>
-            <span className="ml-2 shrink-0 type-meta font-normal text-muted-foreground">
-              {kind}
-            </span>
-          </DialogTitle>
-          {managed ? (
-            <Badge variant="outline">
-              <GitBranchIcon aria-hidden="true" />
-              {t("common.managedBy", managed)}
-            </Badge>
-          ) : null}
-          <DialogClose
-            render={
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                className="-mr-1"
-                aria-label={t("common.close")}
-              />
-            }
-          >
-            <XIcon aria-hidden="true" />
-          </DialogClose>
-        </div>
-        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-6 py-5">
-          <Readers readers={readers} />
-          {managed ? (
-            <p className="rounded-lg border border-dashed px-3 py-2 text-sm text-muted-foreground">
-              {t("ops.managedEdit", managed)}
-            </p>
-          ) : (
-            <GateNote gate={gate} />
+    <Drawer
+      open
+      onOpenChange={(open) => (open ? undefined : onClose())}
+      className="sm:max-w-2xl"
+      closeLabel={t("common.close")}
+      title={
+        <>
+          <span className="font-mono" translate="no">
+            {name}
+          </span>{" "}
+          <span className="type-meta font-normal text-secondary">{kind}</span>
+        </>
+      }
+      description={
+        managed ? (
+          <Badge variant="neutral">
+            <GitBranchIcon aria-hidden="true" />
+            {t("common.managedBy", managed)}
+          </Badge>
+        ) : undefined
+      }
+      footer={
+        <form.Subscribe selector={(s) => dataChangesOf(s.values).length}>
+          {(count) => (
+            <SaveButtons
+              count={count}
+              locked={locked}
+              onYaml={() => save(form.state.values, true)}
+              onSave={() => void form.handleSubmit()}
+            />
           )}
-          <SaveProblem problem={problem} data={data} />
-          {pending ? (
-            <LoadingRows label={t("common.loading")} rows={4} />
-          ) : error ? (
-            <Problem error={error} />
-          ) : (
-            <ul className="flex flex-col divide-y rounded-lg border" aria-label={`${kind} ${name}`}>
-              <form.Field name="edits">
-                {(f) =>
-                  keys.map((key) => {
-                    const edits = f.state.value
-                    const hit = key === highlight
-                    return (
-                      <KeyRow
-                        key={key}
-                        name={key}
-                        current={values[key] ?? ""}
-                        bytes={binary[key]}
-                        hidden={kind === "Secret" && !visible.has(key)}
-                        secret={kind === "Secret"}
-                        edit={Object.hasOwn(edits, key) ? edits[key] : undefined}
-                        locked={locked}
-                        highlight={hit}
-                        rowRef={hit ? scrollTo : undefined}
-                        onToggle={() => toggle(key)}
-                        onEdit={(next) => {
-                          const { [key]: _dropped, ...rest } = edits
-                          f.handleChange(next ? { ...rest, [key]: next } : rest)
-                        }}
-                      />
-                    )
-                  })
-                }
-              </form.Field>
-              {data.unavailable.map((key) => (
-                <li key={key} className="px-3 py-2.5 type-meta">
-                  {key} {t("data.unavailable")}
-                </li>
-              ))}
-              {binaryKeys.map((key) => (
-                <li key={key} className="flex items-center gap-2 px-3 py-2.5">
-                  <span className="min-w-0 flex-1 truncate font-mono text-xs" translate="no">
-                    {key}
-                  </span>
-                  <span className="type-meta text-muted-foreground">{t("data.binary")}</span>
-                </li>
-              ))}
-              <form.Field name="added" mode="array">
-                {(rows) =>
-                  rows.state.value.map((row, index) => (
-                    <li key={row.id} className="flex flex-col gap-1.5 px-3 py-2.5">
-                      <span className="flex items-center gap-2">
-                        <form.Field name={`added[${index}].key`}>
-                          {(f) => (
-                            <FormField label={t("data.key")} hideLabel className="flex-1">
-                              <Input
-                                size="sm"
-                                mono
-                                placeholder={t("data.key")}
-                                value={f.state.value}
-                                onChange={(event) => f.handleChange(event.target.value)}
-                              />
-                            </FormField>
-                          )}
-                        </form.Field>
-                        <Button
-                          variant="muted"
-                          size="icon-xs"
-                          aria-label={t("edit.remove", row.key)}
-                          onClick={() => rows.removeValue(index)}
-                        >
-                          <TrashIcon aria-hidden="true" />
-                        </Button>
-                      </span>
-                      <form.Field name={`added[${index}].value`}>
+        </form.Subscribe>
+      }
+    >
+      <div className="flex flex-col gap-4">
+        <Readers readers={readers} />
+        {managed ? (
+          <p className="rounded-lg border border-dashed px-3 py-2 text-sm text-muted-foreground">
+            {t("ops.managedEdit", managed)}
+          </p>
+        ) : (
+          <GateNote gate={gate} />
+        )}
+        <SaveProblem problem={problem} data={data} />
+        {pending ? (
+          <LoadingRows label={t("common.loading")} rows={4} />
+        ) : error ? (
+          <Problem error={error} />
+        ) : (
+          <ul className="flex flex-col divide-y rounded-lg border" aria-label={`${kind} ${name}`}>
+            <form.Field name="edits">
+              {(f) =>
+                keys.map((key) => {
+                  const edits = f.state.value
+                  const hit = key === highlight
+                  return (
+                    <KeyRow
+                      key={key}
+                      name={key}
+                      current={values[key] ?? ""}
+                      bytes={binary[key]}
+                      hidden={kind === "Secret" && !visible.has(key)}
+                      secret={kind === "Secret"}
+                      edit={Object.hasOwn(edits, key) ? edits[key] : undefined}
+                      locked={locked}
+                      highlight={hit}
+                      rowRef={hit ? scrollTo : undefined}
+                      onToggle={() => toggle(key)}
+                      onEdit={(next) => {
+                        const { [key]: _dropped, ...rest } = edits
+                        f.handleChange(next ? { ...rest, [key]: next } : rest)
+                      }}
+                    />
+                  )
+                })
+              }
+            </form.Field>
+            {data.unavailable.map((key) => (
+              <li key={key} className="px-3 py-2.5 type-meta">
+                {key} {t("data.unavailable")}
+              </li>
+            ))}
+            {binaryKeys.map((key) => (
+              <li key={key} className="flex items-center gap-2 px-3 py-2.5">
+                <span className="min-w-0 flex-1 truncate font-mono text-xs" translate="no">
+                  {key}
+                </span>
+                <span className="type-meta text-muted-foreground">{t("data.binary")}</span>
+              </li>
+            ))}
+            <form.Field name="added" mode="array">
+              {(rows) =>
+                rows.state.value.map((row, index) => (
+                  <li key={row.id} className="flex flex-col gap-1.5 px-3 py-2.5">
+                    <span className="flex items-center gap-2">
+                      <form.Field name={`added[${index}].key`}>
                         {(f) => (
-                          <FormField label={t("vars.value")} hideLabel>
-                            <Textarea
-                              size="sm"
+                          <FormField label={t("data.key")} hideLabel className="flex-1">
+                            <Input
                               mono
-                              placeholder={t("vars.value")}
-                              rows={1}
+                              placeholder={t("data.key")}
                               value={f.state.value}
                               onChange={(event) => f.handleChange(event.target.value)}
                             />
                           </FormField>
                         )}
                       </form.Field>
-                    </li>
-                  ))
-                }
-              </form.Field>
-            </ul>
-          )}
-          <div>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={locked}
-              onClick={() => form.pushFieldValue("added", newRow())}
-            >
-              <PlusIcon aria-hidden="true" data-icon="inline-start" />
-              {t("data.addKey")}
-            </Button>
-          </div>
+                      <Button
+                        variant="ghost"
+                        icon
+                        aria-label={t("edit.remove", row.key)}
+                        onClick={() => rows.removeValue(index)}
+                      >
+                        <TrashIcon aria-hidden="true" />
+                      </Button>
+                    </span>
+                    <form.Field name={`added[${index}].value`}>
+                      {(f) => (
+                        <FormField label={t("vars.value")} hideLabel>
+                          <Textarea
+                            mono
+                            placeholder={t("vars.value")}
+                            rows={1}
+                            value={f.state.value}
+                            onChange={(event) => f.handleChange(event.target.value)}
+                          />
+                        </FormField>
+                      )}
+                    </form.Field>
+                  </li>
+                ))
+              }
+            </form.Field>
+          </ul>
+        )}
+        <div>
+          <Button
+            variant="secondary"
+            disabled={locked}
+            onClick={() => form.pushFieldValue("added", newRow())}
+          >
+            <PlusIcon aria-hidden="true" data-icon="inline-start" />
+            {t("data.addKey")}
+          </Button>
         </div>
-        <div className="flex flex-wrap items-center gap-3 border-t px-6 py-3">
-          <form.Subscribe selector={(s) => dataChangesOf(s.values).length}>
-            {(count) => (
-              <SaveButtons
-                count={count}
-                locked={locked}
-                onYaml={() => save(form.state.values, true)}
-                onSave={() => void form.handleSubmit()}
-              />
-            )}
-          </form.Subscribe>
-        </div>
-        {planner.dialog}
-      </DialogContent>
-    </Dialog>
+      </div>
+      {planner.dialog}
+    </Drawer>
   )
 }

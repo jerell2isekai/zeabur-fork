@@ -93,13 +93,7 @@ export function LabelsDrawer({
           ))}
           <p className="type-meta text-secondary">{t("labels.example")}</p>
         </div>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="self-start"
-          onClick={() => add()}
-        >
+        <Button type="button" variant="secondary" className="self-start" onClick={() => add()}>
           {t("labels.add")}
         </Button>
         {save.isError ? <Problem error={save.error} /> : null}
@@ -127,8 +121,7 @@ function Elsewhere({
             <Button
               key={text}
               type="button"
-              variant="outline"
-              size="xs"
+              variant="secondary"
               aria-label={t("labels.addOne", text)}
               onClick={() => onAdd(key, value)}
             >
@@ -184,7 +177,7 @@ function Row({
         <Button
           type="button"
           variant="ghost"
-          size="icon-sm"
+          icon
           aria-label={t("labels.remove", n)}
           onClick={onRemove}
         >

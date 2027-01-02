@@ -97,7 +97,7 @@ export function SourceSection({
   const { branch, title, digest } = sourceOf(t, build)
   return (
     <section aria-label={several ? `${t("part.build")} ${container}` : t("part.build")}>
-      <Card variant="list">
+      <Card>
         <SourceTrouble project={project} service={service} build={build} waiting={waiting} />
         <Row
           stackActions
@@ -114,7 +114,7 @@ export function SourceSection({
           actions={
             <span className="flex flex-wrap items-center justify-end gap-1">
               {isTask(service.kind) ? null : (
-                <Button variant="ghost" size="sm" onClick={() => onTab("build")}>
+                <Button variant="ghost" onClick={() => onTab("build")}>
                   {t("builds.settings")}
                 </Button>
               )}
@@ -124,19 +124,13 @@ export function SourceSection({
               {waiting ? null : (
                 <>
                   <GateTip gate={gate}>
-                    <Button variant="secondary" size="sm" onClick={() => rebuild()}>
+                    <Button variant="secondary" onClick={() => rebuild()}>
                       {t("builds.rebuild")}
                     </Button>
                   </GateTip>
                   <Menu>
                     <MenuTrigger
-                      render={
-                        <Button
-                          variant="ghost"
-                          size="icon-sm"
-                          aria-label={t("builds.moreActions")}
-                        />
-                      }
+                      render={<Button variant="ghost" icon aria-label={t("builds.moreActions")} />}
                     >
                       <DotsThreeIcon aria-hidden="true" />
                     </MenuTrigger>
@@ -227,7 +221,6 @@ function Newest({
   const button = (
     <Button
       variant={current === false ? "default" : "secondary"}
-      size="sm"
       disabled={!!managed}
       onClick={() => onDeploy(latestImage)}
     >
@@ -290,7 +283,7 @@ function SourceTrouble({
         <NotBuildable project={project} build={build} />
       ) : null}
       {build.suspended ? <Entry health="warn" title={t("builds.suspended")} /> : null}
-      <div className="px-5 pb-4 empty:hidden">{progress}</div>
+      <div className="px-4 pb-4 empty:hidden">{progress}</div>
     </>
   )
 }
@@ -374,8 +367,7 @@ function Refused({
           </FormField>
         ) : (
           <Button
-            variant="outline"
-            size="sm"
+            variant="secondary"
             className="self-start"
             disabled={show.isPending}
             onClick={() => show.mutate()}
@@ -410,11 +402,7 @@ export function UploadAction({
   return (
     <>
       <GateTip gate={gate}>
-        <Button
-          variant={primary ? "default" : "outline"}
-          size="sm"
-          onClick={() => setUploading(true)}
-        >
+        <Button variant={primary ? "default" : "secondary"} onClick={() => setUploading(true)}>
           <UploadSimpleIcon aria-hidden="true" data-icon="inline-start" />
           {t("builds.upload")}
         </Button>

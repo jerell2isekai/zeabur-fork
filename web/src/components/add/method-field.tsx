@@ -45,7 +45,6 @@ export function MethodField({
         }
       >
         <Select
-          size="sm"
           className="w-full"
           value={auto?.chosen ? "auto" : value}
           onValueChange={(next) => onChange(next as BuildMethod | "auto")}

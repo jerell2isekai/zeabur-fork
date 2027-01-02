@@ -175,21 +175,21 @@ function SelectionBar({
     .filter((a) => a.id === "move" || a.id === "restart")
     .reverse()
   return (
-    <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-2 rounded-xl border bg-card p-2 shadow-sm">
+    <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-2 rounded-xl border bg-card p-2 shadow-xs">
       <span role="status" className="px-1 text-sm font-medium">
         {t("serviceMenu.selected", chosen.length)} {hidden ? t("serviceMenu.hidden", hidden) : null}
       </span>
-      <Button size="sm" variant="ghost" onClick={all}>
+      <Button variant="ghost" onClick={all}>
         {t("files.selectAll")}
       </Button>
       <div className="ml-auto flex flex-wrap items-center gap-2">
         {actions.map((action) => (
-          <Button key={action.id} variant="outline" size="sm" onClick={action.run}>
+          <Button key={action.id} variant="secondary" onClick={action.run}>
             <action.icon aria-hidden="true" />
             {action.label}
           </Button>
         ))}
-        <Button variant="ghost" size="icon-sm" aria-label={t("serviceMenu.clear")} onClick={clear}>
+        <Button variant="ghost" icon aria-label={t("serviceMenu.clear")} onClick={clear}>
           <XIcon aria-hidden="true" />
         </Button>
       </div>

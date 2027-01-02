@@ -191,7 +191,7 @@ function AppValuesDrawer({
       step={shown}
       onClose={onClose}
       footer={
-        <Button size="sm" variant="outline" onClick={onEdit}>
+        <Button variant="secondary" onClick={onEdit}>
           {t("apps.edit")}
         </Button>
       }
@@ -245,11 +245,10 @@ function Action({
 }) {
   const [asking, setAsking] = useState(false)
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-v2-border pt-4">
+    <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
       <p className="text-pretty text-secondary">{hint}</p>
       <Button
-        size="sm"
-        variant={destructive ? "secondary-destructive" : "outline"}
+        variant={destructive ? "secondary-destructive" : "secondary"}
         onClick={() => setAsking(true)}
       >
         {label}

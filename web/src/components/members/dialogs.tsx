@@ -44,11 +44,10 @@ export function ConfirmDialog({
       onClose={onClose}
       footer={
         <>
-          <Button variant="ghost" size="sm" onClick={onClose}>
+          <Button variant="ghost" onClick={onClose}>
             {t("plan.cancel")}
           </Button>
           <Button
-            size="sm"
             variant={consequence !== undefined ? "destructive" : "default"}
             loading={mutation.isPending}
             onClick={() => mutation.mutate()}

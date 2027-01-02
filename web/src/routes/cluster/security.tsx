@@ -95,7 +95,7 @@ function Services({
           health="fail"
           title={t(`findings.stopped.${id}`)}
           action={
-            <Button variant="outline" size="sm" onClick={() => open(id)}>
+            <Button variant="secondary" onClick={() => open(id)}>
               {t("crowdsec.open")}
             </Button>
           }
@@ -108,18 +108,18 @@ function Services({
           {(item) => <ServiceRow item={item} />}
         </FoldedRows>
       ) : errors.length + stopped.length === 0 ? (
-        <EmptyLine className="px-5">
+        <EmptyLine className="px-4">
           {t(absent ? "findings.absent" : waiting ? "findings.waiting" : "findings.none")}
         </EmptyLine>
       ) : null}
       {errors.length > 0 ? (
-        <div className="flex flex-col gap-2 px-5 py-4 type-body">
+        <div className="flex flex-col gap-2 px-4 py-4 type-body">
           <UnreadKinds errors={errors} />
           <p className="text-secondary">{t("findings.ownServices")}</p>
         </div>
       ) : null}
       {scans.scannedAt ? (
-        <p className="px-5 py-3 type-meta text-secondary">
+        <p className="px-4 py-3 type-meta text-secondary">
           {t("findings.scanned", scans.services)}
           <Ago iso={scans.scannedAt} />
         </p>
@@ -146,7 +146,7 @@ function ServiceRow({ item }: { item: Schemas.ServiceFindings }) {
     </>
   )
   const look =
-    "flex min-h-14 w-full items-center gap-3 px-5 py-2.5 text-left type-body focus-inset hover:bg-v2-surface-hover"
+    "flex min-h-14 w-full items-center gap-3 px-4 py-2.5 text-left type-body focus-inset hover:bg-hover"
   // A pod of no service has no page.
   if (!workload)
     return (
@@ -172,16 +172,16 @@ function Installable({ entries }: { entries: ComponentEntry[] }) {
   const open = useOpenComponent()
   return (
     <Section id="security-installable" title={t("components.can")}>
-      <ul className="divide-y divide-v2-border">
+      <ul className="divide-y divide-rule">
         {entries.map(({ component }) => (
-          <li key={component.id} className="flex min-h-14 items-center gap-3 px-5 py-2.5 type-body">
+          <li key={component.id} className="flex min-h-14 items-center gap-3 px-4 py-2.5 type-body">
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="font-medium text-main" translate="no">
                 {component.displayName}
               </span>
               <span className="type-meta text-pretty text-secondary">{summaryOf(component)}</span>
             </div>
-            <Button variant="outline" size="sm" onClick={() => open(component.id)}>
+            <Button variant="secondary" onClick={() => open(component.id)}>
               {t(component.unsupported ? "components.howToInstall" : "settings.installCommand")}
             </Button>
           </li>

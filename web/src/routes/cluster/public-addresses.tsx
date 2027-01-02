@@ -201,7 +201,6 @@ function Addresses({
       <div>
         <Button
           type="button"
-          size="sm"
           variant="ghost"
           onClick={() => setRows((list) => [...list, newRow()])}
         >

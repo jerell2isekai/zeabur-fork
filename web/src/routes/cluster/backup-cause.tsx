@@ -4,7 +4,6 @@ import type { ReactNode } from "react"
 
 import type { Schemas } from "@/api/client"
 import type { Gate } from "@/components/gate"
-import { ListRow } from "@/components/list-row"
 import { useI18n, useT, type Locale, type Translate } from "@/i18n"
 import { formatDayTime } from "@/lib/format"
 import { isRefused } from "@/lib/status"
@@ -12,6 +11,8 @@ import { verdictWords } from "@/model/backup-verdict"
 import { nextStep, type Cause, type NextStep } from "@/model/cluster-backup-page"
 import { Button } from "@zeabur-oss/design-system/components/button"
 import { Card } from "@zeabur-oss/design-system/components/card"
+import { StatusDot } from "@/components/status"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
 
 /** Failures say since when nothing has been backed up. */
 function useTitle(cause: Cause, { verdict }: Schemas.ClusterBackups): string {
@@ -86,7 +87,6 @@ export function CauseCard({
   const button =
     step && (gate.open || READS.has(step)) ? (
       <Button
-        size="sm"
         variant={cause.tone === "ok" || cause.tone === "progress" ? "secondary" : "default"}
         onClick={() => onStep(step)}
       >
@@ -95,11 +95,14 @@ export function CauseCard({
     ) : null
   return (
     <div className="flex flex-col gap-2">
-      <Card variant="list" role="status">
+      <Card role="status">
         <ul>
-          <ListRow tone={cause.tone} title={title} sub={detail || undefined}>
-            {button}
-          </ListRow>
+          <ListRow
+            leading={<StatusDot health={cause.tone} />}
+            title={title}
+            description={detail || undefined}
+            actions={button}
+          />
         </ul>
       </Card>
       {children}

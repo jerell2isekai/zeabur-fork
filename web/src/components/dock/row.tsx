@@ -24,7 +24,7 @@ export function ConnectRow({
         <button
           type="button"
           onClick={onConnect}
-          className={cn(line, "transition-colors hover:bg-v2-surface-hover")}
+          className={cn(line, "transition-colors hover:bg-hover")}
         >
           {children}
           <span className="ml-auto flex shrink-0 items-center gap-1 text-xs font-medium text-secondary">

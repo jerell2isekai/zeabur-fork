@@ -136,7 +136,7 @@ function AllowedProjects({
     <fieldset className="flex flex-col gap-2">
       <legend className="mb-2 type-body font-medium text-main">{t("reach.allowed")}</legend>
       {names.length > 0 ? (
-        <Card variant="list">
+        <Card>
           {names.map((name) => (
             <label
               key={name}

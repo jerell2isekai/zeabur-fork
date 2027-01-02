@@ -94,7 +94,6 @@ function PasskeyRow({ member, passkey }: { member: Member; passkey: Passkey }) {
   const name = passkey.label ?? t("passkey.unnamed")
   const remove = (
     <Button
-      size="xs"
       variant="ghost"
       disabled={passkeyKept(member) !== undefined}
       onClick={() => setRemoving(true)}
@@ -153,7 +152,7 @@ function LinkedRow({ member, linked }: { member: Member; linked: Member["linked"
         />
       }
     >
-      <Button size="xs" variant="ghost" onClick={() => setRemoving(true)}>
+      <Button variant="ghost" onClick={() => setRemoving(true)}>
         {t("linked.remove")}
       </Button>
       {removing ? (
@@ -206,7 +205,7 @@ export function RevokeLink({ name }: { name: string }) {
   })
   return (
     <div className="flex flex-col items-end gap-2">
-      <Button size="xs" variant="ghost" loading={revoke.isPending} onClick={() => revoke.mutate()}>
+      <Button variant="ghost" loading={revoke.isPending} onClick={() => revoke.mutate()}>
         {t("members.revoke")}
       </Button>
       {revoke.isError ? <Problem error={revoke.error} /> : null}

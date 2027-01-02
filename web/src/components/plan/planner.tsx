@@ -15,7 +15,8 @@ import {
   type OnApplied,
   type Open,
 } from "@/components/plan/shell"
-import { PlanDialogPending, PlanStepPending, usePreloadPlan } from "@/components/plan/pending"
+import { PlanDialogPending } from "@/components/plan/dialog-pending"
+import { PlanStepPending, usePreloadPlan } from "@/components/plan/pending"
 import type { Summary } from "@/components/plan/describe"
 import type { Reviewed } from "@/components/plan/replan"
 import { useI18n, useT, type Locale, type Translate } from "@/i18n"

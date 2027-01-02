@@ -1,12 +1,5 @@
 import { Button } from "@zeabur-oss/design-system/components/button"
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@zeabur-oss/design-system/components/empty"
+import { Empty } from "@zeabur-oss/design-system/components/empty"
 import { Illustration } from "@zeabur-oss/design-system/components/illustration"
 import FileIcon from "~icons/ph/file-text"
 
@@ -29,23 +22,19 @@ export function FirstRun({ addFiles }: { addFiles: () => void }) {
         </div>
         <AboutMenu />
         <SettingsButton />
-        <LanguageSelect size="sm" />
+        <LanguageSelect />
       </div>
-      <Empty className="flex-1">
-        <EmptyHeader>
-          <EmptyMedia>
-            <Illustration kind="empty" />
-          </EmptyMedia>
-          <EmptyTitle>{t("desktop.firstTitle")}</EmptyTitle>
-          <EmptyDescription>{t("desktop.firstBody", path)}</EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
+      <Empty
+        icon={<Illustration kind="empty" />}
+        title={t("desktop.firstTitle")}
+        description={t("desktop.firstBody", path)}
+        action={
           <Button onClick={addFiles}>
             <FileIcon aria-hidden="true" />
             {t("desktop.addFiles")}
           </Button>
-        </EmptyContent>
-      </Empty>
+        }
+      />
     </div>
   )
 }

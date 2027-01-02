@@ -199,7 +199,7 @@ function DropBody({ folder, over }: { folder: Folder; over: boolean }) {
             <p className="type-meta text-muted-foreground">{t("upload.left", state.packed.left)}</p>
           ) : null}
         </div>
-        <Button type="button" variant="ghost" size="sm" onClick={folder.clear}>
+        <Button type="button" variant="ghost" onClick={folder.clear}>
           {t("upload.change")}
         </Button>
       </>
@@ -243,7 +243,7 @@ function Picker({
   const input = useRef<HTMLInputElement>(null)
   return (
     <>
-      <Button type="button" variant="outline" size="sm" onClick={() => input.current?.click()}>
+      <Button type="button" variant="secondary" onClick={() => input.current?.click()}>
         {icon}
         {label}
       </Button>

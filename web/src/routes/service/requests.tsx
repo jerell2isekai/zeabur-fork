@@ -21,8 +21,9 @@ import { useRequestFormat, useRequestTrends } from "@/routes/service/request-tre
 import { Trend, TrendCard } from "@/components/numbers/trend"
 import { Alert, AlertDescription } from "@zeabur-oss/design-system/components/alert"
 import { buttonVariants } from "@zeabur-oss/design-system/components/button"
-import { Container } from "@zeabur-oss/design-system/components/container"
 import { Skeleton } from "@zeabur-oss/design-system/components/skeleton"
+import { Section } from "@/components/section"
+import { CardBody } from "@zeabur-oss/design-system/components/card"
 
 const COMPONENT = "request-metrics"
 
@@ -91,7 +92,7 @@ export function Requests({
         <Missing title={t("usage.noDomain")} text={t("usage.noDomainWhat")}>
           <Link
             {...serviceLink(project, service, { tab: "networking" })}
-            className={buttonVariants({ variant: "outline", size: "sm" })}
+            className={buttonVariants({ variant: "secondary" })}
           >
             {t("usage.setDomain")}
           </Link>
@@ -105,7 +106,7 @@ export function Requests({
 }
 
 const Cards = ({ children }: { children: ReactNode }) => (
-  <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">{children}</div>
+  <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">{children}</div>
 )
 
 /** The service's requests, with the filters of `search`. */
@@ -211,15 +212,17 @@ function Missing({
 }) {
   const t = useT()
   return (
-    <Container title={t("usage.requests")} aria-label={t("usage.requests")}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-col gap-0.5">
-          <p className="type-body font-medium text-main">{title}</p>
-          {text ? <p className="type-body text-secondary">{text}</p> : null}
+    <Section title={t("usage.requests")}>
+      <CardBody>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col gap-0.5">
+            <p className="type-body font-medium text-main">{title}</p>
+            {text ? <p className="type-body text-secondary">{text}</p> : null}
+          </div>
+          {children}
         </div>
-        {children}
-      </div>
-    </Container>
+      </CardBody>
+    </Section>
   )
 }
 

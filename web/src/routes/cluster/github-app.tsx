@@ -4,7 +4,6 @@ import { useMutation, useQuery } from "@tanstack/react-query"
 import { getRouteApi, useNavigate } from "@tanstack/react-router"
 import { useId, useState } from "react"
 import ArrowSquareOutIcon from "~icons/ph/arrow-square-out"
-import CaretRightIcon from "~icons/ph/caret-right"
 import GithubLogoIcon from "~icons/ph/github-logo"
 import WarningIcon from "~icons/ph/warning"
 
@@ -18,11 +17,11 @@ import {
 } from "@/api/github-app"
 import { clusterQuery } from "@/api/queries/cluster"
 import { projectsQuery } from "@/api/queries/projects"
+import { titleAction } from "@/components/title-action"
 import { FormField } from "@/components/form-field"
 import { GitHubAppPlanDialog } from "@/components/github-app-plan"
 import { FormDrawer, ReviewFooter, ReviewForm } from "@/components/plan/plan-drawer"
 import { Problem } from "@/components/problem"
-import { SettingsGroup } from "@/components/setting-rows"
 import { useT, type Translate } from "@/i18n"
 import { useOpenAdd } from "@/components/add/open-add"
 import {
@@ -48,19 +47,20 @@ import {
 import { Input } from "@zeabur-oss/design-system/components/input"
 import { RadioGroup, RadioOption } from "@zeabur-oss/design-system/components/radio"
 import { resourceOf } from "@/lib/status"
+import { Section as CardSection } from "@/components/section"
 
 type Installation = Schemas.GitHubInstallation
 type Grant = { installation: Installation; namespaces: string[] }
 
-const formBox = "flex flex-col gap-4 rounded-xl border border-main bg-card p-5"
+const formBox = "flex flex-col gap-4 rounded-lg border border-border bg-card p-4"
 
 function External({
   href,
-  size = "sm",
+  inTitle = false,
   children,
 }: {
   href: string
-  size?: "xs" | "sm"
+  inTitle?: boolean
   children: string
 }) {
   return (
@@ -68,7 +68,7 @@ function External({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={buttonVariants({ size, variant: size === "xs" ? "ghost" : "outline" })}
+      className={inTitle ? titleAction : buttonVariants({ variant: "secondary" })}
     >
       {children}
       <ArrowSquareOutIcon aria-hidden="true" data-icon="inline-end" />
@@ -87,7 +87,7 @@ function DeployFromGitHub({ project, asked }: { project?: string; asked: boolean
   if (!data && !unread) return null
   return (
     <Anchor id="github-app">
-      <SettingsGroup
+      <CardSection
         title={t("clusterSettings.github")}
         action={data ? <AddAccount data={data} /> : null}
       >
@@ -98,7 +98,7 @@ function DeployFromGitHub({ project, asked }: { project?: string; asked: boolean
         ) : (
           <NoApp project={project} asked={asked} editable={!data.canChange.denied} />
         )}
-      </SettingsGroup>
+      </CardSection>
     </Anchor>
   )
 }
@@ -112,7 +112,7 @@ function AddAccount({ data }: { data: Schemas.GitHubApp }) {
   const href = data.app?.installUrl
   if (!href || data.canChange.denied || !data.installations?.length) return null
   return (
-    <External href={href} size="xs">
+    <External href={href} inTitle>
       {t("clusterSettings.github.add")}
     </External>
   )
@@ -228,7 +228,6 @@ function NameAndWebhook({
   return (
     <Collapsible>
       <CollapsibleTrigger variant="disclosure">
-        <CaretRightIcon aria-hidden="true" />
         {t("clusterSettings.github.more")}
       </CollapsibleTrigger>
       <CollapsibleContent>
@@ -355,7 +354,7 @@ function AccountRow({
         health="warn"
       >
         {editable ? (
-          <Button size="sm" variant="outline" onClick={() => onReview([])}>
+          <Button variant="secondary" onClick={() => onReview([])}>
             {t("githubApp.revoke")}
           </Button>
         ) : null}
@@ -428,7 +427,7 @@ function GrantDrawer({
         <p id={legend} className="text-sm text-secondary">
           {t("clusterSettings.github.grantHint")}
         </p>
-        <Card variant="list" role="group" aria-labelledby={legend}>
+        <Card role="group" aria-labelledby={legend}>
           {choices.map((name) => (
             <GrantChoice
               key={name}
@@ -544,13 +543,12 @@ function BackToProject({ project }: { project: string }) {
   const t = useT()
   const open = useOpenAdd()
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-main bg-card px-3 py-2.5">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border bg-card px-3 py-2.5">
       <p className="min-w-0 flex-1 type-meta text-muted-foreground">
         {t("githubApp.return.body", project)}
       </p>
       <Button
-        size="sm"
-        variant="outline"
+        variant="secondary"
         onClick={() => {
           rememberProject(undefined)
           open(project, "git")
@@ -599,10 +597,10 @@ function ManifestForm({ form }: { form: Schemas.GitHubManifestForm }) {
       </dl>
       <input type="hidden" name="manifest" value={form.manifest} />
       <div className="flex justify-end gap-2">
-        <a href={CALLBACK_PATH} className={buttonVariants({ size: "sm", variant: "ghost" })}>
+        <a href={CALLBACK_PATH} className={buttonVariants({ variant: "ghost" })}>
           {t("clusterBackups.cancel")}
         </a>
-        <Button size="sm" type="submit">
+        <Button type="submit">
           <GithubLogoIcon aria-hidden="true" data-icon="inline-start" />
           {t("githubApp.continue")}
         </Button>
@@ -616,7 +614,7 @@ function Expired() {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p className="type-body">{t("githubApp.handoff.expired")}</p>
-      <a href={CALLBACK_PATH} className={buttonVariants({ size: "sm", variant: "outline" })}>
+      <a href={CALLBACK_PATH} className={buttonVariants({ variant: "secondary" })}>
         {t("githubApp.create")}
       </a>
     </div>

@@ -11,9 +11,9 @@ import { shownData, isStatus, type Schemas } from "@/api/client"
 import { applySetting } from "@/api/queries/settings"
 import { notificationsQuery, notificationsPlanQuery } from "@/api/queries/alerts"
 import { queryClient, refresh as refreshQuery } from "@/api/query-client"
+import { TitleAction } from "@/components/title-action"
 import { PlanDiffs, PlanFrame, writeAction } from "@/components/cluster-plan"
 import { OpenComponentButton } from "@/components/component-installs"
-import { Fact, Facts } from "@/components/section"
 import { FormField } from "@/components/form-field"
 import { GatedMenuItem, gateOf, GateTip, type Gate } from "@/components/gate"
 import { LoadingRows } from "@/components/page"
@@ -38,15 +38,17 @@ import {
   type Event,
   type Field,
 } from "@/model/notifications"
-import { GroupRow } from "@/components/group"
-import { Alert, AlertAction, AlertDescription } from "@zeabur-oss/design-system/components/alert"
+import { Alert, AlertDescription } from "@zeabur-oss/design-system/components/alert"
 import { Button, buttonVariants } from "@zeabur-oss/design-system/components/button"
 import { Card } from "@zeabur-oss/design-system/components/card"
 import { Checkbox } from "@zeabur-oss/design-system/components/checkbox"
 import { Input } from "@zeabur-oss/design-system/components/input"
 import { Menu, MenuContent, MenuTrigger } from "@zeabur-oss/design-system/components/menu"
+import { Section } from "@zeabur-oss/design-system/components/section"
 import { Select } from "@zeabur-oss/design-system/components/select"
 import { isNotInstalled, isRefused } from "@/lib/status"
+import { ListRow } from "@zeabur-oss/design-system/components/list-row"
+import { Facts, Fact } from "@zeabur-oss/design-system/components/facts"
 
 type Data = Schemas.Notifications
 type Channel = Schemas.AlertmanagerChannel
@@ -68,17 +70,22 @@ export function Notifications({ project, title }: { project?: string; title?: st
       {query.isPending ? (
         <LoadingRows label={t("notify.title")} rows={2} />
       ) : data && isNotInstalled(data.error) ? (
-        <Card variant="list">
-          <GroupRow title={t("notify.notInstalled")} sub={t("notify.notInstalledBody")}>
-            {data.component ? (
-              <OpenComponentButton
-                id={data.component.id}
-                className={buttonVariants({ variant: "outline", size: "sm" })}
-              >
-                {t("notify.install")}
-              </OpenComponentButton>
-            ) : null}
-          </GroupRow>
+        <Card>
+          <ListRow
+            as="div"
+            title={t("notify.notInstalled")}
+            description={t("notify.notInstalledBody")}
+            actions={
+              data.component ? (
+                <OpenComponentButton
+                  id={data.component.id}
+                  className={buttonVariants({ variant: "secondary" })}
+                >
+                  {t("notify.install")}
+                </OpenComponentButton>
+              ) : null
+            }
+          />
         </Card>
       ) : isRefused(data?.error) || isStatus(query.error, 403) ? (
         <Refused
@@ -104,16 +111,17 @@ function Shell({
   action?: ReactNode
   children: ReactNode
 }) {
+  if (title)
+    return (
+      <Section title={title} action={action}>
+        {children}
+      </Section>
+    )
   return (
-    <section aria-label={title} className="flex flex-col gap-3">
-      {title || action ? (
-        <div className="flex h-5 items-center justify-between gap-3">
-          <h2 className="type-body font-medium text-main">{title}</h2>
-          {action}
-        </div>
-      ) : null}
+    <div className="flex flex-col gap-3">
+      {action ? <div className="flex justify-end">{action}</div> : null}
       {children}
-    </section>
+    </div>
   )
 }
 
@@ -163,7 +171,7 @@ function Channels({ data, project, title }: { data: Data; project?: string; titl
       />
       {none ? <NoChannel onAdd={add} /> : null}
       {data.channels.length > 0 ? (
-        <Card variant="list">
+        <Card>
           {data.channels.map((channel) => (
             <ChannelRow
               key={channel.config}
@@ -191,24 +199,29 @@ function Channels({ data, project, title }: { data: Data; project?: string; titl
 function AddChannel({ onAdd }: { onAdd: () => void }) {
   const t = useT()
   return (
-    <Button size="xs" variant="ghost" className="ml-auto" onClick={onAdd}>
-      <PlusIcon aria-hidden="true" data-icon="inline-start" />
+    <TitleAction onClick={onAdd}>
+      <PlusIcon aria-hidden="true" className="size-3.5" />
       {t("notify.add")}
-    </Button>
+    </TitleAction>
   )
 }
 
 function NoChannel({ onAdd }: { onAdd?: () => void }) {
   const t = useT()
   return (
-    <Card variant="list">
-      <GroupRow title={t("notify.none")} sub={t("notify.noneHint")}>
-        {onAdd ? (
-          <Button size="sm" variant="outline" onClick={onAdd}>
-            {t("notify.add")}
-          </Button>
-        ) : null}
-      </GroupRow>
+    <Card>
+      <ListRow
+        as="div"
+        title={t("notify.none")}
+        description={t("notify.noneHint")}
+        actions={
+          onAdd ? (
+            <Button variant="secondary" onClick={onAdd}>
+              {t("notify.add")}
+            </Button>
+          ) : null
+        }
+      />
     </Card>
   )
 }
@@ -226,16 +239,19 @@ function RulesNote({
   const t = useT()
   if (rules !== "missing" && rules !== "outdated") return null
   return (
-    <Alert variant="warn" role="note">
-      <WarningIcon aria-hidden="true" />
-      <AlertDescription>{t(`notify.rules.${rules}`)}</AlertDescription>
-      <AlertAction>
+    <Alert
+      variant="warn"
+      role="note"
+      action={
         <GateTip gate={gate}>
-          <Button size="xs" variant="outline" onClick={onApply}>
+          <Button variant="secondary" onClick={onApply}>
             {t(`notify.rules.${rules}Apply`)}
           </Button>
         </GateTip>
-      </AlertAction>
+      }
+    >
+      <WarningIcon aria-hidden="true" />
+      <AlertDescription>{t(`notify.rules.${rules}`)}</AlertDescription>
     </Alert>
   )
 }
@@ -322,55 +338,51 @@ function ChannelRow({
   const t = useT()
   const rejected = channel.status === "rejected"
   return (
-    <GroupRow
+    <ListRow
+      as="div"
       title={<span translate="no">{channel.name}</span>}
-      sub={<ChannelState channel={channel} offered={offered} />}
-      lead={rejected ? <StatusDot health="fail" /> : undefined}
-    >
-      {channel.managed && (change.open || test.open) ? (
-        <span className="flex shrink-0 items-center gap-1">
-          {rejected ? (
-            <GateTip gate={change}>
-              <Button size="sm" variant="outline" onClick={onEdit}>
-                {t("notify.again")}
-              </Button>
-            </GateTip>
-          ) : (
-            <GateTip gate={test}>
-              <Button size="sm" variant="outline" loading={testing} onClick={onTest}>
-                {t("notify.test")}
-              </Button>
-            </GateTip>
-          )}
-          <Menu>
-            <MenuTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={t("notify.more", channel.name)}
-                />
-              }
-            >
-              <DotsThreeIcon aria-hidden="true" />
-            </MenuTrigger>
-            <MenuContent align="end">
-              <GatedMenuItem gate={change} onClick={onEdit}>
-                {t("notify.edit")}
-              </GatedMenuItem>
-              {rejected ? (
-                <GatedMenuItem gate={test} onClick={onTest}>
+      description={<ChannelState channel={channel} offered={offered} />}
+      leading={rejected ? <StatusDot health="fail" /> : undefined}
+      actions={
+        channel.managed && (change.open || test.open) ? (
+          <span className="flex shrink-0 items-center gap-1">
+            {rejected ? (
+              <GateTip gate={change}>
+                <Button variant="secondary" onClick={onEdit}>
+                  {t("notify.again")}
+                </Button>
+              </GateTip>
+            ) : (
+              <GateTip gate={test}>
+                <Button variant="secondary" loading={testing} onClick={onTest}>
                   {t("notify.test")}
+                </Button>
+              </GateTip>
+            )}
+            <Menu>
+              <MenuTrigger
+                render={<Button variant="ghost" icon aria-label={t("notify.more", channel.name)} />}
+              >
+                <DotsThreeIcon aria-hidden="true" />
+              </MenuTrigger>
+              <MenuContent align="end">
+                <GatedMenuItem gate={change} onClick={onEdit}>
+                  {t("notify.edit")}
                 </GatedMenuItem>
-              ) : null}
-              <GatedMenuItem gate={change} onClick={onRemove}>
-                {t("notify.remove")}
-              </GatedMenuItem>
-            </MenuContent>
-          </Menu>
-        </span>
-      ) : null}
-    </GroupRow>
+                {rejected ? (
+                  <GatedMenuItem gate={test} onClick={onTest}>
+                    {t("notify.test")}
+                  </GatedMenuItem>
+                ) : null}
+                <GatedMenuItem gate={change} onClick={onRemove}>
+                  {t("notify.remove")}
+                </GatedMenuItem>
+              </MenuContent>
+            </Menu>
+          </span>
+        ) : null
+      }
+    />
   )
 }
 
@@ -387,7 +399,7 @@ function EventChoices({
   return (
     <fieldset className="flex flex-col">
       <legend className="mb-2 type-body font-medium text-main">{t("notify.events")}</legend>
-      <Card variant="list">
+      <Card>
         {events.map((event) => (
           <label key={event} className="flex items-center gap-3 px-4 py-2.5 type-body text-main">
             <Checkbox

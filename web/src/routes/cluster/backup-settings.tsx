@@ -30,7 +30,7 @@ import { ScheduleDestination, ScheduleEditor, ScheduleRows } from "@/routes/clus
 import { S3DestinationRows } from "@/routes/cluster/s3-destinations"
 import { Button, buttonVariants } from "@zeabur-oss/design-system/components/button"
 import { Card } from "@zeabur-oss/design-system/components/card"
-import { SectionHeader } from "@zeabur-oss/design-system/components/section-header"
+import { Section } from "@zeabur-oss/design-system/components/section"
 
 type Data = Schemas.ClusterBackups
 
@@ -49,10 +49,9 @@ interface SettingsProps {
 export function Settings(props: SettingsProps) {
   const t = useT()
   return (
-    <section aria-label={t("clusterBackups.settings.title")} className="flex flex-col gap-3">
-      <SectionHeader title={t("clusterBackups.settings.title")} />
-      <Card variant="list">
-        <ul className="flex flex-col divide-y divide-main">
+    <Section title={t("clusterBackups.settings.title")}>
+      <Card>
+        <ul className="flex flex-col divide-y divide-rule">
           <ScheduleRow {...props} />
           <OtherScheduleRows data={props.data} />
           <NoticeRow data={props.data} />
@@ -69,7 +68,7 @@ export function Settings(props: SettingsProps) {
         </div>
       </details>
       <Drawers {...props} />
-    </section>
+    </Section>
   )
 }
 
@@ -163,7 +162,6 @@ function BackUpNow({ onPlan }: Pick<SettingsProps, "onPlan">) {
   const t = useT()
   return (
     <Button
-      size="sm"
       variant="ghost"
       onClick={() =>
         onPlan({ op: "backupNow" }, t("clusterBackups.plan.now"), t("clusterBackups.now"))
@@ -181,7 +179,7 @@ function ScheduleActions({ data, gate, onEdit, onPlan, runNow }: SettingsProps) 
   if (!schedule) {
     if (locationSetup(data) === "none" || scheduleSetup(data) !== "none") return null
     return (
-      <Button size="sm" variant="secondary" onClick={() => onEdit("schedule")}>
+      <Button variant="secondary" onClick={() => onEdit("schedule")}>
         {t("clusterBackups.step.addSchedule")}
       </Button>
     )
@@ -191,7 +189,6 @@ function ScheduleActions({ data, gate, onEdit, onPlan, runNow }: SettingsProps) 
     <>
       {runNow ? <BackUpNow onPlan={onPlan} /> : null}
       <Button
-        size="sm"
         variant="ghost"
         onClick={() =>
           onPlan({ op: "pause", paused: !schedule.paused }, t(`clusterBackups.plan.${action}`))
@@ -199,7 +196,7 @@ function ScheduleActions({ data, gate, onEdit, onPlan, runNow }: SettingsProps) 
       >
         {t(`clusterBackups.${action}`)}
       </Button>
-      <Button size="sm" variant="secondary" onClick={() => onEdit("schedule")}>
+      <Button variant="secondary" onClick={() => onEdit("schedule")}>
         {t("clusterBackups.edit")}
       </Button>
     </>
@@ -253,7 +250,7 @@ function NoticeRow({ data }: { data: Data }) {
             )
       }
     >
-      <Link to="/cluster/settings" className={buttonVariants({ size: "sm", variant: "secondary" })}>
+      <Link to="/cluster/settings" className={buttonVariants({ variant: "secondary" })}>
         {t("clusterBackups.settings.setNotice")}
       </Link>
     </Row>
@@ -284,7 +281,7 @@ function LocationRows({ data, gate, onEdit }: SettingsProps) {
       {locationSetup(data) === "none" ? (
         <Row title={t("clusterBackups.location")} sub={t("clusterBackups.needLocation")}>
           {gate.open ? (
-            <Button size="sm" variant="secondary" onClick={() => onEdit("location")}>
+            <Button variant="secondary" onClick={() => onEdit("location")}>
               {t("clusterBackups.step.addLocation")}
             </Button>
           ) : null}
@@ -325,7 +322,7 @@ function LocationRow({
         .join(t("common.sep"))}
     >
       {onEdit ? (
-        <Button size="sm" variant="secondary" onClick={onEdit}>
+        <Button variant="secondary" onClick={onEdit}>
           {t("clusterBackups.edit")}
         </Button>
       ) : null}

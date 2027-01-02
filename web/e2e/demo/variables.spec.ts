@@ -240,8 +240,8 @@ test("an unrevealed import distinguishes unknown keys from an empty secret", asy
     await route.fulfill({ response, json: project })
   })
   const panel = await open(page, "api")
-  await expect(panel.locator("#vars-secret-unread-values")).toContainText(
+  await expect(panel.getByRole("region", { name: "Secret unread-values" })).toContainText(
     "Couldn't read the number of keys",
   )
-  await expect(panel.locator("#vars-secret-empty-values")).toContainText("0 keys")
+  await expect(panel.getByRole("region", { name: "Secret empty-values" })).toContainText("0 keys")
 })
