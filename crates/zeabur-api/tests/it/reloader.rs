@@ -141,7 +141,7 @@ mod tests {
             "changes": [{"op": "set", "key": "MODE", "value": "maintenance"}]}]})
     }
 
-    async fn warnings(cluster: &MemoryCluster) -> Value {
+    async fn plan_of_settings(cluster: &MemoryCluster) -> Value {
         let (status, planned) = send(
             &app(cluster),
             "POST",
@@ -150,7 +150,85 @@ mod tests {
         )
         .await;
         assert_eq!(status, StatusCode::OK, "{planned}");
-        planned["warnings"].clone()
+        planned
+    }
+
+    async fn warnings(cluster: &MemoryCluster) -> Value {
+        plan_of_settings(cluster).await["warnings"].clone()
+    }
+
+    #[tokio::test]
+    async fn a_change_asks_only_when_reloader_leaves_a_moment_without_a_pod() {
+        let cluster = cluster();
+        cluster.update(|s| s.dynamic.push(reloader(1)));
+        let rolls = plan_of_settings(&cluster).await;
+        assert_eq!(rolls["decision"]["answer"], "apply", "{rolls}");
+        cluster.update(|s| {
+            let web = &mut s.objects.get_mut("shop").unwrap().deployments[0];
+            let spec = web.spec.as_mut().unwrap();
+            spec.replicas = Some(1);
+            spec.strategy = serde_json::from_value(json!({"type": "Recreate"})).unwrap();
+        });
+        let stops = plan_of_settings(&cluster).await;
+        assert_eq!(
+            stops["decision"]["reasons"],
+            json!([{"reason": "interrupts",
+                "workloads": [{"kind": "Deployment", "name": "web"}]}])
+        );
+    }
+
+    /// Reloader's new pods lose what a restart of the service loses.
+    #[tokio::test]
+    async fn a_reloader_restart_loses_what_a_restart_loses() {
+        let cluster = cluster();
+        cluster.update(|s| {
+            s.dynamic.push(reloader(1));
+            let web = &mut s.objects.get_mut("shop").unwrap().deployments[0];
+            let pod = web.spec.as_mut().unwrap().template.spec.as_mut().unwrap();
+            pod.containers[0].image = Some("postgres:17".to_owned());
+        });
+        let restart = json!({"changes": [{"op": "restart",
+            "workload": {"kind": "Deployment", "name": "web"}}]});
+        let path = "/api/v1/projects/shop/plan";
+        let (status, asked) = send(&app(&cluster), "POST", path, Some(&restart)).await;
+        assert_eq!(status, StatusCode::OK, "{asked}");
+        let reloads = plan_of_settings(&cluster).await;
+        assert_eq!(
+            asked["decision"]["reasons"],
+            json!([{"reason": "losesData"}])
+        );
+        assert_eq!(reloads["decision"]["reasons"], asked["decision"]["reasons"]);
+        assert_eq!(reloads["preview"]["dataLoss"], asked["preview"]["dataLoss"]);
+    }
+
+    /// One of two replicas may go while it restarts; the same plan keeps only that one.
+    #[tokio::test]
+    async fn a_reloader_restart_counts_the_replicas_the_plan_leaves() {
+        let cluster = cluster();
+        cluster.update(|s| {
+            s.dynamic.push(reloader(1));
+            let web = &mut s.objects.get_mut("shop").unwrap().deployments[0];
+            let spec = web.spec.as_mut().unwrap();
+            spec.replicas = Some(2);
+            spec.strategy = serde_json::from_value(json!({"type": "RollingUpdate",
+                "rollingUpdate": {"maxSurge": 0, "maxUnavailable": 1}}))
+            .unwrap();
+        });
+        let alone = plan_of_settings(&cluster).await;
+        assert_eq!(alone["decision"]["answer"], "apply", "{alone}");
+        let mut body = change_settings();
+        body["changes"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!({"op": "scale",
+            "workload": {"kind": "Deployment", "name": "web"}, "replicas": 1}));
+        let path = "/api/v1/projects/shop/plan";
+        let (status, both) = send(&app(&cluster), "POST", path, Some(&body)).await;
+        assert_eq!(status, StatusCode::OK, "{both}");
+        assert_eq!(
+            both["decision"]["reasons"][0]["reason"], "interrupts",
+            "{both}"
+        );
     }
 
     #[tokio::test]

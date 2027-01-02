@@ -23,6 +23,7 @@
 //!
 //! A ConfigMap or Secret change reaches containers that read it into variables only when they
 //! restart (the plan's `restartNeeded` warning); those workloads are listed as `pendingRestart`.
+//! A workload that Reloader restarts rolls, as if the plan wrote its template.
 //!
 //! # Data
 //!
@@ -54,6 +55,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use utoipa::ToSchema;
 use zeabur_core::problem::{Kind, Problem};
+use zeabur_graph::{Snapshot, Workload, workloads};
 #[expect(
     clippy::disallowed_types,
     reason = "a plan reads the objects of the project of any kind"
@@ -119,6 +121,38 @@ pub struct Rollout {
     /// The pod template fields that change, at most ten.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub fields: Vec<String>,
+}
+
+impl Rollout {
+    fn of(workload: &WorkloadRef) -> Self {
+        Self {
+            workload: workload.clone(),
+            actions: Vec::new(),
+            from_replicas: None,
+            replicas: None,
+            strategy: None,
+            downtime: false,
+            readiness_probe: None,
+            fields: Vec::new(),
+        }
+    }
+
+    /// New pods replace those of the workload, which the plan leaves as `object`. One that was not
+    /// read can have a moment without a pod.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "a plan write carries the raw object of any kind"
+    )]
+    fn roll(&mut self, object: Option<&Value>) -> Result<(), ReadError> {
+        self.actions.push(RolloutAction::Roll);
+        self.downtime = true;
+        if let Some(object) = object {
+            (self.strategy, self.downtime) = strategy(self.workload.kind, object)?;
+            self.replicas = replicas(Some(object))?;
+            self.readiness_probe = Some(has_readiness(object, None)?);
+        }
+        Ok(())
+    }
 }
 
 /// What kind of data a plan loses.
@@ -192,23 +226,12 @@ pub struct Preview {
     pub databases: Vec<DatabaseStart>,
     /// The names of the databases it deletes.
     pub deleted_databases: Vec<String>,
-    /// The public domains its new Ingresses and `HTTPRoutes` route, sorted.
+    /// The public domains its Ingresses and `HTTPRoutes` route that nothing served before, sorted.
     pub domains: Vec<String>,
     /// The data it loses.
     pub data_loss: Vec<DataLoss>,
     /// The fields it removes, by object then path.
     pub removals: Vec<Removal>,
-}
-
-impl Preview {
-    /// The workloads whose roll interrupts them.
-    pub(crate) fn interrupted(&self) -> Vec<&WorkloadRef> {
-        self.rollouts
-            .iter()
-            .filter(|r| r.downtime)
-            .map(|r| &r.workload)
-            .collect()
-    }
 }
 
 /// The workload a planned object is, when it is one.
@@ -378,6 +401,25 @@ pub(super) fn unproven_commands(
     Ok(out)
 }
 
+/// The workload `of` as it runs now; `None` when it was not read.
+#[expect(
+    clippy::disallowed_types,
+    reason = "a plan write carries the raw object of any kind"
+)]
+fn running(snapshot: Option<&Snapshot>, of: &WorkloadRef) -> Option<Value> {
+    let found = workloads(snapshot?)
+        .into_iter()
+        .find(|w| w.kind() == of.kind && w.name() == of.name)?;
+    match found {
+        Workload::CronJob(o) => serde_json::to_value(o),
+        Workload::DaemonSet(o) => serde_json::to_value(o),
+        Workload::Deployment(o) => serde_json::to_value(o),
+        Workload::Job(o) => serde_json::to_value(o),
+        Workload::StatefulSet(o) => serde_json::to_value(o),
+    }
+    .ok()
+}
+
 fn template_fields(object: &PlannedObject) -> Vec<String> {
     object
         .changes
@@ -393,7 +435,7 @@ fn template_fields(object: &PlannedObject) -> Vec<String> {
     clippy::disallowed_methods,
     reason = "a plan write carries the raw object of any kind"
 )]
-fn rollouts(plan: &Plan) -> Result<Vec<Rollout>, ReadError> {
+fn rollouts(plan: &Plan, snapshot: Option<&Snapshot>) -> Result<Vec<Rollout>, ReadError> {
     let mut out: BTreeMap<WorkloadRef, Rollout> = BTreeMap::new();
     for object in &plan.objects {
         let Some(workload) = workload_of(object) else {
@@ -402,14 +444,8 @@ fn rollouts(plan: &Plan) -> Result<Vec<Rollout>, ReadError> {
         let before = object.before.as_ref();
         let after = object.after.as_ref();
         let mut rollout = Rollout {
-            workload: workload.clone(),
-            actions: Vec::new(),
-            from_replicas: None,
             replicas: replicas(after)?,
-            strategy: None,
-            downtime: false,
-            readiness_probe: None,
-            fields: Vec::new(),
+            ..Rollout::of(&workload)
         };
         match (before, after, &object.write) {
             (_, _, Write::Delete { .. }) => {
@@ -422,12 +458,8 @@ fn rollouts(plan: &Plan) -> Result<Vec<Rollout>, ReadError> {
                 let from = replicas(Some(before))?;
                 // The template as written, compared whole: any change to it rolls the pods.
                 if before.pointer("/spec/template") != after.pointer("/spec/template") {
-                    let (kind, downtime) = strategy(workload.kind, after)?;
-                    rollout.actions.push(RolloutAction::Roll);
-                    rollout.downtime = downtime;
+                    rollout.roll(Some(after))?;
                     rollout.fields = template_fields(object);
-                    rollout.strategy = kind;
-                    rollout.readiness_probe = Some(has_readiness(after, None)?);
                 }
                 if from != rollout.replicas {
                     rollout.actions.push(RolloutAction::Scale);
@@ -444,19 +476,36 @@ fn rollouts(plan: &Plan) -> Result<Vec<Rollout>, ReadError> {
         if let Warning::RestartNeeded { workloads } = warning {
             for workload in workloads {
                 out.entry(workload.clone())
-                    .or_insert_with(|| Rollout {
-                        workload: workload.clone(),
-                        actions: Vec::new(),
-                        from_replicas: None,
-                        replicas: None,
-                        strategy: None,
-                        downtime: false,
-                        readiness_probe: None,
-                        fields: Vec::new(),
-                    })
+                    .or_insert_with(|| Rollout::of(workload))
                     .actions
                     .push(RolloutAction::PendingRestart);
             }
+        }
+        // Reloader writes the template after the plan, so the plan's objects do not show it.
+        let Warning::ReloaderRestarts { workloads, .. } = warning else {
+            continue;
+        };
+        // A run that is going keeps its values.
+        let run = |w: &&WorkloadRef| matches!(w.kind, WorkloadKind::Job | WorkloadKind::CronJob);
+        for workload in workloads.iter().filter(|w| !run(w)) {
+            let rollout = out
+                .entry(workload.clone())
+                .or_insert_with(|| Rollout::of(workload));
+            let moves = |action: &RolloutAction| {
+                matches!(
+                    action,
+                    RolloutAction::Roll | RolloutAction::Stop | RolloutAction::Start
+                )
+            };
+            if rollout.actions.iter().any(moves) {
+                continue;
+            }
+            let written = plan
+                .objects
+                .iter()
+                .find(|o| workload_of(o).as_ref() == Some(workload))
+                .and_then(|o| o.after.clone());
+            rollout.roll(written.or_else(|| running(snapshot, workload)).as_ref())?;
         }
     }
     Ok(out.into_values().collect())
@@ -518,12 +567,12 @@ fn serving(objects: &ReadObjects) -> BTreeSet<String> {
     ingresses.chain(routes).collect()
 }
 
-/// The hosts of the Ingresses and `HTTPRoutes` `plan` creates that do not serve yet, sorted and
+/// The hosts of the Ingresses and `HTTPRoutes` `plan` writes that do not serve yet, sorted and
 /// without repeats: a second route for a host that serves (maintenance, a split route) starts
 /// nothing.
 fn domains(plan: &Plan, serving: &BTreeSet<String>) -> Result<Vec<String>, ReadError> {
     let mut out = BTreeSet::new();
-    for object in plan.objects.iter().filter(|o| o.before.is_none()) {
+    for object in &plan.objects {
         let Some(after) = object.after.as_ref() else {
             continue;
         };
@@ -563,8 +612,27 @@ fn mounts(template: &Value, volume: &str) -> Result<Vec<String>, ReadError> {
     )
 }
 
-fn data_loss(plan: &Plan, rollouts: &[Rollout]) -> Result<Vec<DataLoss>, ReadError> {
+fn data_loss(
+    plan: &Plan,
+    rollouts: &[Rollout],
+    snapshot: Option<&Snapshot>,
+) -> Result<Vec<DataLoss>, ReadError> {
     let mut out = Vec::new();
+    let replaced = || {
+        rollouts
+            .iter()
+            .filter(|r| {
+                let goes = |a| matches!(a, &RolloutAction::Roll | RolloutAction::Stop);
+                r.actions.iter().any(goes) && r.strategy.as_deref() != Some("OnDelete")
+            })
+            .map(|r| &r.workload)
+    };
+    let written: BTreeSet<WorkloadRef> = plan.objects.iter().filter_map(workload_of).collect();
+    for workload in replaced().filter(|w| !written.contains(w)) {
+        if let Some(object) = running(snapshot, workload) {
+            in_pods(workload, &object, &mut out)?;
+        }
+    }
     for object in &plan.objects {
         if object.target.plural == "persistentvolumeclaims"
             && matches!(object.write, Write::Delete { .. })
@@ -583,49 +651,12 @@ fn data_loss(plan: &Plan, rollouts: &[Rollout]) -> Result<Vec<DataLoss>, ReadErr
         let Some(before) = object.before.as_ref() else {
             continue;
         };
-        let replaced = rollouts.iter().any(|r| {
-            r.workload == workload
-                && r.actions
-                    .iter()
-                    .any(|a| matches!(a, RolloutAction::Roll | RolloutAction::Stop))
-                && r.strategy.as_deref() != Some("OnDelete")
-        });
+        let replaced = replaced().any(|w| *w == workload);
         // Kubernetes runs one when `replicas` is left out.
         let scaled_down = object.after.is_some()
             && replicas(Some(before))?.unwrap_or(1) > replicas(object.after.as_ref())?.unwrap_or(1);
         if replaced || scaled_down {
-            for volume in list_at::<Volume>(before, "/spec/template/spec/volumes")?
-                .into_iter()
-                .filter(|v| v.empty_dir.is_some())
-            {
-                out.push(DataLoss {
-                    kind: DataLossKind::EmptyDir,
-                    workload: Some(workload.clone()),
-                    claim: None,
-                    mount_paths: mounts(before, &volume.name)?,
-                    volume: Some(volume.name),
-                });
-            }
-            for container in list_at::<Container>(before, "/spec/template/spec/containers")? {
-                let env = container.env.iter().flatten();
-                let mounts = container.volume_mounts.iter().flatten();
-                let directory = container.image.as_deref().and_then(|image| {
-                    zeabur_gaps::data_in_container(
-                        image,
-                        env.map(|v| (v.name.as_str(), v.value.as_deref())),
-                        mounts.map(|m| m.mount_path.as_str()),
-                    )
-                });
-                if let Some(directory) = directory {
-                    out.push(DataLoss {
-                        kind: DataLossKind::Container,
-                        workload: Some(workload.clone()),
-                        claim: None,
-                        volume: None,
-                        mount_paths: vec![directory.to_owned()],
-                    });
-                }
-            }
+            in_pods(&workload, before, &mut out)?;
         }
         if workload.kind == WorkloadKind::StatefulSet {
             let retention: StatefulSetPersistentVolumeClaimRetentionPolicy =
@@ -651,6 +682,51 @@ fn data_loss(plan: &Plan, rollouts: &[Rollout]) -> Result<Vec<DataLoss>, ReadErr
         }
     }
     Ok(out)
+}
+
+/// What goes with the pods of `workload`, which runs as `object`.
+#[expect(
+    clippy::disallowed_types,
+    reason = "a plan write carries the raw object of any kind"
+)]
+fn in_pods(
+    workload: &WorkloadRef,
+    object: &Value,
+    out: &mut Vec<DataLoss>,
+) -> Result<(), ReadError> {
+    for volume in list_at::<Volume>(object, "/spec/template/spec/volumes")?
+        .into_iter()
+        .filter(|v| v.empty_dir.is_some())
+    {
+        out.push(DataLoss {
+            kind: DataLossKind::EmptyDir,
+            workload: Some(workload.clone()),
+            claim: None,
+            mount_paths: mounts(object, &volume.name)?,
+            volume: Some(volume.name),
+        });
+    }
+    for container in list_at::<Container>(object, "/spec/template/spec/containers")? {
+        let env = container.env.iter().flatten();
+        let mounts = container.volume_mounts.iter().flatten();
+        let directory = container.image.as_deref().and_then(|image| {
+            zeabur_gaps::data_in_container(
+                image,
+                env.map(|v| (v.name.as_str(), v.value.as_deref())),
+                mounts.map(|m| m.mount_path.as_str()),
+            )
+        });
+        if let Some(directory) = directory {
+            out.push(DataLoss {
+                kind: DataLossKind::Container,
+                workload: Some(workload.clone()),
+                claim: None,
+                volume: None,
+                mount_paths: vec![directory.to_owned()],
+            });
+        }
+    }
+    Ok(())
 }
 
 fn removals(plan: &Plan, request: &PlanRequest) -> Vec<Removal> {
@@ -685,10 +761,10 @@ fn removals(plan: &Plan, request: &PlanRequest) -> Vec<Removal> {
 }
 
 /// What `plan`, made for `request`, does once applied.
-pub(crate) fn preview(
+fn preview(
     plan: &Plan,
     request: &PlanRequest,
-    serving: &BTreeSet<String>,
+    objects: Option<&ReadObjects>,
 ) -> Result<Preview, ApiError> {
     let unreadable = |error: ReadError| {
         ApiError::from(Problem::new(
@@ -696,7 +772,8 @@ pub(crate) fn preview(
             format!("The plan has a field that cannot be previewed: {error}"),
         ))
     };
-    let rollouts = rollouts(plan).map_err(unreadable)?;
+    let snapshot = objects.map(|o| &o.snapshot);
+    let rollouts = rollouts(plan, snapshot).map_err(unreadable)?;
     let (databases, deleted_databases) = databases(plan).map_err(|error| {
         ApiError::from(Problem::new(
             Kind::Invalid,
@@ -704,31 +781,31 @@ pub(crate) fn preview(
         ))
     })?;
     Ok(Preview {
-        data_loss: data_loss(plan, &rollouts).map_err(unreadable)?,
+        data_loss: data_loss(plan, &rollouts, snapshot).map_err(unreadable)?,
         removals: removals(plan, request),
         databases,
         deleted_databases,
-        domains: domains(plan, serving).map_err(unreadable)?,
+        domains: domains(plan, &objects.map_or_default(serving)).map_err(unreadable)?,
         rollouts,
     })
 }
 
-/// Reads the routes the namespace serves now, when `plan` creates one, and previews it.
+/// Previews `plan`, and reads the project's objects for what the plan does not write: the routes
+/// it serves now, and the workloads that Reloader restarts.
 pub(super) async fn read(
     objects: &ProjectObjects<'_>,
     plan: &Plan,
     request: &PlanRequest,
 ) -> Result<Preview, ApiError> {
-    let creates_route = plan
-        .objects
-        .iter()
-        .any(|o| o.before.is_none() && matches!(o.target.kind.as_str(), "Ingress" | "HTTPRoute"));
-    let serving = if creates_route {
-        objects.get().await.map_or_default(serving)
+    let route = |o: &PlannedObject| matches!(o.target.kind.as_str(), "Ingress" | "HTTPRoute");
+    let reloads = |w: &Warning| matches!(w, Warning::ReloaderRestarts { .. });
+    let needed = plan.objects.iter().any(route) || plan.warnings.iter().any(reloads);
+    let found = if needed {
+        objects.get().await.ok()
     } else {
-        BTreeSet::new()
+        None
     };
-    preview(plan, request, &serving)
+    preview(plan, request, found)
 }
 
 #[cfg(test)]
